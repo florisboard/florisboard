@@ -263,7 +263,7 @@ class ImeController(
                 editor = ImeEditor(ic, info),
                 touchLayerId = when {
                     rememberCapsLockState && newTouchLayerId.isTextLayer() -> ImeLayerIds.Caps
-                    state.model.info.indicator?.contains("mozcJa") ?: false && keyVariation == KeyVariation.NORMAL -> ImeLayerIds.Kana
+                    state.model.info.indicator?.contains("mozcJa") ?: false && newTouchLayerId.isTextLayer() && keyVariation == KeyVariation.NORMAL -> ImeLayerIds.Kana
                     else -> newTouchLayerId
                 },
                 flags = state.flags
@@ -516,7 +516,7 @@ class ImeController(
         override fun switchModel(newModel: K3Model) {
             super.switchModel(newModel)
             if (state.model.info.indicator?.contains("mozcJa") ?: false) {
-                if (state.flags.keyVariation == KeyVariation.NORMAL) {
+                if (state.flags.keyVariation == KeyVariation.NORMAL && state.touchLayerId.isTextLayer()) {
                     state = state.copy(touchLayerId = ImeLayerIds.Kana)
                 }
                 updateConfig()
