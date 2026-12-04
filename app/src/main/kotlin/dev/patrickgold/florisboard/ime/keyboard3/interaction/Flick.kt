@@ -23,7 +23,7 @@ import org.k3lp.lib.text.K3String
 import org.k3lp.lib.text.K3StringOrDescriptor
 import org.k3lp.model.flick.K3FlickDirection
 import kotlin.math.atan2
-import kotlin.math.sqrt
+import kotlin.math.hypot
 
 data class Flick(
     val anchorBounds: Rect = Rect.Zero,
@@ -43,22 +43,12 @@ data class Flick(
 
 fun Offset.toFlickDirection(
     hitbox: Rect,
-    deadZone: Float = 0.15f,
 ): K3FlickDirection? {
     val delta = this - hitbox.center
-
-    val normalizedX = delta.x / (hitbox.width / 2f)
-    val normalizedY = delta.y / (hitbox.height / 2f)
-
-    if (sqrt(
-            normalizedX * normalizedX + normalizedY * normalizedY
-        ) < deadZone) {
-        return null
-    }
-
-    val angle = Math.toDegrees(atan2(delta.y.toDouble(), delta.x.toDouble()))
-        .let { (it + 360.0) % 360.0 }
-
+    val x = delta.x / (hitbox.width / 2f)
+    val y = delta.y / (hitbox.height / 2f)
+    if (hypot(x, y) < 0.15f) return null
+    val angle = Math.toDegrees(atan2(y.toDouble(), x.toDouble())).let { (it + 360.0) % 360.0 }
     return when {
         angle >= 337.5 || angle < 22.5 -> K3FlickDirection.EAST
         angle < 67.5 -> K3FlickDirection.SOUTH_EAST

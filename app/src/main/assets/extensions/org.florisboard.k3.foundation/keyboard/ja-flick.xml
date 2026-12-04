@@ -101,63 +101,63 @@
         <key id="8" output="8" />
         <key id="9" output="9" />
 
-        <key id="ja-a" output="1" width="1.5" flickId="ja-a-flick" />
-        <key id="ja-i" output="_" width="1.5" />
-        <key id="ja-u" output=";" width="1.5" />
-        <key id="ja-e" output=":" width="1.5" />
-        <key id="ja-o" output="@" width="1.5" />
-        <key id="ja-ka" output="2" width="1.5" flickId="ja-ka-flick" />
-        <key id="ja-ki" output="a" width="1.5" />
-        <key id="ja-ku" output="b" width="1.5" />
-        <key id="ja-ke" output="c" width="1.5" />
-        <key id="ja-ko" output="|" width="1.5" />
-        <key id="ja-sa" output="3" width="1.5" flickId="ja-sa-flick" />
-        <key id="ja-shi" output="d" width="1.5" />
-        <key id="ja-su" output="e" width="1.5" />
-        <key id="ja-se" output="f" width="1.5" />
-        <key id="ja-so" output="~" width="1.5" />
-        <key id="ja-ta" output="4" width="1.5" flickId="ja-ta-flick" />
-        <key id="ja-chi" output="g" width="1.5" />
-        <key id="ja-tsu" output="h" width="1.5" />
-        <key id="ja-te" output="i" width="1.5" />
-        <key id="ja-to" output="$" width="1.5" />
-        <key id="ja-na" output="5" width="1.5" flickId="ja-na-flick" />
-        <key id="ja-ni" output="j" width="1.5" />
-        <key id="ja-nu" output="k" width="1.5" />
-        <key id="ja-ne" output="l" width="1.5" />
-        <key id="ja-no" output="%" width="1.5" />
-        <key id="ja-ha" output="6" width="1.5" flickId="ja-ha-flick" />
-        <key id="ja-hi" output="m" width="1.5" />
-        <key id="ja-hu" output="n" width="1.5" />
-        <key id="ja-he" output="o" width="1.5" />
-        <key id="ja-ho" output="\u{0026}" width="1.5" />
-        <key id="ja-ma" output="7" width="1.5" flickId="ja-ma-flick" />
-        <key id="ja-mi" output="p" width="1.5" />
-        <key id="ja-mu" output="q" width="1.5" />
-        <key id="ja-me" output="r" width="1.5" />
-        <key id="ja-mo" output="s" width="1.5" />
-        <key id="ja-ya" output="8" width="1.5" flickId="ja-ya-flick" />
-        <key id="ja-yu" output="u" width="1.5" />
-        <key id="ja-yo" output="^" width="1.5" />
-        <key id="ja-ra" output="9" width="1.5" flickId="ja-ra-flick" />
-        <key id="ja-ri" output="w" width="1.5" />
-        <key id="ja-ru" output="x" width="1.5" />
-        <key id="ja-re" output="y" width="1.5" />
-        <key id="ja-ro" output="z" width="1.5" />
-        <key id="ja-wa" output="0" width="1.5" flickId="ja-wa-flick" />
-        <key id="ja-wo" output="+" width="1.5" />
-        <key id="ja-n" output="/" width="1.5" />
-        <key id="ja-long-vowel" output="-" width="1.5" />
-        <key id="ja-tilde" output="\u{003C}" width="1.5" />
-        <key id="ja-daku" output="[" width="1.5" />
-        <key id="ja-daku-root" output="*" width="1.5" flickId="ja-dakuten-flick" />
-        <key id="ja-hand" output="]" width="1.5" />
-        <key id="ja-small" output="`" width="1.5" />
-        <key id="ja-touten" output="#" width="1.5" flickId="ja-touten-flick" />
-        <key id="ja-kuten" output="," width="1.5" />
-        <key id="ja-ellipsis" output=">" width="1.5" />
-        <key id="ja-question" output="?" width="1.5" />
-        <key id="ja-exclamation" output="!" width="1.5" />
+        <key id="ja-a" output="1" width="2" flickId="ja-a-flick" />
+        <key id="ja-i" output="_" width="2" />
+        <key id="ja-u" output=";" width="2" />
+        <key id="ja-e" output=":" width="2" />
+        <key id="ja-o" output="@" width="2" />
+        <key id="ja-ka" output="2" width="2" flickId="ja-ka-flick" />
+        <key id="ja-ki" output="a" width="2" />
+        <key id="ja-ku" output="b" width="2" />
+        <key id="ja-ke" output="c" width="2" />
+        <key id="ja-ko" output="|" width="2" />
+        <key id="ja-sa" output="3" width="2" flickId="ja-sa-flick" />
+        <key id="ja-shi" output="d" width="2" />
+        <key id="ja-su" output="e" width="2" />
+        <key id="ja-se" output="f" width="2" />
+        <key id="ja-so" output="~" width="2" />
+        <key id="ja-ta" output="4" width="2" flickId="ja-ta-flick" />
+        <key id="ja-chi" output="g" width="2" />
+        <key id="ja-tsu" output="h" width="2" />
+        <key id="ja-te" output="i" width="2" />
+        <key id="ja-to" output="$" width="2" />
+        <key id="ja-na" output="5" width="2" flickId="ja-na-flick" />
+        <key id="ja-ni" output="j" width="2" />
+        <key id="ja-nu" output="k" width="2" />
+        <key id="ja-ne" output="l" width="2" />
+        <key id="ja-no" output="%" width="2" />
+        <key id="ja-ha" output="6" width="2" flickId="ja-ha-flick" />
+        <key id="ja-hi" output="m" width="2" />
+        <key id="ja-hu" output="n" width="2" />
+        <key id="ja-he" output="o" width="2" />
+        <key id="ja-ho" output="\u{0026}" width="2" />
+        <key id="ja-ma" output="7" width="2" flickId="ja-ma-flick" />
+        <key id="ja-mi" output="p" width="2" />
+        <key id="ja-mu" output="q" width="2" />
+        <key id="ja-me" output="r" width="2" />
+        <key id="ja-mo" output="s" width="2" />
+        <key id="ja-ya" output="8" width="2" flickId="ja-ya-flick" />
+        <key id="ja-yu" output="u" width="2" />
+        <key id="ja-yo" output="^" width="2" />
+        <key id="ja-ra" output="9" width="2" flickId="ja-ra-flick" />
+        <key id="ja-ri" output="w" width="2" />
+        <key id="ja-ru" output="x" width="2" />
+        <key id="ja-re" output="y" width="2" />
+        <key id="ja-ro" output="z" width="2" />
+        <key id="ja-wa" output="0" width="2" flickId="ja-wa-flick" />
+        <key id="ja-wo" output="+" width="2" />
+        <key id="ja-n" output="/" width="2" />
+        <key id="ja-long-vowel" output="-" width="2" />
+        <key id="ja-tilde" output="\u{003C}" width="2" />
+        <key id="ja-daku" output="[" width="2" />
+        <key id="ja-daku-root" output="*" width="2" flickId="ja-dakuten-flick" />
+        <key id="ja-hand" output="]" width="2" />
+        <key id="ja-small" output="`" width="2" />
+        <key id="ja-touten" output="#" width="2" flickId="ja-touten-flick" />
+        <key id="ja-kuten" output="," width="2" />
+        <key id="ja-ellipsis" output=">" width="2" />
+        <key id="ja-question" output="?" width="2" />
+        <key id="ja-exclamation" output="!" width="2" />
 
         <!-- numeric layout keys -->
         <key id="plus-numeric" output="+" width="1.8" longPressKeyIds="hyphen asterisk slash" />

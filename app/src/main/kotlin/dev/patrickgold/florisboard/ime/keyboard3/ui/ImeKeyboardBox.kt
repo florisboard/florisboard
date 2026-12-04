@@ -155,9 +155,7 @@ fun ImeKeyboardBox(
         val trackedPeekPointer by pointerTracker.trackedPeekPointer.collectAsState()
         val trackedMultiTapSeq by pointerTracker.trackedMultiTapSeq.collectAsState()
 
-        val keyboardRowHeightDp = FlorisImeSizing.keyboardRowBaseHeight * if (activeTouchLayer.keys.any { it.flicks.isNotEmpty() }) {
-            1.15.toFloat() // this value ensures that the flick keys in the default Japanese 12-char flick input are close to square, I know it increases the size of the keyboard to take up half the screen (depending on how many rows are in the layout), however I couldn't figure out how to make the flick work reliably without making the keyboard massive, TODO: Test on other devices
-        } else 1.toFloat()
+        val keyboardRowHeightDp = FlorisImeSizing.keyboardRowBaseHeight
         val peekLineWidthPx = with(density) { 8.dp.toPx() }
 
         Box(

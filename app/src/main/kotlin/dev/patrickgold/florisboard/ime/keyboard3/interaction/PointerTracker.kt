@@ -221,7 +221,7 @@ class PointerTracker(
                 } else LongPress.None,
                 flick = if (downKey.flicks.isNotEmpty()) {
                     val anchorBounds = downKey.bounds.let { bounds ->
-                        // TODO this is only tested for PHONE_PORTRAIT on a pixel 6, test+fix other form factors and other devices!
+                        // TODO this is only tested for PHONE_PORTRAIT on a pixel fold (felix), test+fix other form factors and other devices!
                         val w = bounds.width
                         val h = bounds.height
                         val x = bounds.bottomCenter.x - w / 2f
@@ -327,14 +327,7 @@ class PointerTracker(
                     )
                 }
             } else if (flick.shouldShowPopup()) {
-                val position = move.position.normalized(size).let { position ->
-                    Offset(
-                        x = (position.x)
-                            .fastCoerceIn(key.hitbox.left, key.hitbox.right),
-                        y = (position.y)
-                            .fastCoerceIn(key.hitbox.top, key.hitbox.bottom - 0.01f),
-                    )
-                }
+                val position = move.position.normalized(size)
                 val direction = position.toFlickDirection(key.hitbox)
                 if (direction != flick.direction) {
                     trackedOutputPointer.value = trackedPointer.copy(
