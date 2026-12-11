@@ -301,11 +301,22 @@ class ImeController(
         fun handleUpdateSelection(newSelection: K3TextRange) {
             val content = expectedContentQueue.popUntilOrNull { it.selection == newSelection }
             if (content != null) {
-                flogDebug { "DEDUPLICATED!!1" }
-                return
+                if (content.hasSufficientCtx()) {
+                    flogDebug { "expected content match -> deduplicate" }
+                    return
+                } else {
+                    flogDebug { "expected content match but insufficient ctx -> re-query content" }
+                }
+            } else {
+                flogDebug { "no expected content matched -> re-query content" }
             }
+            expectedContentQueue.clear()
             resetContent(newSelection, state.editor.getSurroundingText(50, 10))
             expectedContentQueue.push(state.content)
+        }
+
+        private fun K3Content.hasSufficientCtx(): Boolean {
+            return offset == 0 || surroundingText.textBefore.length > 8
         }
 
         override fun emit(value: K3StringOrDescriptor) {
