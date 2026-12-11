@@ -279,7 +279,8 @@ class ImeController(
                                 //  important: for codemirror6 in browsers, it is important that composing is disabled,
                                 //  else all sorts of weird behavior starts to occur
                                 info.isRichInputEditor &&
-                                info.inputAttributes.flagTextAutoCorrect
+                                info.inputAttributes.flagTextAutoCorrect &&
+                                !info.inputAttributes.variation.isWeb
                         }
                     )
                     .withIncognitoMode(
@@ -428,6 +429,18 @@ class ImeController(
         }
 
         override fun emitBackspace() {
+            val info = state.editor.info
+            if (info.isRawInputEditor) {
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
+                return
+            }
+            val textBefore = state.content.surroundingText.textBefore
+            if (textBefore.isNotEmpty() && textBefore[textBefore.length - 1] == '\n') {
+                // TODO check if there is a better solution, for now to properly support web multiline fields we
+                //  emulate KEYCODE_DEL
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
+                return
+            }
             super.emitBackspace()
             expectedContentQueue.push(state.content)
         }
@@ -456,7 +469,9 @@ class ImeController(
             if (info.isRawInputEditor) {
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
             } else {
-                emitText(NEWLINE_SEQ)
+                //emitText(NEWLINE_SEQ)
+                // TODO evaluate if it is a good idea to always send KEYCODE_ENTER
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
             }
         }
 

@@ -65,23 +65,32 @@ open class ImeEditor(
         )
     }
 
+    override fun replaceSelection(text: String, newComposition: K3TextRange?) {
+        val ic = ic.get() ?: return
+        ic.batchEdit {
+            setComposition(null)
+            commitText(text, 1)
+            setComposition(newComposition)
+        }
+    }
+
     // TODO this function is very heavy => we need to optimize k3lp to provide:
-    //  insertAtSelection() (for simple appends)
     //  deleteAroundSelection() for bksp/fw delete
-    //  in some cases replaceText() is needed due to the transform rules, but we abuse it waaaay too much
-    override fun replaceText(
+    //  in some cases replaceRange() is needed due to the transform rules, but we abuse it waaaay too much
+    override fun replaceRange(
         range: IntRange,
         text: String,
         newSelection: K3TextRange,
         newComposition: K3TextRange?,
     ) {
         val ic = ic.get() ?: return
-        ic.beginBatchEdit()
-        ic.setComposingRegion(range.first, range.last + 1)
-        ic.commitText(text, 1)
-        ic.setSelection(newSelection.start, newSelection.end)
-        setComposition(newComposition)
-        ic.endBatchEdit()
+        ic.batchEdit {
+            setComposition(null)
+            setSelection(range.first, range.last + 1)
+            commitText(text, 1)
+            setSelection(newSelection.start, newSelection.end)
+            setComposition(newComposition)
+        }
     }
 
     fun deleteSurroundingText(charsBefore: Int, charsAfter: Int) {
@@ -225,7 +234,7 @@ open class ImeEditor(
         }
     }
 
-    private inline fun InputConnection.batchEdit(block: () -> Unit) {
+    private inline fun InputConnection.batchEdit(block: InputConnection.() -> Unit) {
         contract {
             callsInPlace(block, InvocationKind.EXACTLY_ONCE)
         }

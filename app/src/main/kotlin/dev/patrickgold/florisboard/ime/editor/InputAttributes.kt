@@ -108,7 +108,7 @@ value class InputAttributes private constructor(val raw: Int) {
         fun toInt() = value
     }
 
-    enum class Variation(private val value: Int) {
+    enum class Variation(private val value: Int, val isWeb: Boolean = false) {
         NORMAL(0),
         DATE(1),
         EMAIL_ADDRESS(2),
@@ -123,9 +123,9 @@ value class InputAttributes private constructor(val raw: Int) {
         TIME(11),
         URI(12),
         VISIBLE_PASSWORD(13),
-        WEB_EDIT_TEXT(14),
-        WEB_EMAIL_ADDRESS(15),
-        WEB_PASSWORD(16);
+        WEB_EDIT_TEXT(14, isWeb = true),
+        WEB_EMAIL_ADDRESS(15, isWeb = true),
+        WEB_PASSWORD(16, isWeb = true);
 
         companion object {
             fun fromInt(int: Int) = entries.firstOrNull { it.value == int } ?: NORMAL
