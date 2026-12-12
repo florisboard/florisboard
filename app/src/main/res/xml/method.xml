@@ -9,7 +9,7 @@
     <!-- Add default system subtype so we can properly set the icon and label -->
     <subtype
         android:label="@string/floris_app_name"
-        android:icon="@mipmap/floris_app_icon"
+        android:icon="@drawable/ic_method"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="AsciiCapable"
         android:isAsciiCapable="true"

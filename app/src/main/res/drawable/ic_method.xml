@@ -1,0 +1,7 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- manually offset the ic_app_icon_monochrome because the viewport is adjusted for the launcher icons
+         and I don't want to duplicate it here -->
+    <item android:drawable="@drawable/ic_app_icon_monochrome"
+          android:left="-18dp" android:top="-18dp"
+          android:right="-18dp" android:bottom="-18dp" />
+</layer-list>
