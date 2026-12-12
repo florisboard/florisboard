@@ -120,6 +120,8 @@ private fun DevtoolsInputStateOverlay() {
     val info by remember { derivedStateOf { imeState.editor.info } }
     val content by remember { derivedStateOf { imeState.content } }
 
+    fun String.encodeNewlines() = replace("\n", "\\n")
+
     DevtoolsOverlayBox(title = "Input state overlay") {
         DevtoolsSubGroup(title = "EditorInfo") {
             DevtoolsText(text = "Type=${info.inputAttributes.type} Variation=${info.inputAttributes.variation} IsRich=${info.isRichInputEditor}")
@@ -128,9 +130,9 @@ private fun DevtoolsInputStateOverlay() {
         DevtoolsSubGroup(title = "EditorContent") {
             DevtoolsText(text = "Selection:   { start=${content.selection.start}, end=${content.selection.end} }")
             DevtoolsText(text = "Composition: { start=${content.composition?.start}, end=${content.composition?.end} }")
-            DevtoolsText(text = "Before: \"${content.surroundingText.textBefore}\"")
-            DevtoolsText(text = "Selected: \"${content.surroundingText.textSelected}\"")
-            DevtoolsText(text = "After: \"${content.surroundingText.textAfter}\"")
+            DevtoolsText(text = "Before: \"${content.surroundingText.textBefore.encodeNewlines()}\"")
+            DevtoolsText(text = "Selected: \"${content.surroundingText.textSelected.encodeNewlines()}\"")
+            DevtoolsText(text = "After: \"${content.surroundingText.textAfter.encodeNewlines()}\"")
             DevtoolsText(text = "Composition Text: ${content.compositionText}")
         }
     }

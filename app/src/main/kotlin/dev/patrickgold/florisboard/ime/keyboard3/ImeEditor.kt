@@ -30,6 +30,8 @@ import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
 import dev.patrickgold.florisboard.ime.editor.FlorisEditorInfo
 import dev.patrickgold.florisboard.ime.editor.ImeOptions
+import dev.patrickgold.florisboard.lib.devtools.flogDebug
+import org.florisboard.lib.android.AndroidVersion
 import org.k3lp.runtime.K3Editor
 import org.k3lp.runtime.K3SurroundingText
 import org.k3lp.runtime.K3TextRange
@@ -65,10 +67,17 @@ open class ImeEditor(
         )
     }
 
-    // TODO this function is very heavy => we need to optimize k3lp to provide:
-    //  insertAtSelection() (for simple appends)
-    //  deleteAroundSelection() for bksp/fw delete
-    //  in some cases replaceText() is needed due to the transform rules, but we abuse it waaaay too much
+    override fun replaceSelection(text: String, newComposition: K3TextRange?) {
+        val ic = ic.get() ?: return
+        ic.batchEdit {
+            ic.finishComposingText()
+            ic.commitText(text, 1)
+            if (newComposition != null) {
+                ic.setCompositionAssumingNoneSet(newComposition)
+            }
+        }
+    }
+
     override fun replaceText(
         range: IntRange,
         text: String,
@@ -76,17 +85,30 @@ open class ImeEditor(
         newComposition: K3TextRange?,
     ) {
         val ic = ic.get() ?: return
-        ic.beginBatchEdit()
-        ic.setComposingRegion(range.first, range.last + 1)
-        ic.commitText(text, 1)
-        ic.setSelection(newSelection.start, newSelection.end)
-        setComposition(newComposition)
-        ic.endBatchEdit()
-    }
-
-    fun deleteSurroundingText(charsBefore: Int, charsAfter: Int) {
-        val ic = ic.get() ?: return
-        ic.deleteSurroundingText(charsBefore, charsAfter)
+        val isNewCursorBeforeText = newSelection.isCollapsed() && newSelection.start <= range.first
+        val isNewCursorAfterText = newSelection.isCollapsed() && newSelection.end >= range.first + text.length
+        val isNewCursorWithinText = !isNewCursorBeforeText && !isNewCursorAfterText
+        val newCursorPosition = when {
+            isNewCursorBeforeText -> newSelection.start - range.first
+            isNewCursorAfterText -> newSelection.end - (range.first + text.length) + 1
+            else -> 1 // isNewCursorWithinText
+        }
+        flogDebug { "isNewCursor beforeText=$isNewCursorBeforeText afterText=$isNewCursorAfterText withinText=$isNewCursorWithinText, newCursorPosition = $newCursorPosition" }
+        ic.batchEdit {
+            if (AndroidVersion.ATLEAST_API34_U) {
+                ic.replaceText(range.first, range.last + 1, text, newCursorPosition, null)
+            } else {
+                ic.finishComposingText()
+                ic.setSelection(range.first, range.last + 1)
+                ic.commitText(text, newCursorPosition)
+            }
+            if (isNewCursorWithinText) {
+                ic.setSelection(newSelection.start, newSelection.end)
+            }
+            if (newComposition != null) {
+                ic.setCompositionAssumingNoneSet(newComposition)
+            }
+        }
     }
 
     fun performClipboardCopy(): Boolean {
@@ -225,15 +247,20 @@ open class ImeEditor(
         }
     }
 
+    private fun InputConnection.setCompositionAssumingNoneSet(newComposition: K3TextRange) {
+        if (newComposition.isCollapsed()) return
+        setComposingRegion(newComposition.start, newComposition.end)
+    }
+
     private inline fun InputConnection.batchEdit(block: () -> Unit) {
         contract {
             callsInPlace(block, InvocationKind.EXACTLY_ONCE)
         }
-        requestCursorUpdates(0)
+        //requestCursorUpdates(0)
         beginBatchEdit()
         block()
         endBatchEdit()
-        requestCursorUpdates(CURSOR_UPDATES)
+        //requestCursorUpdates(CURSOR_UPDATES)
     }
 
     companion object {

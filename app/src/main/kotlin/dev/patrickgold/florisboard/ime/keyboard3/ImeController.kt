@@ -279,7 +279,8 @@ class ImeController(
                                 //  important: for codemirror6 in browsers, it is important that composing is disabled,
                                 //  else all sorts of weird behavior starts to occur
                                 info.isRichInputEditor &&
-                                info.inputAttributes.flagTextAutoCorrect
+                                info.inputAttributes.flagTextAutoCorrect &&
+                                !info.inputAttributes.variation.isWeb
                         }
                     )
                     .withIncognitoMode(
@@ -300,11 +301,22 @@ class ImeController(
         fun handleUpdateSelection(newSelection: K3TextRange) {
             val content = expectedContentQueue.popUntilOrNull { it.selection == newSelection }
             if (content != null) {
-                flogDebug { "DEDUPLICATED!!1" }
-                return
+                if (content.hasSufficientCtx()) {
+                    flogDebug { "expected content match -> deduplicate" }
+                    return
+                } else {
+                    flogDebug { "expected content match but insufficient ctx -> re-query content" }
+                }
+            } else {
+                flogDebug { "no expected content matched -> re-query content" }
             }
+            expectedContentQueue.clear()
             resetContent(newSelection, state.editor.getSurroundingText(50, 10))
             expectedContentQueue.push(state.content)
+        }
+
+        private fun K3Content.hasSufficientCtx(): Boolean {
+            return offset == 0 || surroundingText.textBefore.length > 8
         }
 
         override fun emit(value: K3StringOrDescriptor) {
@@ -428,8 +440,60 @@ class ImeController(
         }
 
         override fun emitBackspace() {
+            val info = state.editor.info
+            if (info.isRawInputEditor) {
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
+                return
+            }
+            val textBefore = state.content.surroundingText.textBefore
+            if (textBefore.isNotEmpty() && textBefore[textBefore.length - 1] == '\n') {
+                // TODO check if there is a better solution, for now to properly support web multiline fields we
+                //  emulate KEYCODE_DEL
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
+                expectedContentQueue.clear()
+                return
+            }
             super.emitBackspace()
             expectedContentQueue.push(state.content)
+        }
+
+        fun emitForwardDelete() {
+            val info = state.editor.info
+            if (info.isRawInputEditor) {
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
+                return
+            }
+            val textAfter = state.content.surroundingText.textAfter
+            if (textAfter.isNotEmpty() && textAfter[0] == '\n') {
+                // TODO check if there is a better solution, for now to properly support web multiline fields we
+                //  emulate KEYCODE_FORWARD_DEL
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
+                expectedContentQueue.clear()
+                return
+            }
+            // TODO below should be properly implemented by k3lp:
+            if (state.content.selection.isNotCollapsed()) {
+                emitBackspace()
+            } else {
+                val newSurroundingText = state.content.surroundingText.copy(
+                    textAfter = state.content.surroundingText.textAfter.let { text ->
+                        // TODO unicode
+                        if (text.isEmpty()) text else text.substring(1)
+                    },
+                )
+                state = state.copy(
+                    content = state.content.copy(
+                        surroundingText = newSurroundingText,
+                    ),
+                )
+                // TODO range selects exactly the first char after without further checks!!
+                state.editor.replaceText(
+                    range = state.content.selection.min.let { it..it },
+                    text = "",
+                    newSelection = state.content.selection,
+                    newComposition = state.content.composition,
+                )
+            }
         }
 
         override fun emitEnter() {
@@ -456,35 +520,14 @@ class ImeController(
             if (info.isRawInputEditor) {
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
             } else {
-                emitText(NEWLINE_SEQ)
+                //emitText(NEWLINE_SEQ)
+                // TODO evaluate if it is a good idea to always send KEYCODE_ENTER
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
             }
         }
 
         fun emitEnterAction(action: ImeOptions.Action) {
             state.editor.performEditorAction(action)
-        }
-
-        fun emitForwardDelete() {
-            // TODO request additional text if too low on context length
-            if (state.content.selection.isNotCollapsed()) {
-                emitBackspace()
-            } else {
-                val newSurroundingText = state.content.surroundingText.copy(
-                    textAfter = state.content.surroundingText.textAfter.let { text ->
-                        // TODO unicode
-                        if (text.isEmpty()) text else text.substring(1)
-                    },
-                )
-                state = state.copy(
-                    content = state.content.copy(
-                        surroundingText = newSurroundingText,
-                    ),
-                )
-                state.editor.deleteSurroundingText(
-                    charsBefore = 0,
-                    charsAfter = 1, // TODO
-                )
-            }
         }
 
         fun emitCandidate(candidate: SuggestionCandidate) {
