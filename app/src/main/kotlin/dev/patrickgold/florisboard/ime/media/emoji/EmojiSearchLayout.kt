@@ -91,7 +91,7 @@ fun EmojiSearchLayout(
             var value by mutableStateOf(TextFieldValue())
 
             override fun replaceSelection(text: String, newComposition: K3TextRange?) {
-                replaceRange(
+                replaceText(
                     range = K3TextRange(value.selection.min, value.selection.max).asRange(),
                     text = text,
                     newSelection = K3TextRange(value.selection.min + text.length),
@@ -99,7 +99,7 @@ fun EmojiSearchLayout(
                 )
             }
 
-            override fun replaceRange(range: IntRange, text: String, newSelection: K3TextRange, newComposition: K3TextRange?) {
+            override fun replaceText(range: IntRange, text: String, newSelection: K3TextRange, newComposition: K3TextRange?) {
                 value = value.copy(
                     text = value.text.replaceRange(range, text),
                     selection = newSelection.let { TextRange(it.start, it.end) },
