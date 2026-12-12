@@ -450,10 +450,50 @@ class ImeController(
                 // TODO check if there is a better solution, for now to properly support web multiline fields we
                 //  emulate KEYCODE_DEL
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
+                expectedContentQueue.clear()
                 return
             }
             super.emitBackspace()
             expectedContentQueue.push(state.content)
+        }
+
+        fun emitForwardDelete() {
+            val info = state.editor.info
+            if (info.isRawInputEditor) {
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
+                return
+            }
+            val textAfter = state.content.surroundingText.textAfter
+            if (textAfter.isNotEmpty() && textAfter[0] == '\n') {
+                // TODO check if there is a better solution, for now to properly support web multiline fields we
+                //  emulate KEYCODE_FORWARD_DEL
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
+                expectedContentQueue.clear()
+                return
+            }
+            // TODO below should be properly implemented by k3lp:
+            if (state.content.selection.isNotCollapsed()) {
+                emitBackspace()
+            } else {
+                val newSurroundingText = state.content.surroundingText.copy(
+                    textAfter = state.content.surroundingText.textAfter.let { text ->
+                        // TODO unicode
+                        if (text.isEmpty()) text else text.substring(1)
+                    },
+                )
+                state = state.copy(
+                    content = state.content.copy(
+                        surroundingText = newSurroundingText,
+                    ),
+                )
+                // TODO range selects exactly the first char after without further checks!!
+                state.editor.replaceText(
+                    range = state.content.selection.min.let { it..it },
+                    text = "",
+                    newSelection = state.content.selection,
+                    newComposition = state.content.composition,
+                )
+            }
         }
 
         override fun emitEnter() {
@@ -488,29 +528,6 @@ class ImeController(
 
         fun emitEnterAction(action: ImeOptions.Action) {
             state.editor.performEditorAction(action)
-        }
-
-        fun emitForwardDelete() {
-            // TODO request additional text if too low on context length
-            if (state.content.selection.isNotCollapsed()) {
-                emitBackspace()
-            } else {
-                val newSurroundingText = state.content.surroundingText.copy(
-                    textAfter = state.content.surroundingText.textAfter.let { text ->
-                        // TODO unicode
-                        if (text.isEmpty()) text else text.substring(1)
-                    },
-                )
-                state = state.copy(
-                    content = state.content.copy(
-                        surroundingText = newSurroundingText,
-                    ),
-                )
-                state.editor.deleteSurroundingText(
-                    charsBefore = 0,
-                    charsAfter = 1, // TODO
-                )
-            }
         }
 
         fun emitCandidate(candidate: SuggestionCandidate) {

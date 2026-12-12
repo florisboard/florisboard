@@ -111,11 +111,6 @@ open class ImeEditor(
         }
     }
 
-    fun deleteSurroundingText(charsBefore: Int, charsAfter: Int) {
-        val ic = ic.get() ?: return
-        ic.deleteSurroundingText(charsBefore, charsAfter)
-    }
-
     fun performClipboardCopy(): Boolean {
         val ic = ic.get() ?: return false
         return ic.performContextMenuAction(android.R.id.copy)
