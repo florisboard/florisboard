@@ -5,11 +5,11 @@
     "--primary-variant": "#0066D6",
     "--secondary": "#0A84FF",
     "--secondary-variant": "#0066D6",
-    "--background": "#1C1C1E",
-    "--background-variant": "#2C2C2E",
-    "--surface": "#4F4F54",
-    "--surface-variant": "#6B6B71",
-    "--popup-surface": "#6B6B71",
+    "--background": "#1C1C1EB3",
+    "--background-variant": "#2C2C2EB3",
+    "--surface": "#FFFFFF38",
+    "--surface-variant": "#FFFFFF5C",
+    "--popup-surface": "#5A5A60F2",
     "--focused-popup-surface": "#0A84FF",
     "--drag-marker": "rgb(255,0,0)",
     "--spacer-color": "rgba(255,255,255,0.18)",
@@ -24,9 +24,9 @@
     "--shape": "rounded-corner(10dp, 10dp, 10dp, 10dp)",
     "--shape-variant": "rounded-corner(16dp, 16dp, 16dp, 16dp)",
     "--shape-chip": "rounded-corner(50%, 50%, 50%, 50%)",
-    "--fn-surface": "#343438",
-    "--fn-surface-pressed": "#4F4F54",
-    "--glass-border": "rgba(255,255,255,0.14)"
+    "--fn-surface": "#FFFFFF1F",
+    "--fn-surface-pressed": "#FFFFFF4D",
+    "--glass-border": "#FFFFFF2E"
   },
   "window": {
     "background": "var(--background)",
@@ -67,7 +67,9 @@
     "foreground": "var(--on-surface)",
     "font-size": "23sp",
     "shape": "var(--shape)",
-    "shadow-elevation": "1dp",
+    "shadow-elevation": "0dp",
+    "border-color": "var(--glass-border)",
+    "border-width": "1dp",
     "text-max-lines": "1"
   },
   "key:pressed": {
