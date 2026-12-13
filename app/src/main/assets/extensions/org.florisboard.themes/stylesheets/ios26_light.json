@@ -5,11 +5,11 @@
     "--primary-variant": "#0062CC",
     "--secondary": "#007AFF",
     "--secondary-variant": "#0062CC",
-    "--background": "#D3D5DB",
-    "--background-variant": "#C4C7CF",
-    "--surface": "#FFFFFF",
-    "--surface-variant": "#ADB2BC",
-    "--popup-surface": "#FFFFFF",
+    "--background": "#D3D5DBB3",
+    "--background-variant": "#C4C7CFB3",
+    "--surface": "#FFFFFFB8",
+    "--surface-variant": "#FFFFFFE0",
+    "--popup-surface": "#FFFFFFF2",
     "--focused-popup-surface": "#007AFF",
     "--drag-marker": "rgb(255,0,0)",
     "--spacer-color": "rgba(60,60,67,0.25)",
@@ -24,9 +24,9 @@
     "--shape": "rounded-corner(10dp, 10dp, 10dp, 10dp)",
     "--shape-variant": "rounded-corner(16dp, 16dp, 16dp, 16dp)",
     "--shape-chip": "rounded-corner(50%, 50%, 50%, 50%)",
-    "--fn-surface": "#ADB2BC",
-    "--fn-surface-pressed": "#FFFFFF",
-    "--glass-border": "rgba(255,255,255,0.6)"
+    "--fn-surface": "#ADB2BC80",
+    "--fn-surface-pressed": "#FFFFFFD9",
+    "--glass-border": "#FFFFFF99"
   },
   "window": {
     "background": "var(--background)",
@@ -67,11 +67,13 @@
     "foreground": "var(--on-surface)",
     "font-size": "23sp",
     "shape": "var(--shape)",
-    "shadow-elevation": "1dp",
+    "shadow-elevation": "0dp",
+    "border-color": "var(--glass-border)",
+    "border-width": "1dp",
     "text-max-lines": "1"
   },
   "key:pressed": {
-    "background": "var(--fn-surface)",
+    "background": "var(--surface-variant)",
     "foreground": "var(--on-surface)"
   },
   "key[code=10]": {
