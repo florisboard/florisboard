@@ -256,11 +256,12 @@ open class ImeEditor(
         contract {
             callsInPlace(block, InvocationKind.EXACTLY_ONCE)
         }
-        //requestCursorUpdates(0)
         beginBatchEdit()
-        block()
-        endBatchEdit()
-        //requestCursorUpdates(CURSOR_UPDATES)
+        try {
+            block()
+        } finally {
+            endBatchEdit()
+        }
     }
 
     companion object {
