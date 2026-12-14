@@ -20,6 +20,7 @@ import android.content.Context
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.FormatClear
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Phone
@@ -126,6 +127,7 @@ data class ClipboardSuggestionCandidate(
     override val sourceProvider: SuggestionProvider?,
     val context: Context,
     val showSensitive: Boolean = false,
+    val forcePlainText: Boolean = false,
 ) : SuggestionCandidate {
     override val text: CharSequence = clipboardItem.displayText(context, showSensitive)
 
@@ -139,6 +141,7 @@ data class ClipboardSuggestionCandidate(
 
     override val icon: ImageVector = when (clipboardItem.type) {
         ItemType.TEXT -> when {
+            forcePlainText -> Icons.Default.FormatClear
             NetworkUtils.isEmailAddress(text) -> Icons.Default.Email
             NetworkUtils.isUrl(text) -> Icons.Default.Link
             NetworkUtils.isPhoneNumber(text) -> Icons.Default.Phone

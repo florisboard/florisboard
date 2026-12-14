@@ -535,7 +535,7 @@ class ImeController(
 //                candidate.sourceProvider?.notifySuggestionAccepted(subtypeManager.activeSubtype, candidate)
 //            }
             when (candidate) {
-                is ClipboardSuggestionCandidate -> emitClipboardItem(candidate.clipboardItem)
+                is ClipboardSuggestionCandidate -> emitClipboardItem(candidate.clipboardItem, candidate.forcePlainText)
                 else -> emitCompletion(candidate)
             }
         }

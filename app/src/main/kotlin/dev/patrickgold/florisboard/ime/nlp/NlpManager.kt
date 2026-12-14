@@ -466,6 +466,16 @@ class NlpManager(context: Context) {
                         ))
                     }
                 }
+                if (clipboardManager.canPasteWithFormatting(textItem)) {
+                    // The main chip will paste this clip with formatting,
+                    // so also offer a chip that pastes it as plain text
+                    add(ClipboardSuggestionCandidate(
+                        clipboardItem = textItem,
+                        sourceProvider = this@ClipboardSuggestionProvider,
+                        context = context,
+                        forcePlainText = true,
+                    ))
+                }
             }
         }
     }
