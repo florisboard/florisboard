@@ -440,17 +440,17 @@ class ImeController(
         }
 
         override fun emitBackspace() {
+            expectedContentQueue.clear()
             val info = state.editor.info
             if (info.isRawInputEditor) {
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
                 return
             }
             val textBefore = state.content.surroundingText.textBefore
-            if (textBefore.isNotEmpty() && textBefore[textBefore.length - 1] == '\n') {
+            if (textBefore.isEmpty() || textBefore.isNotEmpty() && textBefore[textBefore.length - 1] == '\n') {
                 // TODO check if there is a better solution, for now to properly support web multiline fields we
                 //  emulate KEYCODE_DEL
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
-                expectedContentQueue.clear()
                 return
             }
             super.emitBackspace()
@@ -458,17 +458,17 @@ class ImeController(
         }
 
         fun emitForwardDelete() {
+            expectedContentQueue.clear()
             val info = state.editor.info
             if (info.isRawInputEditor) {
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
                 return
             }
             val textAfter = state.content.surroundingText.textAfter
-            if (textAfter.isNotEmpty() && textAfter[0] == '\n') {
+            if (textAfter.isEmpty() || textAfter.isNotEmpty() && textAfter[0] == '\n') {
                 // TODO check if there is a better solution, for now to properly support web multiline fields we
                 //  emulate KEYCODE_FORWARD_DEL
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
-                expectedContentQueue.clear()
                 return
             }
             // TODO below should be properly implemented by k3lp:
@@ -493,6 +493,7 @@ class ImeController(
                     newSelection = state.content.selection,
                     newComposition = state.content.composition,
                 )
+                expectedContentQueue.push(state.content)
             }
         }
 
