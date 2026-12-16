@@ -89,11 +89,11 @@ open class ImeEditor(
         val isNewCursorAfterText = newSelection.isCollapsed() && newSelection.end >= range.first + text.length
         val isNewCursorWithinText = !isNewCursorBeforeText && !isNewCursorAfterText
         val newCursorPosition = when {
-            isNewCursorBeforeText -> newSelection.start - range.first
             isNewCursorAfterText -> newSelection.end - (range.first + text.length) + 1
+            isNewCursorBeforeText -> newSelection.start - range.first
             else -> 1 // isNewCursorWithinText
         }
-        flogDebug { "isNewCursor beforeText=$isNewCursorBeforeText afterText=$isNewCursorAfterText withinText=$isNewCursorWithinText, newCursorPosition = $newCursorPosition" }
+        flogDebug { "isNewCursor beforeText=$isNewCursorBeforeText afterText=$isNewCursorAfterText withinText=$isNewCursorWithinText, newCursorPosition = $newCursorPosition, newSelection = $newSelection" }
         ic.batchEdit {
             if (AndroidVersion.ATLEAST_API34_U) {
                 ic.replaceText(range.first, range.last + 1, text, newCursorPosition, null)
