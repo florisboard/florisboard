@@ -18,6 +18,10 @@ package dev.patrickgold.florisboard.ime.clipboard
 
 import android.content.ClipData
 import android.content.Context
+import android.text.Spanned
+import android.text.style.CharacterStyle
+import android.text.style.ParagraphStyle
+import androidx.core.text.getSpans
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.appContext
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardHistoryDao
@@ -39,6 +43,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.florisboard.lib.android.AndroidClipboardManager
 import org.florisboard.lib.android.AndroidClipboardManager_OnPrimaryClipChangedListener
+import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.clearPrimaryClipAnyApi
 import org.florisboard.lib.android.setOrClearPrimaryClip
 import org.florisboard.lib.android.systemService
@@ -399,6 +404,21 @@ class ClipboardManager(
     }
 
     /**
+     * Returns true if [item] should be pasted with its formatting: it is non-sensitive text, the cursor is in a
+     * normal text field, and the item is the clip currently on the system clipboard, which carries formatting.
+     *
+     * Reads the system clipboard on each call, so the answer is never stale.
+     */
+    fun canPasteWithFormatting(item: ClipboardItem?): Boolean {
+        if (item == null || item.type != ItemType.TEXT || item.isSensitive) return false
+        val editorInfo = appContext.imeController.snapshotState().editor.info
+        if (!editorInfo.isRichInputEditor) return false
+        val systemClip = systemClipboardManager.primaryClip
+        if (systemClip == null) return false
+        return systemClip.isFormatted() && item.isEqualTo(systemClip)
+    }
+
+    /**
      * Cleans up.
      *
      * Unregisters the system clipboard listener, cancels clipboard clean ups.
@@ -408,3 +428,16 @@ class ClipboardManager(
         cleanUpJob.cancel()
     }
 }
+
+private fun ClipData.isFormatted(): Boolean {
+    val copiedItem = getItemAt(0)
+    if (copiedItem.htmlText != null) return true
+    if (AndroidVersion.ATLEAST_API31_S) return description.isStyledText
+    val text = copiedItem.text
+    if (text !is Spanned) return false
+    return text.getCharacterStyles().isNotEmpty() || text.getParagraphStyles().isNotEmpty()
+}
+
+private fun Spanned.getCharacterStyles() = getSpans<CharacterStyle>()   // e.g. bold, italic, color, links
+
+private fun Spanned.getParagraphStyles() = getSpans<ParagraphStyle>()   // e.g. bullets, quotes, alignment
