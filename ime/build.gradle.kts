@@ -47,8 +47,10 @@ kotlin {
         androidMain.dependencies {
             implementation(projects.lib.android)
 
-            implementation(libs.androidx.core.ktx)
             implementation(libs.androidx.compose.ui.tooling.preview)
+            implementation(libs.androidx.core.ktx)
+            implementation(libs.androidx.lifecycle.service)
+            implementation(libs.androidx.lifecycle.viewmodel.ktx)
         }
     }
 }
