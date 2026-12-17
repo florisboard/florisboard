@@ -391,32 +391,7 @@ class NlpManager(context: Context) {
                         return@buildList
                     }
                     if (currentItem.type == ItemType.TEXT) {
-                        val text = currentItem.stringRepresentation()
-                        val matches = buildList {
-                            addAll(NetworkUtils.getEmailAddresses(text))
-                            addAll(NetworkUtils.getUrls(text))
-                            addAll(NetworkUtils.getPhoneNumbers(text))
-                        }
-                        matches.forEachIndexed { i, match ->
-                            val isUniqueMatch = matches.subList(0, i).all { prevMatch ->
-                                prevMatch.value != match.value && prevMatch.range.intersect(match.range).isEmpty()
-                            }
-                            if (match.value != text && isUniqueMatch) {
-                                add(ClipboardSuggestionCandidate(
-                                    clipboardItem = currentItem.copy(
-                                        // TODO: adjust regex of phone number so we don't need to manually strip the
-                                        //  parentheses from the match results
-                                        text = if (match.value.startsWith("(") && match.value.endsWith(")")) {
-                                            match.value.substring(1, match.value.length - 1)
-                                        } else {
-                                            match.value
-                                        }
-                                    ),
-                                    sourceProvider = this@ClipboardSuggestionProvider,
-                                    context = context,
-                                ))
-                            }
-                        }
+                        addAll(getExtraSuggestionsForText(currentItem))
                     }
                 }
             }
@@ -462,5 +437,36 @@ class NlpManager(context: Context) {
                     && !currentItem.text.isNullOrBlank()
                     && !blankStrRegex.matches(currentItem.text)
             }
+
+        private fun getExtraSuggestionsForText(textItem: ClipboardItem): List<SuggestionCandidate> {
+            return buildList {
+                val text = textItem.stringRepresentation()
+                val matches = buildList {
+                    addAll(NetworkUtils.getEmailAddresses(text))
+                    addAll(NetworkUtils.getUrls(text))
+                    addAll(NetworkUtils.getPhoneNumbers(text))
+                }
+                matches.forEachIndexed { i, match ->
+                    val isUniqueMatch = matches.subList(0, i).all { prevMatch ->
+                        prevMatch.value != match.value && prevMatch.range.intersect(match.range).isEmpty()
+                    }
+                    if (match.value != text && isUniqueMatch) {
+                        add(ClipboardSuggestionCandidate(
+                            clipboardItem = textItem.copy(
+                                // TODO: adjust regex of phone number so we don't need to manually strip the
+                                //  parentheses from the match results
+                                text = if (match.value.startsWith("(") && match.value.endsWith(")")) {
+                                    match.value.substring(1, match.value.length - 1)
+                                } else {
+                                    match.value
+                                }
+                            ),
+                            sourceProvider = this@ClipboardSuggestionProvider,
+                            context = context,
+                        ))
+                    }
+                }
+            }
+        }
     }
 }
