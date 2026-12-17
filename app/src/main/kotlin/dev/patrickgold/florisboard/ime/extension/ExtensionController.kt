@@ -165,8 +165,8 @@ class ExtensionController(
     }
 
     private class MutableIndex(initialStorage: Storage) {
-        private val bundledSource = MutableSource(ref = FlorisRef.assets(EXTENSIONS_PATH))
-        private val userSource = MutableSource(ref = FlorisRef.internal(EXTENSIONS_PATH))
+        private val bundledSource = MutableSource(ref = FlorisRef.flioAssets(EXTENSIONS_PATH))
+        private val userSource = MutableSource(ref = FlorisRef.flioData(EXTENSIONS_PATH))
 
         private var storage: Storage = initialStorage
 
@@ -321,7 +321,7 @@ class ExtensionController(
                 // on Android).
                 return
             }
-            if (source.ref.isInternal) {
+            if (source.ref.isFlioData) {
                 try {
                     storage.mkdirs(source.ref)
                 } catch (e: Throwable) {

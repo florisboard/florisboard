@@ -28,7 +28,7 @@ class FlorisAssetResolver(val theme: ThemeController.Theme) : SnyggAssetResolver
         require(uri.scheme == "flex")
         require(uri.authority.isNullOrEmpty())
         val extensionRef = checkNotNull(theme.extensionRef) { "Loaded directory was null" }
-        check(extensionRef.isCache || extensionRef.isInternal)
+        check(extensionRef.isFlioCache || extensionRef.isFlioData)
         val storage = checkNotNull(theme.storage) { "Storage was null" }
         // resolve implies within storage bounds & exists
         val (fs, extPath) = storage.resolve(extensionRef)

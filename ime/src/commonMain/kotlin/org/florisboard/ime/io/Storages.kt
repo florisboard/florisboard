@@ -79,7 +79,7 @@ inline fun <reified T> Storage.writeJson(
     writeText(ref, jsonStr)
 }
 
-private val WORKSPACES_BASE_REF = FlorisRef.cache("workspaces")
+private val WORKSPACES_BASE_REF = FlorisRef.flioCache("workspaces")
 
 fun Storage.createWorkspace(): FlorisRef {
     val id = Uuid.random().toHexDashString()

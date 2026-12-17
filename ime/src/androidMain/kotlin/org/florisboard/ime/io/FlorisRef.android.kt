@@ -20,7 +20,7 @@ import android.net.Uri
 import androidx.core.net.toUri
 
 fun FlorisRef.toAndroidUri(): Uri {
-    return url.toString().toUri()
+    return toString().toUri()
 }
 
 fun Uri.toFlorisRef(): FlorisRef {

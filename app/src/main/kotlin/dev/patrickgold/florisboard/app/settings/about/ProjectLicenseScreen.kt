@@ -59,7 +59,7 @@ fun ProjectLicenseScreen() {
                     .florisHorizontalScroll(),
             ) {
                 val licenseText = runCatching {
-                    storage.readText(FlorisRef.assets("license/project_license.txt"))
+                    storage.readText(FlorisRef.flioAssets("license/project_license.txt"))
                 }.getOrElse {
                     stringRes(R.string.about__project_license__error_license_text_failed, "error_message" to (it.message ?: ""))
                 }

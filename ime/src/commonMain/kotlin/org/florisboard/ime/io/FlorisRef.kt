@@ -20,8 +20,6 @@ import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import io.ktor.http.URLBuilder
 import io.ktor.http.URLProtocol
 import io.ktor.http.Url
-import io.ktor.http.appendEncodedPathSegments
-import io.ktor.http.authority
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.PrimitiveKind
@@ -34,56 +32,46 @@ import org.k3lp.lib.meta.source.SourceFileRef
 
 /**
  * A universal resource reference, capable to point to destinations within
- * FlorisBoard's app user interface screens, APK assets, cache and internal
- * storage, external resources provided to FlorisBoard via content URIs, as
- * well as hyperlinks.
+ * FlorisBoard's APK assets, cache and internal storage, and external resources
+ * provided to FlorisBoard via content URIs.
  *
  * [io.ktor.http.Url] is used as the underlying implementation for storing the
  * reference and also handles parsing of raw string Urls.
  *
  * The reference is immutable. If a change is required, consider constructing
  * a new reference with the provided builder methods.
- *
- * @property url The underlying Url, which can be used for external references
- *  to pass along to the system.
  */
 @Serializable(with = FlorisRef.Serializer::class)
 @JvmInline
-value class FlorisRef private constructor(internal val url: Url) : SourceFileRef {
+value class FlorisRef private constructor(private val url: Url) : SourceFileRef {
     companion object {
-        internal val PROTOCOL_FLORIS = URLProtocol.createOrDefault("florisboard")
+        private val PROTOCOL_FLIO = URLProtocol.createOrDefault("flio")
+        private val PROTOCOL_FLEX = URLProtocol.createOrDefault("flex")
 
-        internal const val AUTHORITY_APP_UI = "app-ui"
-
-        internal const val AUTHORITY_ASSETS = "assets"
-
-        internal const val AUTHORITY_CACHE = "cache"
-
-        internal const val AUTHORITY_INTERNAL = "internal"
-
-        private const val URL_HTTP_PREFIX = "http://"
-        private const val URL_HTTPS_PREFIX = "https://"
-        private const val URL_MAILTO_PREFIX = "mailto:"
+        private const val FS_ASSETS = "assets"
+        private const val FS_CACHE = "cache"
+        private const val FS_DATA = "data"
 
         private val OKIO_ROOT_PATH = "/".toPath()
 
-        /**
-         * Constructs a new [FlorisRef] pointing to a UI screen within the app
-         * user interface.
-         *
-         * @param path The relative path of the UI screen this ref should point
-         *  too, including optional data arguments.
-         *
-         * @return The newly constructed reference.
-         */
-        fun app(path: String): FlorisRef {
+        private fun from(protocol: URLProtocol, host: String, path: String): FlorisRef {
             val urlBuilder = URLBuilder(
-                protocol = PROTOCOL_FLORIS,
-                host = AUTHORITY_APP_UI,
+                protocol = protocol,
+                host = host,
                 pathSegments = path.toPath(normalize = true).segments,
             )
             return FlorisRef(urlBuilder.build())
         }
+
+        /**
+         * Constructs a new [FlorisRef] pointing to a resource on the filesystem pointed to by [fsId].
+         *
+         * @param fsId The filesystem id, used for identification of the filesystem by the storage implementation.
+         * @param path The relative path from the root of the filesystem.
+         *
+         * @return The newly constructed reference.
+         */
+        fun flio(fsId: String, path: String): FlorisRef = from(PROTOCOL_FLIO, fsId, path)
 
         /**
          * Constructs a new [FlorisRef] pointing to a resource within the
@@ -94,14 +82,7 @@ value class FlorisRef private constructor(internal val url: Url) : SourceFileRef
          *
          * @return The newly constructed reference.
          */
-        fun assets(path: String): FlorisRef {
-            val urlBuilder = URLBuilder(
-                protocol = PROTOCOL_FLORIS,
-                host = AUTHORITY_ASSETS,
-                pathSegments = path.toPath(normalize = true).segments,
-            )
-            return FlorisRef(urlBuilder.build())
-        }
+        fun flioAssets(path: String): FlorisRef = flio(FS_ASSETS, path)
 
         /**
          * Constructs a new [FlorisRef] pointing to a resource within the
@@ -111,41 +92,29 @@ value class FlorisRef private constructor(internal val url: Url) : SourceFileRef
          *
          * @return The newly constructed reference.
          */
-        fun cache(path: String): FlorisRef {
-            val urlBuilder = URLBuilder(
-                protocol = PROTOCOL_FLORIS,
-                host = AUTHORITY_CACHE,
-                pathSegments = path.toPath(normalize = true).segments,
-            )
-            return FlorisRef(urlBuilder.build())
-        }
+        fun flioCache(path: String): FlorisRef = flio(FS_CACHE, path)
 
         /**
-         * Constructs a new [FlorisRef] pointing to a resource within the
-         * internal storage of FlorisBoard.
+         * Constructs a new [FlorisRef] pointing to a resource within the persistent
+         * app data storage of FlorisBoard.
          *
          * @param path The relative path from the internal storage root directory.
          *
          * @return The newly constructed reference.
          */
-        fun internal(path: String): FlorisRef {
-            val urlBuilder = URLBuilder(
-                protocol = PROTOCOL_FLORIS,
-                host = AUTHORITY_INTERNAL,
-                pathSegments = path.toPath(normalize = true).segments,
-            )
-            return FlorisRef(urlBuilder.build())
-        }
+        fun flioData(path: String): FlorisRef = flio(FS_DATA, path)
 
         /**
-         * Constructs a new reference from given [uri], this can point to any
-         * destination, regardless of within FlorisBoard or not.
+         * Constructs a new [FlorisRef] pointing to a resource in an extension identified by [extId].
          *
-         * @param uri The destination, denoted by a system URI format.
+         * Example: `flex://com.example.test/path/to/file.txt`
+         *
+         * @param extId The extension ID.
+         * @param path The relative path of the resource within the extension.
          *
          * @return The newly constructed reference.
          */
-        fun from(uri: Url) = FlorisRef(uri)
+        fun flex(extId: String, path: String): FlorisRef = from(PROTOCOL_FLEX, extId, path)
 
         /**
          * Constructs a new reference from given [str], this can point to any
@@ -155,100 +124,54 @@ value class FlorisRef private constructor(internal val url: Url) : SourceFileRef
          *
          * @return The newly constructed reference.
          */
-        fun from(str: String): FlorisRef {
-            // First two entries only kept due to backwards-compatibility reasons.
-            return when {
-                str.startsWith("assets:") -> assets(str.substring(7))
-                str.startsWith("internal:") -> internal(str.substring(9))
-                else -> FlorisRef(Url(str))
-            }
-        }
-
-        /**
-         * Constructs a new reference from given [url], which is a URL.
-         *
-         * @param url An URL pointing to a web page. If the scheme is missing, `https` is assumed.
-         *
-         * @return The newly constructed reference.
-         */
-        fun fromUrl(url: String): FlorisRef {
-            return FlorisRef(when {
-                url.startsWith(URL_HTTP_PREFIX) ||
-                    url.startsWith(URL_HTTPS_PREFIX) ||
-                    url.startsWith(URL_MAILTO_PREFIX) -> Url(url)
-                else -> Url("$URL_HTTPS_PREFIX$url")
-            })
-        }
-
-        /**
-         * Constructs a new reference from given [scheme] and [path], this can
-         * point to any destination, regardless of within FlorisBoard or not.
-         *
-         * @param scheme The scheme of this reference.
-         * @param path The relative path of this reference.
-         *
-         * @return The newly constructed reference.
-         */
-        fun from(scheme: String, path: String): FlorisRef {
-            val urlBuilder = URLBuilder(
-                protocol = URLProtocol.createOrDefault(scheme),
-            )
-            urlBuilder.appendEncodedPathSegments(path)
-            return FlorisRef(urlBuilder.build())
-        }
+        fun from(str: String): FlorisRef = FlorisRef(Url(str))
     }
 
     /**
-     * True if the scheme and authority indicates a reference to an app user interface
-     * component (screen), false otherwise.
+     * True if this is a flio reference, false otherwise.
      */
-    val isAppUi: Boolean
-        get() = url.protocol == PROTOCOL_FLORIS && url.authority == AUTHORITY_APP_UI
+    val isFlio: Boolean
+        get() = url.protocol == PROTOCOL_FLIO
 
     /**
-     * True if the scheme and authority indicates a reference to a FlorisBoard APK asset
-     * resource, false otherwise.
+     * True if this is a flio reference pointing to the assets storage, false otherwise.
      */
-    val isAssets: Boolean
-        get() = url.protocol == PROTOCOL_FLORIS && url.authority == AUTHORITY_ASSETS
+    val isFlioAssets: Boolean
+        get() = isFlio && url.host == FS_ASSETS
 
     /**
-     * True if the scheme indicates a reference to a FlorisBoard cache
-     * resource, false otherwise.
+     * True if this is a flio reference pointing to the cache storage, false otherwise.
      */
-    val isCache: Boolean
-        get() = url.protocol == PROTOCOL_FLORIS && url.authority == AUTHORITY_CACHE
+    val isFlioCache: Boolean
+        get() = isFlio && url.host == FS_CACHE
 
     /**
-     * True if the scheme indicates a reference to a FlorisBoard internal
-     * storage resource, false otherwise.
+     * True if this is a flio reference pointing to the data storage, false otherwise.
      */
-    val isInternal: Boolean
-        get() = url.protocol == PROTOCOL_FLORIS && url.authority == AUTHORITY_INTERNAL
+    val isFlioData: Boolean
+        get() = isFlio && url.host == FS_DATA
 
     /**
-     * True if the scheme references any other external resource (URL, content
-     * resolver, etc.), false otherwise.
+     * True if this is a flex reference, false otherwise.
      */
-    val isExternal: Boolean
-        get() = url.protocol != PROTOCOL_FLORIS
+    val isFlex: Boolean
+        get() = url.protocol == PROTOCOL_FLEX
+
+    /**
+     * Returns the extension ID of this ref. Undefined behavior if [isFlex] does not hold.
+     */
+    val extensionId: String
+        get() = url.host
 
     /**
      * Returns the scheme of this URI, or an empty string if no scheme is
      * specified.
      */
-    val scheme: String
+    val protocolName: String
         get() = url.protocol.name
 
-    /**
-     * Returns the authority of this URI, or an empty string if no authority
-     * is specified.
-     */
-    val authority: String
-        get() = url.authority
-
     val okioAbsPath: Path
-        get() = url.encodedPath.toPath(normalize = true)
+        get() = OKIO_ROOT_PATH.resolve(url.encodedPath.toPath(normalize = true))
 
     /**
      * Returns the relative path of this URI, without a leading forward slash.
@@ -292,8 +215,8 @@ value class FlorisRef private constructor(internal val url: Url) : SourceFileRef
     }
 
     fun relativeTo(other: FlorisRef): String {
-        require(isAssets && other.isAssets || isCache && other.isCache || isInternal && other.isInternal) {
-            "relativeTo behavior is only defined for assets/cache/internal refs"
+        require((isFlio && other.isFlio || isFlex && other.isFlex) && url.host == other.url.host) {
+            "relativeTo is only defined for flio/flex refs and the respective file systems/extension IDs must match."
         }
         val relPath = okioAbsPath.relativeTo(other.okioAbsPath)
         return relPath.toString()

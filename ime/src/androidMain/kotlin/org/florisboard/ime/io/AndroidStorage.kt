@@ -21,7 +21,6 @@ import okio.FileSystem
 import okio.IOException
 import okio.Path
 import okio.Path.Companion.toOkioPath
-import okio.Path.Companion.toPath
 
 class AndroidStorage(
     val id: Int,
@@ -34,36 +33,36 @@ class AndroidStorage(
 
     override fun canAccessStorage(ref: FlorisRef): Boolean {
         return when {
-            ref.isAssets -> true
-            ref.isCache || ref.isInternal -> isUserUnlocked
+            ref.isFlioAssets -> true
+            ref.isFlioCache || ref.isFlioData -> isUserUnlocked
             else -> false
         }
     }
 
     override fun resolve(ref: FlorisRef): Pair<FileSystem, Path> {
         return when {
-            ref.isAssets -> {
+            ref.isFlioAssets -> {
                 assetFs to ref.okioRelPath
             }
-            ref.isCache -> {
+            ref.isFlioCache -> {
                 val base = context.cacheDir.toOkioPath()
                 val path = (base / ref.okioRelPath).normalized()
                 // TODO startsWith check
                 systemFs to path
             }
-            ref.isInternal -> {
+            ref.isFlioData -> {
                 val base = context.filesDir.toOkioPath()
                 val path = (base / ref.okioRelPath).normalized()
                 // TODO startsWith check
                 systemFs to path
             }
-            ref.scheme == "content" -> {
+            ref.protocolName == "content" -> {
                 // is this a hack? yes
                 // does it work? also yes :)
                 val path = ref.encodeBase64Path()
                 contentResolverFs to path
             }
-            else -> throw IOException("unknown ref scheme ${ref.scheme}")
+            else -> throw IOException("unknown ref scheme ${ref.protocolName}")
         }
     }
 }

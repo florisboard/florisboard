@@ -40,7 +40,7 @@ private val SCOPE_FOUNDATION = K3Descriptor("fl", "ext", "org.florisboard.k3.fou
 suspend fun loadFoundationKeyboard(imeController: ImeController, storage: Storage) {
     suspend fun loadAssetFile(path: String): TextSourceFile {
         val xml = withContext(Dispatchers.IO) {
-            val ref = FlorisRef.assets("extensions/org.florisboard.k3.foundation/$path")
+            val ref = FlorisRef.flioAssets("extensions/org.florisboard.k3.foundation/$path")
             storage.readText(ref)
         }
         val sourceFile = TextSourceFile(object : SourceFileRef {

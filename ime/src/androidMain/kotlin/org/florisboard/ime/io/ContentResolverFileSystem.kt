@@ -104,7 +104,7 @@ class ContentResolverFileSystem(
 }
 
 fun FlorisRef.encodeBase64Path(): Path {
-    return Base64.encode(url.toString().encodeToByteArray()).toPath()
+    return Base64.encode(toString().encodeToByteArray()).toPath()
 }
 
 fun Path.decodeBase64Path(): FlorisRef {

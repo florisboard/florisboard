@@ -27,6 +27,6 @@ sealed interface Extension<M : ExtensionManifest> {
     val sourceRef: FlorisRef
 
     fun canDelete(): Boolean {
-        return sourceRef.isInternal
+        return sourceRef.isFlioData
     }
 }
