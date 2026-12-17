@@ -14,46 +14,63 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.io
+package org.florisboard.ime.io
 
 import android.content.Context
 import okio.FileHandle
 import okio.FileMetadata
+import okio.FileNotFoundException
 import okio.FileSystem
 import okio.IOException
 import okio.Path
 import okio.Path.Companion.toPath
 import okio.Sink
 import okio.Source
-import okio.sink
 import okio.source
-import kotlin.io.encoding.Base64
 
-class ContentResolverFileSystem(
+class AssetFileSystem(
     val context: Context,
 ) : FileSystem() {
-    private fun throwUnsupported(): Nothing {
-        throw IOException("$this only supports source and sink operations")
-    }
-
     override fun canonicalize(path: Path): Path {
-        throwUnsupported()
+        return ROOT.resolve(path, normalize = true)
     }
 
     override fun metadataOrNull(path: Path): FileMetadata? {
-        throwUnsupported()
+        try {
+            context.assets.open(path.toString()).close()
+            return FileMetadata(isRegularFile = true)
+        } catch (_: FileNotFoundException) {
+            return try {
+                val list = context.assets.list(path.toString())
+                if (list.isNullOrEmpty()) {
+                    null
+                } else {
+                    FileMetadata(isDirectory = true)
+                }
+            } catch (_: IOException) {
+                null
+            }
+        } catch (_: IOException) {
+            return null
+        }
     }
 
     override fun list(dir: Path): List<Path> {
-        throwUnsupported()
+        val list = context.assets.list(dir.toString()) ?:
+            throw IOException("cannot list dir for '$dir'")
+        return list.map { name -> dir / name }
     }
 
     override fun listOrNull(dir: Path): List<Path>? {
-        throwUnsupported()
+        return try {
+            list(dir)
+        } catch (_: IOException) {
+            null
+        }
     }
 
     override fun openReadOnly(file: Path): FileHandle {
-        throwUnsupported()
+        TODO("Not yet implemented")
     }
 
     override fun openReadWrite(
@@ -61,52 +78,38 @@ class ContentResolverFileSystem(
         mustCreate: Boolean,
         mustExist: Boolean
     ): FileHandle {
-        throwUnsupported()
+        throw IOException("$this is read-only")
     }
 
     override fun source(file: Path): Source {
-        val uri = file.decodeBase64Path().uri
-        val contentResolver = context.contentResolver
-            ?: throw IOException("No content resolver available")
-        val inputStream = contentResolver.openInputStream(uri)
-            ?: throw IOException("Content provider recently crashed??")
-        return inputStream.source()
+        return context.assets.open(file.toString()).source()
     }
 
     override fun sink(file: Path, mustCreate: Boolean): Sink {
-        val uri = file.decodeBase64Path().uri
-        val contentResolver = context.contentResolver
-            ?: throw IOException("No content resolver available")
-        val outputStream = contentResolver.openOutputStream(uri)
-            ?: throw IOException("Content provider recently crashed??")
-        return outputStream.sink()
+        throw IOException("$this is read-only")
     }
 
     override fun appendingSink(file: Path, mustExist: Boolean): Sink {
-        throwUnsupported()
+        throw IOException("$this is read-only")
     }
 
     override fun createDirectory(dir: Path, mustCreate: Boolean) {
-        throwUnsupported()
+        throw IOException("$this is read-only")
     }
 
     override fun atomicMove(source: Path, target: Path) {
-        throwUnsupported()
+        throw IOException("$this is read-only")
     }
 
     override fun delete(path: Path, mustExist: Boolean) {
-        throwUnsupported()
+        throw IOException("$this is read-only")
     }
 
     override fun createSymlink(source: Path, target: Path) {
-        throwUnsupported()
+        throw IOException("$this is read-only")
     }
-}
 
-fun FlorisRef.encodeBase64Path(): Path {
-    return Base64.encode(uri.toString().encodeToByteArray()).toPath()
-}
-
-fun Path.decodeBase64Path(): FlorisRef {
-    return FlorisRef.from(Base64.decode(toString().encodeToByteArray()).decodeToString())
+    companion object {
+        private val ROOT = "/".toPath()
+    }
 }

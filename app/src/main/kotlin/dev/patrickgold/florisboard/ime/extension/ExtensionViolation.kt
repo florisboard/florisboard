@@ -16,7 +16,7 @@
 
 package dev.patrickgold.florisboard.ime.extension
 
-import dev.patrickgold.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.FlorisRef
 import org.k3lp.lib.meta.report.Report
 import org.k3lp.lib.meta.report.ReportLevel
 import org.k3lp.lib.meta.source.SourceFileRef

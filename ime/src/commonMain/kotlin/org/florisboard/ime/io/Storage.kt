@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.io
+package org.florisboard.ime.io
 
 import okio.FileMetadata
 import okio.FileSystem

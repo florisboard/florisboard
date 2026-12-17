@@ -86,10 +86,6 @@ import dev.patrickgold.florisboard.app.ext.ExtensionComponentListItem
 import dev.patrickgold.florisboard.ime.extension.ExtensionValidation
 import dev.patrickgold.florisboard.ime.extension.ThemeExtension
 import dev.patrickgold.florisboard.ime.extension.extPreviewTheme
-import dev.patrickgold.florisboard.ime.io.FlorisRef
-import dev.patrickgold.florisboard.ime.io.Storage
-import dev.patrickgold.florisboard.ime.io.readText
-import dev.patrickgold.florisboard.ime.io.writeText
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
@@ -108,6 +104,10 @@ import dev.patrickgold.jetpref.material.ui.JetPrefListItem
 import dev.patrickgold.jetpref.material.ui.JetPrefTextField
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.Storage
+import org.florisboard.ime.io.readText
+import org.florisboard.ime.io.writeText
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.florisVerticalScroll
 import org.florisboard.lib.compose.rippleClickable

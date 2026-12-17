@@ -16,12 +16,12 @@
 
 package dev.patrickgold.florisboard.ime.extension
 
-import dev.patrickgold.florisboard.ime.io.FlorisRef
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonNames
+import org.florisboard.ime.io.FlorisRef
 import org.florisboard.lib.snygg.color.MaterialYouFlags
 
 class ThemeExtension(

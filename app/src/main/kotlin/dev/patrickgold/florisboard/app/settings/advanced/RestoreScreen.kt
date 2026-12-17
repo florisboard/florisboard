@@ -101,13 +101,6 @@ import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
 import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.extension.LocalExtensionController
-import dev.patrickgold.florisboard.ime.io.AndroidStorage
-import dev.patrickgold.florisboard.ime.io.FlorisRef
-import dev.patrickgold.florisboard.ime.io.LocalStorageController
-import dev.patrickgold.florisboard.ime.io.createWorkspace
-import dev.patrickgold.florisboard.ime.io.queryFileName
-import dev.patrickgold.florisboard.ime.io.readJson
-import dev.patrickgold.florisboard.ime.io.unzip
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.inferFlorisApplication
@@ -118,6 +111,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import okio.IOException
+import org.florisboard.ime.io.AndroidStorage
+import org.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.LocalStorageController
+import org.florisboard.ime.io.createWorkspace
+import org.florisboard.ime.io.queryFileName
+import org.florisboard.ime.io.readJson
+import org.florisboard.ime.io.toFlorisRef
+import org.florisboard.ime.io.unzip
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.tryOrNull
 import java.text.DateFormat
@@ -201,7 +202,7 @@ fun RestoreScreen(isSetup: Boolean) {
                 try {
                     workspaceRef = storage.createWorkspace()
                     val zippedRef = workspaceRef.subRef(BackupDefaults.ARCHIVE_FILE_NAME)
-                    storage.copy(FlorisRef.from(uri), zippedRef)
+                    storage.copy(uri.toFlorisRef(), zippedRef)
                     val unzippedRef = workspaceRef.subRef(BackupDefaults.ARCHIVE_DIR_NAME)
                     storage.unzip(zippedRef, unzippedRef)
                     val metadata = storage.readJson<BackupArchiveMetadata>(unzippedRef.subRef(BackupDefaults.METADATA_JSON_NAME))

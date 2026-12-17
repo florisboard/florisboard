@@ -18,7 +18,7 @@ package dev.patrickgold.florisboard.ime.extension
 
 import android.net.Uri
 import dev.patrickgold.florisboard.BuildConfig
-import dev.patrickgold.florisboard.ime.io.Storage
+import org.florisboard.ime.io.Storage
 import org.k3lp.lib.meta.report.Report
 import org.k3lp.lib.meta.report.ReportLevel
 

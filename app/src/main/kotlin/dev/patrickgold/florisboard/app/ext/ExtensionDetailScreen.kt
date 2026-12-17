@@ -65,11 +65,11 @@ import dev.patrickgold.florisboard.ime.extension.Extension
 import dev.patrickgold.florisboard.ime.extension.ExtensionDefaults
 import dev.patrickgold.florisboard.ime.extension.LocalExtensionController
 import dev.patrickgold.florisboard.ime.extension.ThemeExtension
-import dev.patrickgold.florisboard.ime.io.FileRegistry
-import dev.patrickgold.florisboard.ime.io.FlorisRef
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import kotlinx.coroutines.launch
+import org.florisboard.ime.io.FileRegistry
+import org.florisboard.ime.io.toFlorisRef
 import org.florisboard.lib.compose.stringRes
 
 @Composable
@@ -96,7 +96,7 @@ fun ExtensionDetailScreen(
             if (uri == null) {
                 return@rememberLauncherForActivityResult
             }
-            val zipUriRef = FlorisRef.from(uri)
+            val zipUriRef = uri.toFlorisRef()
             scope.launch {
                 try {
                     extensionController.export(extensionId, zipUriRef)

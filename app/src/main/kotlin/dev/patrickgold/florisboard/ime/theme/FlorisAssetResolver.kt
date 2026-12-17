@@ -16,8 +16,8 @@
 
 package dev.patrickgold.florisboard.ime.theme
 
-import dev.patrickgold.florisboard.ime.io.canonicalizeOrNull
 import dev.patrickgold.florisboard.lib.devtools.flogError
+import org.florisboard.ime.io.canonicalizeOrNull
 import org.florisboard.lib.snygg.value.SnyggAssetResolver
 import java.net.URI
 

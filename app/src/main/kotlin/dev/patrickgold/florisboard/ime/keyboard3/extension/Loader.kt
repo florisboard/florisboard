@@ -16,14 +16,13 @@
 
 package dev.patrickgold.florisboard.ime.keyboard3.extension
 
-import android.net.Uri
-import dev.patrickgold.florisboard.ime.io.FlorisRef
-import dev.patrickgold.florisboard.ime.io.Storage
-import dev.patrickgold.florisboard.ime.io.readText
 import dev.patrickgold.florisboard.ime.keyboard3.ImeController
 import dev.patrickgold.florisboard.lib.devtools.flogError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.Storage
+import org.florisboard.ime.io.readText
 import org.k3lp.lib.meta.source.SourceFileRef
 import org.k3lp.lib.meta.source.TextSourceFile
 import org.k3lp.lib.text.K3Descriptor
@@ -32,6 +31,7 @@ import org.k3lp.model.K3CompileResult
 import org.k3lp.model.K3ImpliedImports
 import org.k3lp.model.K3ImportResolver
 import org.k3lp.model.compileToModel
+import androidx.core.net.toUri
 
 private val SCOPE_FOUNDATION = K3Descriptor("fl", "ext", "org.florisboard.k3.foundation")
 
@@ -51,7 +51,7 @@ suspend fun loadFoundationKeyboard(imeController: ImeController, storage: Storag
         return sourceFile
     }
     val importResolver = K3ImportResolver { path, _ ->
-        val relPath = "import/" + runCatching { Uri.parse(path).path?.removePrefix("/") ?: "" }.getOrDefault(path)
+        val relPath = "import/" + runCatching { path.toUri().path?.removePrefix("/") ?: "" }.getOrDefault(path)
         loadAssetFile(relPath)
     }
     val impliedImports = K3ImpliedImports(

@@ -22,10 +22,6 @@ import dev.patrickgold.florisboard.ime.extension.ExtensionComponentName
 import dev.patrickgold.florisboard.ime.extension.ExtensionController
 import dev.patrickgold.florisboard.ime.extension.ThemeExtension
 import dev.patrickgold.florisboard.ime.extension.extCoreTheme
-import dev.patrickgold.florisboard.ime.io.FlorisRef
-import dev.patrickgold.florisboard.ime.io.Storage
-import dev.patrickgold.florisboard.ime.io.StorageController
-import dev.patrickgold.florisboard.ime.io.readText
 import dev.patrickgold.florisboard.lib.util.TimeUtils.javaLocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,6 +34,10 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import org.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.Storage
+import org.florisboard.ime.io.StorageController
+import org.florisboard.ime.io.readText
 import org.florisboard.lib.snygg.SnyggStylesheet
 import org.florisboard.lib.snygg.value.SnyggStaticColorValue
 import java.time.LocalTime

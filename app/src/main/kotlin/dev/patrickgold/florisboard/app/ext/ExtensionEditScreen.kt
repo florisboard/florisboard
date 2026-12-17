@@ -61,10 +61,6 @@ import dev.patrickgold.florisboard.ime.extension.Keyboard3Extension
 import dev.patrickgold.florisboard.ime.extension.LocalExtensionController
 import dev.patrickgold.florisboard.ime.extension.ThemeExtension
 import dev.patrickgold.florisboard.ime.extension.isValid
-import dev.patrickgold.florisboard.ime.io.FlorisRef
-import dev.patrickgold.florisboard.ime.io.LocalStorageController
-import dev.patrickgold.florisboard.ime.io.createWorkspace
-import dev.patrickgold.florisboard.ime.io.writeJson
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.florisboard.app.components.FlorisUnsavedChangesDialog
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
@@ -74,6 +70,10 @@ import okio.IOException
 import dev.patrickgold.florisboard.app.components.FlorisBottomBarPrimaryButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBarSecondaryButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBar
+import org.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.LocalStorageController
+import org.florisboard.ime.io.createWorkspace
+import org.florisboard.ime.io.writeJson
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.tryOrNull
 import kotlin.reflect.KClass

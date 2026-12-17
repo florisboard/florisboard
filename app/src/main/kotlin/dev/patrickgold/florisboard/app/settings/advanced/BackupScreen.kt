@@ -50,12 +50,6 @@ import dev.patrickgold.florisboard.app.components.SegmentedRadioListItem
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
 import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.extension.LocalExtensionController
-import dev.patrickgold.florisboard.ime.io.FileRegistry
-import dev.patrickgold.florisboard.ime.io.FlorisRef
-import dev.patrickgold.florisboard.ime.io.LocalStorageController
-import dev.patrickgold.florisboard.ime.io.createWorkspace
-import dev.patrickgold.florisboard.ime.io.writeJson
-import dev.patrickgold.florisboard.ime.io.zip
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.inferFlorisApplication
@@ -63,6 +57,12 @@ import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.runtime.AndroidAppDataStorage
 import dev.patrickgold.jetpref.datastore.runtime.FileBasedStorage
 import kotlinx.coroutines.launch
+import org.florisboard.ime.io.FileRegistry
+import org.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.LocalStorageController
+import org.florisboard.ime.io.createWorkspace
+import org.florisboard.ime.io.writeJson
+import org.florisboard.ime.io.zip
 import org.florisboard.lib.android.writeFromFile
 import org.florisboard.lib.compose.stringRes
 

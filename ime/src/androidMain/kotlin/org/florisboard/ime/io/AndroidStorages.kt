@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.io
+package org.florisboard.ime.io
 
 import android.net.Uri
 import android.provider.OpenableColumns

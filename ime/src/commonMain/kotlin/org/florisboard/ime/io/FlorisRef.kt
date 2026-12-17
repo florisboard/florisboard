@@ -14,10 +14,14 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.io
+package org.florisboard.ime.io
 
-import android.net.Uri
 import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
+import io.ktor.http.URLBuilder
+import io.ktor.http.URLProtocol
+import io.ktor.http.Url
+import io.ktor.http.appendEncodedPathSegments
+import io.ktor.http.authority
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.PrimitiveKind
@@ -34,20 +38,20 @@ import org.k3lp.lib.meta.source.SourceFileRef
  * storage, external resources provided to FlorisBoard via content URIs, as
  * well as hyperlinks.
  *
- * [android.net.Uri] is used as the underlying implementation for storing the
- * reference and also handles parsing of raw string URIs.
+ * [io.ktor.http.Url] is used as the underlying implementation for storing the
+ * reference and also handles parsing of raw string Urls.
  *
  * The reference is immutable. If a change is required, consider constructing
  * a new reference with the provided builder methods.
  *
- * @property uri The underlying URI, which can be used for external references
+ * @property url The underlying Url, which can be used for external references
  *  to pass along to the system.
  */
 @Serializable(with = FlorisRef.Serializer::class)
 @JvmInline
-value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
+value class FlorisRef private constructor(internal val url: Url) : SourceFileRef {
     companion object {
-        internal const val SCHEME_FLORIS = "florisboard"
+        internal val PROTOCOL_FLORIS = URLProtocol.createOrDefault("florisboard")
 
         internal const val AUTHORITY_APP_UI = "app-ui"
 
@@ -72,11 +76,13 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
          *
          * @return The newly constructed reference.
          */
-        fun app(path: String) = Uri.Builder().run {
-            scheme(SCHEME_FLORIS)
-            authority(AUTHORITY_APP_UI)
-            encodedPath(path)
-            FlorisRef(build())
+        fun app(path: String): FlorisRef {
+            val urlBuilder = URLBuilder(
+                protocol = PROTOCOL_FLORIS,
+                host = AUTHORITY_APP_UI,
+                pathSegments = path.toPath(normalize = true).segments,
+            )
+            return FlorisRef(urlBuilder.build())
         }
 
         /**
@@ -88,11 +94,13 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
          *
          * @return The newly constructed reference.
          */
-        fun assets(path: String) = Uri.Builder().run {
-            scheme(SCHEME_FLORIS)
-            authority(AUTHORITY_ASSETS)
-            encodedPath(path)
-            FlorisRef(build())
+        fun assets(path: String): FlorisRef {
+            val urlBuilder = URLBuilder(
+                protocol = PROTOCOL_FLORIS,
+                host = AUTHORITY_ASSETS,
+                pathSegments = path.toPath(normalize = true).segments,
+            )
+            return FlorisRef(urlBuilder.build())
         }
 
         /**
@@ -103,11 +111,13 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
          *
          * @return The newly constructed reference.
          */
-        fun cache(path: String) = Uri.Builder().run {
-            scheme(SCHEME_FLORIS)
-            authority(AUTHORITY_CACHE)
-            encodedPath(path)
-            FlorisRef(build())
+        fun cache(path: String): FlorisRef {
+            val urlBuilder = URLBuilder(
+                protocol = PROTOCOL_FLORIS,
+                host = AUTHORITY_CACHE,
+                pathSegments = path.toPath(normalize = true).segments,
+            )
+            return FlorisRef(urlBuilder.build())
         }
 
         /**
@@ -118,11 +128,13 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
          *
          * @return The newly constructed reference.
          */
-        fun internal(path: String) = Uri.Builder().run {
-            scheme(SCHEME_FLORIS)
-            authority(AUTHORITY_INTERNAL)
-            encodedPath(path)
-            FlorisRef(build())
+        fun internal(path: String): FlorisRef {
+            val urlBuilder = URLBuilder(
+                protocol = PROTOCOL_FLORIS,
+                host = AUTHORITY_INTERNAL,
+                pathSegments = path.toPath(normalize = true).segments,
+            )
+            return FlorisRef(urlBuilder.build())
         }
 
         /**
@@ -133,7 +145,7 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
          *
          * @return The newly constructed reference.
          */
-        fun from(uri: Uri) = FlorisRef(uri)
+        fun from(uri: Url) = FlorisRef(uri)
 
         /**
          * Constructs a new reference from given [str], this can point to any
@@ -148,7 +160,7 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
             return when {
                 str.startsWith("assets:") -> assets(str.substring(7))
                 str.startsWith("internal:") -> internal(str.substring(9))
-                else -> FlorisRef(Uri.parse(str))
+                else -> FlorisRef(Url(str))
             }
         }
 
@@ -163,8 +175,8 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
             return FlorisRef(when {
                 url.startsWith(URL_HTTP_PREFIX) ||
                     url.startsWith(URL_HTTPS_PREFIX) ||
-                    url.startsWith(URL_MAILTO_PREFIX) -> Uri.parse(url)
-                else -> Uri.parse("$URL_HTTPS_PREFIX$url").normalizeScheme()
+                    url.startsWith(URL_MAILTO_PREFIX) -> Url(url)
+                else -> Url("$URL_HTTPS_PREFIX$url")
             })
         }
 
@@ -177,10 +189,12 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
          *
          * @return The newly constructed reference.
          */
-        fun from(scheme: String, path: String) = Uri.Builder().run {
-            scheme(scheme)
-            encodedPath(path)
-            FlorisRef(build())
+        fun from(scheme: String, path: String): FlorisRef {
+            val urlBuilder = URLBuilder(
+                protocol = URLProtocol.createOrDefault(scheme),
+            )
+            urlBuilder.appendEncodedPathSegments(path)
+            return FlorisRef(urlBuilder.build())
         }
     }
 
@@ -189,52 +203,52 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
      * component (screen), false otherwise.
      */
     val isAppUi: Boolean
-        get() = uri.scheme == SCHEME_FLORIS && uri.authority == AUTHORITY_APP_UI
+        get() = url.protocol == PROTOCOL_FLORIS && url.authority == AUTHORITY_APP_UI
 
     /**
      * True if the scheme and authority indicates a reference to a FlorisBoard APK asset
      * resource, false otherwise.
      */
     val isAssets: Boolean
-        get() = uri.scheme == SCHEME_FLORIS && uri.authority == AUTHORITY_ASSETS
+        get() = url.protocol == PROTOCOL_FLORIS && url.authority == AUTHORITY_ASSETS
 
     /**
      * True if the scheme indicates a reference to a FlorisBoard cache
      * resource, false otherwise.
      */
     val isCache: Boolean
-        get() = uri.scheme == SCHEME_FLORIS && uri.authority == AUTHORITY_CACHE
+        get() = url.protocol == PROTOCOL_FLORIS && url.authority == AUTHORITY_CACHE
 
     /**
      * True if the scheme indicates a reference to a FlorisBoard internal
      * storage resource, false otherwise.
      */
     val isInternal: Boolean
-        get() = uri.scheme == SCHEME_FLORIS && uri.authority == AUTHORITY_INTERNAL
+        get() = url.protocol == PROTOCOL_FLORIS && url.authority == AUTHORITY_INTERNAL
 
     /**
      * True if the scheme references any other external resource (URL, content
      * resolver, etc.), false otherwise.
      */
     val isExternal: Boolean
-        get() = uri.scheme != SCHEME_FLORIS
+        get() = url.protocol != PROTOCOL_FLORIS
 
     /**
      * Returns the scheme of this URI, or an empty string if no scheme is
      * specified.
      */
     val scheme: String
-        get() = uri.scheme ?: ""
+        get() = url.protocol.name
 
     /**
      * Returns the authority of this URI, or an empty string if no authority
      * is specified.
      */
     val authority: String
-        get() = uri.authority ?: ""
+        get() = url.authority
 
     val okioAbsPath: Path
-        get() = uri.path?.toPath(normalize = true) ?: OKIO_ROOT_PATH
+        get() = url.encodedPath.toPath(normalize = true)
 
     /**
      * Returns the relative path of this URI, without a leading forward slash.
@@ -254,10 +268,10 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
     val parentRef: FlorisRef?
         get() {
             val parent = okioAbsPath.parent ?: return null
-            return from(uri.buildUpon().run {
-                encodedPath(parent.toString())
-                build()
-            })
+            return URLBuilder(url).run {
+                pathSegments = parent.segments
+                FlorisRef(build())
+            }
         }
 
     /**
@@ -271,10 +285,10 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
         val relPath = relPathStr.toPath(normalize = true)
         require(relPath.isRelative)
         val newAbsPath = (okioAbsPath / relPath).normalized()
-        return from(uri.buildUpon().run {
-            encodedPath(newAbsPath.toString())
-            build()
-        })
+        return URLBuilder(url).run {
+            pathSegments = newAbsPath.segments
+            FlorisRef(build())
+        }
     }
 
     fun relativeTo(other: FlorisRef): String {
@@ -289,7 +303,7 @@ value class FlorisRef private constructor(val uri: Uri) : SourceFileRef {
      * Returns the encoded string representation of this URI.
      */
     override fun toString(): String {
-        return uri.toString()
+        return url.toString()
     }
 
     object Serializer : PreferenceSerializer<FlorisRef>, KSerializer<FlorisRef> {

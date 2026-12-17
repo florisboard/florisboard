@@ -8,9 +8,12 @@ plugins {
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlinx.kover)
+    alias(libs.plugins.ksp)
 }
 
 kotlin {
+    jvm()
+
     android {
         namespace = "org.florisboard.ime"
         compileSdk = providers.gradleProperty("projectCompileSdk").get().toInt()
@@ -38,11 +41,17 @@ kotlin {
             implementation(libs.compose.multiplatform.material3)
             // TODO: remove and replace with imageVector or XML assets.
             implementation(libs.compose.multiplatform.material.icons.extended)
+            implementation(libs.k3lp.core)
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.ktor.http)
+            implementation(libs.okio)
+            implementation(libs.patrickgold.jetpref.datastore.model)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test.junit5)
         }
+
+        jvmMain.dependencies {}
 
         androidMain.dependencies {
             implementation(projects.lib.android)
@@ -52,6 +61,16 @@ kotlin {
             implementation(libs.androidx.lifecycle.service)
             implementation(libs.androidx.lifecycle.viewmodel.ktx)
         }
+    }
+}
+
+dependencies {
+    listOf(
+        "kspCommonMainMetadata",
+        "kspAndroid",
+        "kspJvm",
+    ).forEach { configuration ->
+        add(configuration, libs.patrickgold.jetpref.datastore.model.processor)
     }
 }
 

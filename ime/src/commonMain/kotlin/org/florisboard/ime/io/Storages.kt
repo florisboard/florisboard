@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.io
+package org.florisboard.ime.io
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.StringFormat

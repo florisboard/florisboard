@@ -14,18 +14,15 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.io
+package org.florisboard.ime.io
 
-import androidx.compose.runtime.staticCompositionLocalOf
-import kotlinx.coroutines.flow.StateFlow
+import android.net.Uri
+import androidx.core.net.toUri
 
-/**
- * Provides the [StorageController] instance this composition tree is associated with.
- */
-val LocalStorageController = staticCompositionLocalOf<StorageController> {
-    error("No storage controller is associated with this composition tree.")
+fun FlorisRef.toAndroidUri(): Uri {
+    return url.toString().toUri()
 }
 
-interface StorageController {
-    val activeStorage: StateFlow<Storage>
+fun Uri.toFlorisRef(): FlorisRef {
+    return FlorisRef.from(toString())
 }

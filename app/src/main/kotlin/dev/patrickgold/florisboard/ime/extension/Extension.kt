@@ -16,7 +16,7 @@
 
 package dev.patrickgold.florisboard.ime.extension
 
-import dev.patrickgold.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.FlorisRef
 
 sealed interface Extension<M : ExtensionManifest> {
     val type: ExtensionType

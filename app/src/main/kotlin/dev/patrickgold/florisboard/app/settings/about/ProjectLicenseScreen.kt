@@ -30,10 +30,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.ime.io.FlorisRef
-import dev.patrickgold.florisboard.ime.io.LocalStorageController
-import dev.patrickgold.florisboard.ime.io.readText
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
+import org.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.LocalStorageController
+import org.florisboard.ime.io.readText
 import org.florisboard.lib.compose.florisHorizontalScroll
 import org.florisboard.lib.compose.florisVerticalScroll
 import org.florisboard.lib.compose.stringRes

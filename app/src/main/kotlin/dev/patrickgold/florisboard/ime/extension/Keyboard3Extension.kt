@@ -16,9 +16,9 @@
 
 package dev.patrickgold.florisboard.ime.extension
 
-import dev.patrickgold.florisboard.ime.io.FlorisRef
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import org.florisboard.ime.io.FlorisRef
 
 data class Keyboard3Extension(
     override val manifest: Manifest,

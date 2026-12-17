@@ -73,8 +73,6 @@ import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.ext.FONTS
 import dev.patrickgold.florisboard.app.ext.IMAGES
 import dev.patrickgold.florisboard.ime.extension.ExtensionValidation
-import dev.patrickgold.florisboard.ime.io.FlorisRef
-import dev.patrickgold.florisboard.ime.io.Storage
 import dev.patrickgold.florisboard.lib.ValidationResult
 import dev.patrickgold.florisboard.app.components.Validation
 import dev.patrickgold.florisboard.app.settings.theme.edit_rule.SnyggEmptyRuleForAdding
@@ -86,6 +84,8 @@ import dev.patrickgold.jetpref.material.ui.JetPrefColorPicker
 import dev.patrickgold.jetpref.material.ui.JetPrefDropdown
 import dev.patrickgold.jetpref.material.ui.JetPrefTextField
 import dev.patrickgold.jetpref.material.ui.rememberJetPrefColorPickerState
+import org.florisboard.ime.io.FlorisRef
+import org.florisboard.ime.io.Storage
 import org.florisboard.lib.compose.DpSizeSaver
 import org.florisboard.lib.compose.FlorisChip
 import org.florisboard.lib.compose.FlorisIconButton
