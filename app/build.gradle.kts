@@ -213,6 +213,7 @@ dependencies {
     implementation(libs.patrickgold.jetpref.datastore.ui)
     implementation(libs.patrickgold.jetpref.material.ui)
 
+    implementation(projects.ime)
     implementation(projects.lib.android)
     implementation(projects.lib.compose)
     implementation(projects.lib.kotlin)

@@ -1,0 +1,65 @@
+import org.gradle.api.tasks.testing.logging.TestLogEvent
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.agp.multiplatform.library)
+    alias(libs.plugins.kotlin.plugin.compose)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kotlinx.kover)
+}
+
+kotlin {
+    android {
+        namespace = "org.florisboard.ime"
+        compileSdk = providers.gradleProperty("projectCompileSdk").get().toInt()
+        minSdk = providers.gradleProperty("projectMinSdk").get().toInt()
+
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+        }
+
+        withHostTestBuilder {}.configure {}
+    }
+
+    compilerOptions {
+        freeCompilerArgs.set(listOf(
+            "-Xconsistent-data-class-copy-visibility",
+        ))
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.lib.kotlin)
+
+            implementation(libs.compose.multiplatform.runtime)
+            implementation(libs.compose.multiplatform.foundation)
+            implementation(libs.compose.multiplatform.material3)
+            // TODO: remove and replace with imageVector or XML assets.
+            implementation(libs.compose.multiplatform.material.icons.extended)
+            implementation(libs.kotlinx.serialization.json)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test.junit5)
+        }
+
+        androidMain.dependencies {
+            implementation(projects.lib.android)
+
+            implementation(libs.androidx.core.ktx)
+            implementation(libs.androidx.compose.ui.tooling.preview)
+        }
+    }
+}
+
+tasks.withType<Test> {
+    testLogging {
+        events = setOf(TestLogEvent.FAILED, TestLogEvent.PASSED, TestLogEvent.SKIPPED)
+    }
+    useJUnitPlatform()
+}
+
+kover {
+    useJacoco()
+}
