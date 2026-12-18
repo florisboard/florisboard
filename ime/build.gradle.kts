@@ -31,7 +31,6 @@ kotlin {
         freeCompilerArgs.set(listOf(
             "-Xconsistent-data-class-copy-visibility",
             "-opt-in=kotlin.contracts.ExperimentalContracts",
-            "-Xwhen-guards",
         ))
     }
 

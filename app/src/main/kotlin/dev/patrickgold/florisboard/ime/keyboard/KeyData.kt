@@ -18,7 +18,6 @@ package dev.patrickgold.florisboard.ime.keyboard
 
 import dev.patrickgold.florisboard.ime.text.key.KeyCode
 import dev.patrickgold.florisboard.ime.text.key.KeyType
-import dev.patrickgold.florisboard.ime.text.key.KeyVariation
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

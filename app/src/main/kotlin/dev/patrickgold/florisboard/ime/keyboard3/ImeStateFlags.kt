@@ -18,8 +18,7 @@ package dev.patrickgold.florisboard.ime.keyboard3
 
 import androidx.compose.ui.unit.LayoutDirection
 import dev.patrickgold.florisboard.ime.ImeUiMode
-import dev.patrickgold.florisboard.ime.sheet.isAnyBottomSheetVisible
-import dev.patrickgold.florisboard.ime.text.key.KeyVariation
+import org.florisboard.ime.editor.EditorVariation
 import org.florisboard.ime.keyboard3.touch.InputShiftState
 
 /**
@@ -33,7 +32,7 @@ import org.florisboard.ime.keyboard3.touch.InputShiftState
  *
  * <Byte 3> | <Byte 2> | <Byte 1> | <Byte 0> | Description
  * ---------|----------|----------|----------|---------------------------------
- *          |          |          | 1111     | Active [KeyVariation]
+ *          |          |          | 1111     | Active [EditorVariation]
  *          |          |       11 |          | InputShiftState
  *          |          |     1    |          | Is manual selection mode
  *          |          |    1     |          | Is manual selection mode (start)
@@ -110,10 +109,10 @@ value class ImeStateFlags(val rawValue: ULong = STATE_ALL_ZERO) {
         return "0x" + rawValue.toString(16).padStart(16, '0')
     }
 
-    val keyVariation: KeyVariation
-        get() = KeyVariation.fromInt(gettingRegion(M_KEY_VARIATION, O_KEY_VARIATION))
+    val editorVariation: EditorVariation
+        get() = EditorVariation.fromInt(gettingRegion(M_KEY_VARIATION, O_KEY_VARIATION))
 
-    fun withKeyVariation(v: KeyVariation) = settingRegion(M_KEY_VARIATION, O_KEY_VARIATION, v.toInt())
+    fun withEditorVariation(v: EditorVariation) = settingRegion(M_KEY_VARIATION, O_KEY_VARIATION, v.toInt())
 
     val inputShiftState: InputShiftState
         get() = InputShiftState.fromInt(gettingRegion(M_INPUT_SHIFT_STATE, O_INPUT_SHIFT_STATE))
@@ -195,6 +194,10 @@ value class ImeStateFlags(val rawValue: ULong = STATE_ALL_ZERO) {
         get() = gettingFlag(F_DEBUG_SHOW_DRAG_AND_DROP_HELPERS)
 
     fun withDebugShowDragAndDropHelpers(v: Boolean) = settingFlag(F_DEBUG_SHOW_DRAG_AND_DROP_HELPERS, v)
+}
+
+fun ImeState.isAnyBottomSheetVisible(): Boolean {
+    return flags.isActionsEditorVisible || flags.isSubtypeSelectionVisible
 }
 
 fun ImeState.isFullscreenInputRequired(): Boolean {

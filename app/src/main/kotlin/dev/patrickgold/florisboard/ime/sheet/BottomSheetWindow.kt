@@ -20,8 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import dev.patrickgold.florisboard.ime.core.SelectSubtypePanel
-import dev.patrickgold.florisboard.ime.keyboard3.ImeState
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
+import dev.patrickgold.florisboard.ime.keyboard3.isAnyBottomSheetVisible
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionsEditorPanel
 
 @Composable
@@ -48,8 +48,4 @@ fun BottomSheetWindow() {
             SelectSubtypePanel()
         }
     }
-}
-
-fun ImeState.isAnyBottomSheetVisible(): Boolean {
-    return flags.isActionsEditorVisible || flags.isSubtypeSelectionVisible
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
+ * Copyright (C) 2021-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,26 +14,16 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.text.key
+package org.florisboard.ime.editor
 
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-
-@Serializable
-enum class KeyVariation(val value: Int) {
-    @SerialName("all")
-    ALL(0),
-    @SerialName("email")
+enum class EditorVariation(val value: Int) {
+    NORMAL(0),
     EMAIL_ADDRESS(1),
-    @SerialName("normal")
-    NORMAL(2),
-    @SerialName("password")
-    PASSWORD(3),
-    @SerialName("uri")
-    URI(4);
+    PASSWORD(2),
+    URI(3);
 
     companion object {
-        fun fromInt(int: Int) = entries.firstOrNull { it.value == int } ?: ALL
+        fun fromInt(int: Int) = entries.firstOrNull { it.value == int } ?: NORMAL
     }
 
     fun toInt() = value

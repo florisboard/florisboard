@@ -37,7 +37,6 @@ import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionType
 import dev.patrickgold.florisboard.ime.nlp.BreakIterators
 import dev.patrickgold.florisboard.ime.nlp.ClipboardSuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
-import dev.patrickgold.florisboard.ime.text.key.KeyVariation
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.CoroutineScope
@@ -49,6 +48,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.florisboard.ime.editor.EditorVariation
 import org.florisboard.ime.io.StorageController
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.ime.keyboard3.ImeLayerIds
@@ -204,40 +204,40 @@ class ImeController(
             info: FlorisEditorInfo,
         ) {
             val newTouchLayerId: K3LayerId
-            val keyVariation: KeyVariation
+            val editorVariation: EditorVariation
             when (info.inputAttributes.type) {
                 InputAttributes.Type.NUMBER -> {
-                    keyVariation = KeyVariation.NORMAL
+                    editorVariation = EditorVariation.NORMAL
                     newTouchLayerId = ImeLayerIds.Numpad
                 }
                 InputAttributes.Type.PHONE -> {
-                    keyVariation = KeyVariation.NORMAL
+                    editorVariation = EditorVariation.NORMAL
                     newTouchLayerId = ImeLayerIds.Telpad
                 }
                 InputAttributes.Type.TEXT -> {
-                    keyVariation = when (info.inputAttributes.variation) {
+                    editorVariation = when (info.inputAttributes.variation) {
                         InputAttributes.Variation.EMAIL_ADDRESS,
                         InputAttributes.Variation.WEB_EMAIL_ADDRESS,
                             -> {
-                            KeyVariation.EMAIL_ADDRESS
+                            EditorVariation.EMAIL_ADDRESS
                         }
                         InputAttributes.Variation.PASSWORD,
                         InputAttributes.Variation.VISIBLE_PASSWORD,
                         InputAttributes.Variation.WEB_PASSWORD,
                             -> {
-                            KeyVariation.PASSWORD
+                            EditorVariation.PASSWORD
                         }
                         InputAttributes.Variation.URI -> {
-                            KeyVariation.URI
+                            EditorVariation.URI
                         }
                         else -> {
-                            KeyVariation.NORMAL
+                            EditorVariation.NORMAL
                         }
                     }
                     newTouchLayerId = ImeLayerIds.Base
                 }
                 else -> {
-                    keyVariation = KeyVariation.NORMAL
+                    editorVariation = EditorVariation.NORMAL
                     newTouchLayerId = ImeLayerIds.Base
                 }
             }
@@ -258,7 +258,7 @@ class ImeController(
                     else -> newTouchLayerId
                 },
                 flags = state.flags
-                    .withKeyVariation(keyVariation)
+                    .withEditorVariation(editorVariation)
                     .withImeUiMode(
                         if (state.flags.imeUiMode != ImeUiMode.CLIPBOARD || prefs.clipboard.historyHideOnNextTextField.get()) {
                             ImeUiMode.TEXT
@@ -277,7 +277,7 @@ class ImeController(
                     .withComposingEnabled(
                         when (newTouchLayerId) {
                             ImeLayerIds.Numpad, ImeLayerIds.Telpad -> false
-                            else -> keyVariation != KeyVariation.PASSWORD &&
+                            else -> editorVariation != EditorVariation.PASSWORD &&
                                 // TODO review if this is the correct approach for composing region support detection
                                 //  important: for codemirror6 in browsers, it is important that composing is disabled,
                                 //  else all sorts of weird behavior starts to occur
