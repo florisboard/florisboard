@@ -16,7 +16,7 @@
 
 package dev.patrickgold.florisboard.ime.keyboard3.interaction
 
-import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.keyboard3.ImeActions
 import org.k3lp.lib.text.K3StringOrDescriptor
 import org.k3lp.lib.text.asK3String
 import kotlin.time.Duration

@@ -19,11 +19,11 @@ package dev.patrickgold.florisboard.ime.smartbar.quickaction
 import androidx.compose.runtime.Composable
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.keyboard.KeyData
-import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
 import dev.patrickgold.florisboard.ime.keyboard3.ImeState
 import dev.patrickgold.florisboard.ime.text.key.KeyCode
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.lib.compose.stringRes
 import org.k3lp.lib.text.K3Descriptor
 

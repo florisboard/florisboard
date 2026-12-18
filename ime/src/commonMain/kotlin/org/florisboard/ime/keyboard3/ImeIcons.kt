@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3
+package org.florisboard.ime.keyboard3
 
 import org.k3lp.lib.text.K3Descriptor
 

@@ -19,12 +19,12 @@ package dev.patrickgold.florisboard.ime.keyboard3.touch
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
-import dev.patrickgold.florisboard.ime.keyboard3.ImeLayerIds
 import dev.patrickgold.florisboard.ime.keyboard3.hint.LongPressKeyHintPlacement
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.keyboard3.ImeLayerIds
 import org.k3lp.lib.meta.source.SourceFileRef
 import org.k3lp.lib.text.K3Descriptor
 import org.k3lp.lib.text.K3String

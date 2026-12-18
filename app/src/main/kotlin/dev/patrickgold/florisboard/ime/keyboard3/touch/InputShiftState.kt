@@ -16,7 +16,7 @@
 
 package dev.patrickgold.florisboard.ime.keyboard3.touch
 
-import dev.patrickgold.florisboard.ime.keyboard3.ImeLayerIds
+import org.florisboard.ime.keyboard3.ImeLayerIds
 import org.k3lp.model.layer.K3LayerId
 
 /**

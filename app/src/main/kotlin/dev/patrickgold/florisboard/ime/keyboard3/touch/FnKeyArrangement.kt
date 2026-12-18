@@ -16,10 +16,10 @@
 
 package dev.patrickgold.florisboard.ime.keyboard3.touch
 
-import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
 import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.lib.kotlin.tryOrNull
 
 @Serializable

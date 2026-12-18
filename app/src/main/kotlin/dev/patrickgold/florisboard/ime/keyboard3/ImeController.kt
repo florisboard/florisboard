@@ -57,6 +57,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.florisboard.ime.io.StorageController
+import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.keyboard3.ImeLayerIds
+import org.florisboard.ime.keyboard3.isTextLayer
 import org.florisboard.lib.kotlin.collectIn
 import org.k3lp.lib.text.K3Descriptor
 import org.k3lp.lib.text.K3String
