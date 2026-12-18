@@ -18,9 +18,9 @@ package dev.patrickgold.florisboard.ime.keyboard3
 
 import androidx.compose.ui.unit.LayoutDirection
 import dev.patrickgold.florisboard.ime.ImeUiMode
-import dev.patrickgold.florisboard.ime.keyboard3.touch.InputShiftState
 import dev.patrickgold.florisboard.ime.sheet.isAnyBottomSheetVisible
 import dev.patrickgold.florisboard.ime.text.key.KeyVariation
+import org.florisboard.ime.keyboard3.touch.InputShiftState
 
 /**
  * This class is a helper managing the state of the text input logic which

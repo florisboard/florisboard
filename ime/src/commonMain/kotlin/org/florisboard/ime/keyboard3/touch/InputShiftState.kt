@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.touch
+package org.florisboard.ime.keyboard3.touch
 
 import org.florisboard.ime.keyboard3.ImeLayerIds
 import org.k3lp.model.layer.K3LayerId

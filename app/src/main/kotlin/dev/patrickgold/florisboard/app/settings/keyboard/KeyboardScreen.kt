@@ -50,8 +50,6 @@ import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
 import dev.patrickgold.florisboard.ime.keyboard.SpaceBarMode
-import dev.patrickgold.florisboard.ime.keyboard3.hint.FlickKeyHintPlacement
-import dev.patrickgold.florisboard.ime.keyboard3.hint.LongPressKeyHintPlacement
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.landscapeinput.LandscapeInputUiMode
 import dev.patrickgold.florisboard.ime.smartbar.IncognitoDisplayMode
@@ -68,6 +66,8 @@ import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialogDefaults
 import kotlinx.coroutines.launch
+import org.florisboard.ime.keyboard3.hint.FlickKeyHintPlacement
+import org.florisboard.ime.keyboard3.hint.LongPressKeyHintPlacement
 import org.florisboard.lib.compose.stringRes
 import kotlin.math.round
 import kotlin.math.roundToInt

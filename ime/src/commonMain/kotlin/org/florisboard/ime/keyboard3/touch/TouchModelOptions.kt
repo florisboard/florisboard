@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.touch
+package org.florisboard.ime.keyboard3.touch
 
-import dev.patrickgold.florisboard.ime.keyboard3.hint.FlickKeyHintPlacement
-import dev.patrickgold.florisboard.ime.keyboard3.hint.LongPressKeyHintPlacement
+import org.florisboard.ime.keyboard3.hint.FlickKeyHintPlacement
+import org.florisboard.ime.keyboard3.hint.LongPressKeyHintPlacement
 
 data class TouchModelOptions(
     val showNumberRow: Boolean,

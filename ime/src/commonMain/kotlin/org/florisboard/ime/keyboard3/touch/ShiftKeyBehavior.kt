@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 The FlorisBoard Contributors
+ * Copyright (C) 2025-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,15 +14,9 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.hint
+package org.florisboard.ime.keyboard3.touch
 
-import androidx.compose.ui.Alignment
-
-enum class LongPressKeyHintPlacement(val alignment: Alignment) {
-    TOP_START(Alignment.TopStart),
-    TOP_CENTER(Alignment.TopCenter),
-    TOP_END(Alignment.TopEnd),
-    BOTTOM_START(Alignment.BottomStart),
-    BOTTOM_CENTER(Alignment.BottomCenter),
-    BOTTOM_END(Alignment.BottomEnd),
+enum class ShiftKeyBehavior {
+    CAPSLOCK_BY_DOUBLE_TAP,
+    CAPSLOCK_BY_CYCLE;
 }

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.hint
+package org.florisboard.ime.keyboard3.hint
 
 import org.k3lp.model.flick.K3FlickDirection
 

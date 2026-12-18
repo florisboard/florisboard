@@ -14,13 +14,15 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.touch
+package org.florisboard.ime.keyboard3.hint
 
-import kotlinx.serialization.Serializable
-import org.k3lp.lib.text.K3Descriptor
+import androidx.compose.ui.Alignment
 
-@Serializable
-data class FnKeyAction(
-    val output: K3Descriptor,
-    val width: Double = 1.0,
-)
+enum class LongPressKeyHintPlacement(val alignment: Alignment) {
+    TOP_START(Alignment.TopStart),
+    TOP_CENTER(Alignment.TopCenter),
+    TOP_END(Alignment.TopEnd),
+    BOTTOM_START(Alignment.BottomStart),
+    BOTTOM_CENTER(Alignment.BottomCenter),
+    BOTTOM_END(Alignment.BottomEnd),
+}

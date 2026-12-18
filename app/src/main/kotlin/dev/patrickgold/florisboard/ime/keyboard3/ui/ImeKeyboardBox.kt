@@ -49,10 +49,6 @@ import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LongPress
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.rememberPointerTracker
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.trackPointerInput
-import dev.patrickgold.florisboard.ime.keyboard3.touch.InputShiftState
-import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchKey
-import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchLayer
-import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchModel
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import dev.patrickgold.florisboard.ime.theme.putAttr
@@ -63,6 +59,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.florisboard.ime.keyboard3.ImeIcons
 import org.florisboard.ime.keyboard3.ImeLayerIds
+import org.florisboard.ime.keyboard3.touch.InputShiftState
+import org.florisboard.ime.keyboard3.touch.TouchKey
+import org.florisboard.ime.keyboard3.touch.TouchLayer
+import org.florisboard.ime.keyboard3.touch.TouchModel
 import org.florisboard.lib.compose.toMm
 import org.florisboard.lib.snygg.SnyggQueryAttributes
 import org.florisboard.lib.snygg.SnyggSelector
@@ -302,14 +302,15 @@ private fun ImeKeyboardKeyBox(
                 Display3(display)
             }
         }
-        if (touchKey.longPressKeyHint != null) {
+        val hint = touchKey.longPressKeyHint
+        if (hint != null) {
             Display3(
                 elementName = FlorisImeUi.KeyHint.elementName,
                 attributes = attributes,
                 modifier = Modifier
                     .align(touchKey.longPressKeyHintPlacement.alignment)
                     .scaleToFitHorizontally(),
-                display = touchKey.longPressKeyHint,
+                display = hint,
             )
         }
         // TODO flick hints

@@ -17,9 +17,9 @@
 package dev.patrickgold.florisboard.ime.theme
 
 import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
-import dev.patrickgold.florisboard.ime.keyboard3.touch.InputShiftState
 import dev.patrickgold.florisboard.ime.keyboard3.ui.asAttrValue
 import dev.patrickgold.florisboard.ime.window.ImeWindowMode
+import org.florisboard.ime.keyboard3.touch.InputShiftState
 import org.k3lp.lib.text.K3StringOrDescriptor
 import org.k3lp.model.layer.K3LayerId
 

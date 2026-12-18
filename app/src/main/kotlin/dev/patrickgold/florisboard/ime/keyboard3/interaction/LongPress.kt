@@ -19,8 +19,8 @@ package dev.patrickgold.florisboard.ime.keyboard3.interaction
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.util.fastForEachIndexed
-import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchPopupKey
 import kotlinx.coroutines.Job
+import org.florisboard.ime.keyboard3.touch.TouchPopupKey
 import org.k3lp.lib.text.K3String
 import org.k3lp.lib.text.K3StringOrDescriptor
 

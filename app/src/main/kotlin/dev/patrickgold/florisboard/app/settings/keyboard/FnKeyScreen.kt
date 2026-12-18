@@ -56,9 +56,6 @@ import dev.patrickgold.florisboard.app.components.SpotlightSwitchPreference
 import dev.patrickgold.florisboard.app.components.SpotlightText
 import dev.patrickgold.florisboard.app.components.resetColors
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.keyboard3.touch.FnKeyAction
-import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchModelOptions
-import dev.patrickgold.florisboard.ime.keyboard3.touch.computeKeyDisplay
 import dev.patrickgold.florisboard.ime.keyboard3.ui.staticIcon3
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.model.collectAsState
@@ -68,6 +65,9 @@ import dev.patrickgold.jetpref.material.ui.JetPrefDropdown
 import kotlinx.coroutines.launch
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.ime.keyboard3.ImeIcons
+import org.florisboard.ime.keyboard3.touch.FnKeyAction
+import org.florisboard.ime.keyboard3.touch.TouchModelOptions
+import org.florisboard.ime.keyboard3.touch.computeKeyDisplay
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.stringRes
 import org.k3lp.lib.text.K3Descriptor

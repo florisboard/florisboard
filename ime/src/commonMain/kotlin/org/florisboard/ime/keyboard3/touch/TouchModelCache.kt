@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.touch
+package org.florisboard.ime.keyboard3.touch
 
 import io.github.reactivecircus.cache4k.Cache
 import kotlinx.coroutines.CoroutineScope

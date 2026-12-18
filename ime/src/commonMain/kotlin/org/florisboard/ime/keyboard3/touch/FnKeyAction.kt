@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 The FlorisBoard Contributors
+ * Copyright (C) 2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,9 +14,13 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.touch
+package org.florisboard.ime.keyboard3.touch
 
-enum class ShiftKeyBehavior {
-    CAPSLOCK_BY_DOUBLE_TAP,
-    CAPSLOCK_BY_CYCLE;
-}
+import kotlinx.serialization.Serializable
+import org.k3lp.lib.text.K3Descriptor
+
+@Serializable
+data class FnKeyAction(
+    val output: K3Descriptor,
+    val width: Double = 1.0,
+)

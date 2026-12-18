@@ -30,6 +30,8 @@ kotlin {
     compilerOptions {
         freeCompilerArgs.set(listOf(
             "-Xconsistent-data-class-copy-visibility",
+            "-opt-in=kotlin.contracts.ExperimentalContracts",
+            "-Xwhen-guards",
         ))
     }
 
@@ -38,6 +40,7 @@ kotlin {
             implementation(projects.lib.kotlin)
             implementation(projects.lib.snygg)
 
+            implementation(libs.cache4k)
             implementation(libs.compose.multiplatform.runtime)
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
