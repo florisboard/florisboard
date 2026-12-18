@@ -14,16 +14,25 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.app.settings.advanced
+package org.florisboard.ime.extension
 
-import kotlinx.serialization.SerialName
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
+import kotlinx.serialization.json.JsonClassDiscriminator
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
-data class BackupArchiveMetadata(
-    @SerialName("package")
-    val packageName: String,
-    val versionCode: Int,
-    val versionName: String,
-    val timestamp: Long,
-)
+@JsonClassDiscriminator("$")
+sealed interface ExtensionManifest {
+    @Transient
+    val type: ExtensionType
+
+    val meta: ExtensionMeta
+
+    val dependencies: ExtensionDependencyDecl
+
+    fun components(): Sequence<ExtensionComponent>
+}
+
+typealias ExtensionDependencyDecl = Map<String, String>

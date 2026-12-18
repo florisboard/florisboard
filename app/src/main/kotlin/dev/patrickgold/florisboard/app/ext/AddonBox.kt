@@ -16,6 +16,7 @@
 
 package dev.patrickgold.florisboard.app.ext
 
+import android.net.Uri
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,8 +29,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.ime.extension.ExtensionIndex
+import org.florisboard.ime.extension.Extension
+import org.florisboard.ime.extension.ExtensionIndex
 import org.florisboard.lib.compose.FlorisOutlinedBox
 import org.florisboard.lib.compose.FlorisTextButton
 import org.florisboard.lib.compose.defaultFlorisOutlinedBox
@@ -61,4 +64,36 @@ fun UpdateBox(extensionIndex: ExtensionIndex) {
             Spacer(modifier = Modifier.weight(1f))
         }
     }
+}
+
+/**
+ * Generates an update url for [Extension] lists.
+ *
+ * @param version the version of the api path
+ * @param host the host for the addons store
+ * @return the Url
+ */
+internal fun ExtensionIndex.generateUpdateUrl(
+    version: String = BuildConfig.FLADDONS_API_VERSION,
+    host: String = BuildConfig.FLADDONS_STORE_URL,
+): String {
+    return Uri.Builder().run {
+        scheme("https")
+        authority(host)
+        appendPath("check-updates")
+        // TODO: Uncomment when version is supported by the addons store api
+        //appendPath(version)
+        encodedFragment(
+            buildString {
+                append("data={")
+                for ((index, extension) in extensions.values.withIndex()) {
+                    if (index > 0) {
+                        append(",")
+                    }
+                    append(extension.manifest.meta.getUpdateJsonPair())
+                }
+                append("}")
+            }
+        )
+    }.build().toString()
 }

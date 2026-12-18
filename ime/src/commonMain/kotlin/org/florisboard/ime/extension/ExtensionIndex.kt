@@ -14,25 +14,16 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package org.florisboard.ime.extension
 
-import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.Transient
-import kotlinx.serialization.json.JsonClassDiscriminator
+import org.florisboard.ime.io.Storage
+import org.k3lp.lib.meta.report.Report
+import org.k3lp.lib.meta.report.ReportLevel
 
-@OptIn(ExperimentalSerializationApi::class)
-@Serializable
-@JsonClassDiscriminator("$")
-sealed interface ExtensionManifest {
-    @Transient
-    val type: ExtensionType
-
-    val meta: ExtensionMeta
-
-    val dependencies: ExtensionDependencyDecl
-
-    fun components(): Sequence<ExtensionComponent>
+class ExtensionIndex(
+    val storage: Storage,
+    val extensions: Map<String, Extension<*>> = emptyMap(),
+    val reports: List<Report>,
+) {
+    val isValid: Boolean = reports.none { it.level == ReportLevel.ERROR }
 }
-
-typealias ExtensionDependencyDecl = Map<String, String>

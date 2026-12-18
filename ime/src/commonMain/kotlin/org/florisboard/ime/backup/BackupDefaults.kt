@@ -14,12 +14,9 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.app.settings.advanced
-
-import dev.patrickgold.florisboard.BuildConfig
+package org.florisboard.ime.backup
 
 object BackupDefaults {
-    const val FILE_PROVIDER_AUTHORITY = "${BuildConfig.APPLICATION_ID}.provider.file"
     const val METADATA_JSON_NAME = "backup_metadata.json"
     const val CLIPBOARD_TEXT_ITEMS_JSON_NAME = "clipboard_text_items.json"
     const val CLIPBOARD_IMAGES_JSON_NAME = "clipboard_images.json"

@@ -30,8 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.patrickgold.florisboard.ime.extension.ExtensionMaintainer
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
+import org.florisboard.ime.extension.ExtensionMaintainer
 import org.florisboard.lib.compose.FlorisChip
 
 @Composable
@@ -65,18 +65,18 @@ fun ExtensionMaintainerChip(
             onDismiss = { showDialog = false },
         ) {
             Column {
-                if (maintainer.email != null) {
+                maintainer.email?.let { email ->
                     FlorisChip(
-                        onClick = { uriHandler.openUri("mailto:${maintainer.email}") },
-                        text = maintainer.email,
+                        onClick = { uriHandler.openUri("mailto:$email") },
+                        text = email,
                         leadingIcons = listOf(Icons.Outlined.Mail),
                         shape = RoundedCornerShape(4.dp),
                     )
                 }
-                if (maintainer.url != null) {
+                maintainer.url?.let { url ->
                     FlorisChip(
-                        onClick = { uriHandler.openUri(maintainer.url) },
-                        text = maintainer.url,
+                        onClick = { uriHandler.openUri(url) },
+                        text = url,
                         leadingIcons = listOf(Icons.Default.Link),
                         shape = RoundedCornerShape(4.dp),
                     )

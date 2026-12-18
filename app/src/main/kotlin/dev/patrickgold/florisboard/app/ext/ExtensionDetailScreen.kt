@@ -61,13 +61,13 @@ import dev.patrickgold.florisboard.app.components.FlorisConfirmDeleteDialog
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
-import dev.patrickgold.florisboard.ime.extension.Extension
-import dev.patrickgold.florisboard.ime.extension.ExtensionDefaults
-import dev.patrickgold.florisboard.ime.extension.LocalExtensionController
-import dev.patrickgold.florisboard.ime.extension.ThemeExtension
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import kotlinx.coroutines.launch
+import org.florisboard.ime.extension.Extension
+import org.florisboard.ime.extension.ExtensionDefaults
+import org.florisboard.ime.extension.LocalExtensionController
+import org.florisboard.ime.extension.ThemeExtension
 import org.florisboard.ime.io.FileRegistry
 import org.florisboard.ime.io.toFlorisRef
 import org.florisboard.lib.compose.stringRes
@@ -235,14 +235,15 @@ private fun ExtensionDetails(
             shapes = ListItemDefaults.segmentedShapes(4, count),
             content = { Text(stringRes(R.string.ext__meta__keywords)) },
             supportingContent = {
-                if (meta.keywords != null) {
+                val keywords = meta.keywords
+                if (keywords != null) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .horizontalScroll(rememberScrollState()),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        for ((n, keyword) in meta.keywords.withIndex()) {
+                        for ((n, keyword) in keywords.withIndex()) {
                             if (n > 0) {
                                 Spacer(modifier = Modifier.width(8.dp))
                             }
@@ -256,8 +257,9 @@ private fun ExtensionDetails(
         )
         SegmentedListItem(
             onClick = {
-                if (meta.homepage != null) {
-                    uriHandler.openUri(meta.homepage)
+                val homepage = meta.homepage
+                if (homepage != null) {
+                    uriHandler.openUri(homepage)
                 }
             },
             shapes = ListItemDefaults.segmentedShapes(5, count),
@@ -266,8 +268,9 @@ private fun ExtensionDetails(
         )
         SegmentedListItem(
             onClick = {
-                if (meta.issueTracker != null) {
-                    uriHandler.openUri(meta.issueTracker)
+                val issueTracker = meta.issueTracker
+                if (issueTracker != null) {
+                    uriHandler.openUri(issueTracker)
                 }
             },
             shapes = ListItemDefaults.segmentedShapes(6, count),

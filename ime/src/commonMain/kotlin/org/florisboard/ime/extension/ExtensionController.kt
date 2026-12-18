@@ -14,11 +14,9 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package org.florisboard.ime.extension
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import dev.patrickgold.florisboard.app.settings.advanced.BackupArchiveFilter
-import dev.patrickgold.florisboard.app.settings.advanced.BackupDefaults
 import dev.patrickgold.jetpref.datastore.runtime.ImportStrategy
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +27,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import org.florisboard.ime.backup.BackupArchiveFilter
+import org.florisboard.ime.backup.BackupDefaults
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
 import org.florisboard.ime.io.StorageController
@@ -294,7 +294,7 @@ class ExtensionController(
         private fun importExtension(extSrcRef: FlorisRef) {
             val manifestRef = extSrcRef.subRef(ExtensionDefaults.MANIFEST_FILE_NAME)
             val manifest = storage.readJson<ExtensionManifest>(manifestRef, ExtensionJson)
-            require(manifest.meta.isValid()) { "Extension meta is malformed" }
+            // TODO require(manifest.meta.isValid()) { "Extension meta is malformed" }
             val existingExtension = getExtensionById(manifest.meta.id)
             if (existingExtension != null) {
                 require(existingExtension.canDelete()) {

@@ -23,53 +23,8 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.components.CheckboxListItem
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.TriStateCheckboxListItem
-import dev.patrickgold.florisboard.ime.extension.ExtensionType
-import kotlinx.serialization.Serializable
+import org.florisboard.ime.backup.BackupArchiveFilter
 import org.florisboard.lib.compose.stringRes
-
-@Serializable
-data class BackupArchiveFilter(
-    val inclPrefs: Boolean = true,
-    val inclThemeExtensions: Boolean = true,
-    val inclKeyboard3Extensions: Boolean = true,
-    val inclClipboardTextItems: Boolean = false,
-    val inclClipboardImageItems: Boolean = false,
-    val inclClipboardVideoItems: Boolean = false,
-) {
-    fun inclClipboard(): ToggleableState {
-        return when {
-            inclClipboardTextItems && inclClipboardImageItems && inclClipboardVideoItems -> {
-                ToggleableState.On
-            }
-            inclClipboardTextItems || inclClipboardImageItems || inclClipboardVideoItems -> {
-                ToggleableState.Indeterminate
-            }
-            else -> {
-                ToggleableState.Off
-            }
-        }
-    }
-
-    fun includesAnyExtension(): Boolean {
-        return inclThemeExtensions || inclKeyboard3Extensions
-    }
-
-    fun includes(type: ExtensionType): Boolean {
-        return when (type) {
-            ExtensionType.THEME -> inclThemeExtensions
-            ExtensionType.KEYBOARD3 -> inclKeyboard3Extensions
-        }
-    }
-
-    fun atLeastOneSelected(): Boolean {
-        return inclPrefs ||
-            inclThemeExtensions ||
-            inclKeyboard3Extensions ||
-            inclClipboardTextItems ||
-            inclClipboardImageItems ||
-            inclClipboardVideoItems
-    }
-}
 
 @Composable
 fun BackupArchiveFilterColumn(

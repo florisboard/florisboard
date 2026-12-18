@@ -20,8 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.ime.extension.LocalExtensionController
 import dev.patrickgold.florisboard.app.components.FlorisScreen
+import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.lib.compose.stringRes
 
 @Composable

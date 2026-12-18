@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package org.florisboard.ime.extension
 
 import org.florisboard.lib.kotlin.curlyFormat
 
@@ -23,6 +23,10 @@ object ExtensionDefaults {
 
     const val FILE_EXTENSION = "flex"
     const val MANIFEST_FILE_NAME = "extension.json"
+
+    val MetaIdRegex = """^[a-z][a-z0-9_]*(\.[a-z0-9][a-z0-9_]*)*$""".toRegex()
+
+    val ComponentIdRegex = """^[a-z][a-z0-9_]*$""".toRegex()
 
     fun createLocalId(
         groupName: String,

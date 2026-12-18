@@ -41,9 +41,6 @@ import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.florisColors
-import dev.patrickgold.florisboard.ime.extension.ExtensionMaintainer
-import dev.patrickgold.florisboard.ime.extension.ExtensionMeta
-import dev.patrickgold.florisboard.ime.extension.ExtensionValidation
 import dev.patrickgold.florisboard.lib.ValidationResult
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.florisboard.app.components.Validation
@@ -51,6 +48,8 @@ import dev.patrickgold.florisboard.lib.rememberValidationResult
 import dev.patrickgold.florisboard.app.components.FlorisBottomBarPrimaryButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBarSecondaryButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBar
+import org.florisboard.ime.extension.ExtensionMaintainer
+import org.florisboard.ime.extension.ExtensionMeta
 import org.florisboard.lib.compose.stringRes
 
 @Composable

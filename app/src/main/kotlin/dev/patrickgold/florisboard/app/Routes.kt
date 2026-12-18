@@ -74,8 +74,8 @@ import dev.patrickgold.florisboard.app.settings.theme.ThemeSelectionScreen
 import dev.patrickgold.florisboard.app.settings.theme.ThemeSelectionScreenAction
 import dev.patrickgold.florisboard.app.settings.typing.TypingScreen
 import dev.patrickgold.florisboard.app.setup.SetupScreen
-import dev.patrickgold.florisboard.ime.extension.ExtensionType
 import kotlinx.serialization.Serializable
+import org.florisboard.ime.extension.ExtensionType
 import kotlin.reflect.KClass
 
 @Target(AnnotationTarget.CLASS)

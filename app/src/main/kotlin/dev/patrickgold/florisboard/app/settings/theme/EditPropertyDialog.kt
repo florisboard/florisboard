@@ -72,9 +72,9 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.ext.FONTS
 import dev.patrickgold.florisboard.app.ext.IMAGES
-import dev.patrickgold.florisboard.ime.extension.ExtensionValidation
 import dev.patrickgold.florisboard.lib.ValidationResult
 import dev.patrickgold.florisboard.app.components.Validation
+import dev.patrickgold.florisboard.app.ext.ExtensionValidation
 import dev.patrickgold.florisboard.app.settings.theme.edit_rule.SnyggEmptyRuleForAdding
 import dev.patrickgold.florisboard.lib.rememberValidationResult
 import dev.patrickgold.jetpref.material.ui.ColorRepresentation

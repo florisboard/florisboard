@@ -14,19 +14,9 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package org.florisboard.ime.extension
 
-import org.florisboard.ime.io.FlorisRef
-
-sealed interface Extension<M : ExtensionManifest> {
-    val type: ExtensionType
-        get() = manifest.type
-
-    val manifest: M
-
-    val sourceRef: FlorisRef
-
-    fun canDelete(): Boolean {
-        return sourceRef.isFlioData
-    }
+enum class ExtensionType {
+    THEME,
+    KEYBOARD3,
 }

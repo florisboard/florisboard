@@ -14,9 +14,16 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package org.florisboard.ime.backup
 
-enum class ExtensionType {
-    THEME,
-    KEYBOARD3,
-}
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class BackupArchiveMetadata(
+    @SerialName("package")
+    val packageName: String,
+    val versionCode: Int,
+    val versionName: String,
+    val timestamp: Long,
+)

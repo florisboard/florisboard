@@ -14,28 +14,31 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package dev.patrickgold.florisboard.app.ext
 
 import androidx.core.text.trimmedLength
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.lib.ValidationRule
 import org.florisboard.lib.snygg.SnyggStylesheet
 import dev.patrickgold.florisboard.lib.validate
+import org.florisboard.ime.extension.ExtensionComponent
+import org.florisboard.ime.extension.ExtensionDefaults
+import org.florisboard.ime.extension.ExtensionMeta
+import org.florisboard.ime.extension.ThemeExtension
 import org.florisboard.lib.snygg.value.SnyggVarValue
 
 object ExtensionValidation {
-    private val MetaIdRegex = """^[a-z][a-z0-9_]*(\.[a-z0-9][a-z0-9_]*)*$""".toRegex()
-    private val ComponentIdRegex = """^[a-z][a-z0-9_]*$""".toRegex()
     private val ThemeComponentStylesheetPathRegex = """^[^:*<>"']*$""".toRegex()
 
     val MetaId = ValidationRule<String> {
         forKlass = ExtensionMeta::class
         forProperty = "id"
         validator { str ->
+            val regex = ExtensionDefaults.MetaIdRegex
             when {
                 str.isBlank() -> resultInvalid(error = R.string.ext__validation__enter_package_name)
-                MetaIdRegex.matches(str) -> resultValid()
-                else -> resultInvalid(error = R.string.ext__validation__error_package_name, "id_regex" to MetaIdRegex)
+                regex.matches(str) -> resultValid()
+                else -> resultInvalid(error = R.string.ext__validation__error_package_name, "id_regex" to regex)
             }
         }
     }
@@ -89,9 +92,10 @@ object ExtensionValidation {
         forKlass = ExtensionComponent::class
         forProperty = "id"
         validator { str ->
+            val regex = ExtensionDefaults.ComponentIdRegex
             when {
                 str.isBlank() -> resultInvalid(error = R.string.ext__validation__enter_component_id)
-                !ComponentIdRegex.matches(str) -> resultInvalid(error = R.string.ext__validation__error_component_id, "component_id_regex" to ComponentIdRegex)
+                !regex.matches(str) -> resultInvalid(error = R.string.ext__validation__error_component_id, "component_id_regex" to regex)
                 else -> resultValid()
             }
         }

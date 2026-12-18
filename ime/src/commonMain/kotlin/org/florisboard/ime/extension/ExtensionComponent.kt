@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package org.florisboard.ime.extension
 
 import androidx.compose.runtime.saveable.Saver
 import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer

@@ -18,10 +18,6 @@ package dev.patrickgold.florisboard.ime.theme
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.ime.extension.ExtensionComponentName
-import dev.patrickgold.florisboard.ime.extension.ExtensionController
-import dev.patrickgold.florisboard.ime.extension.ThemeExtension
-import dev.patrickgold.florisboard.ime.extension.extCoreTheme
 import dev.patrickgold.florisboard.lib.util.TimeUtils.javaLocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +30,10 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import org.florisboard.ime.extension.ExtensionComponentName
+import org.florisboard.ime.extension.ExtensionController
+import org.florisboard.ime.extension.ThemeExtension
+import org.florisboard.ime.extension.extCoreTheme
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
 import org.florisboard.ime.io.StorageController

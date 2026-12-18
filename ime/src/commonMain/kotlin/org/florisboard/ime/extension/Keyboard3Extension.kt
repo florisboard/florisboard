@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package org.florisboard.ime.extension
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

@@ -54,12 +54,6 @@ import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.segmentedErrorColors
-import dev.patrickgold.florisboard.ime.extension.ExtensionController
-import dev.patrickgold.florisboard.ime.extension.ExtensionDefaults
-import dev.patrickgold.florisboard.ime.extension.ExtensionManifest
-import dev.patrickgold.florisboard.ime.extension.Keyboard3Extension
-import dev.patrickgold.florisboard.ime.extension.LocalExtensionController
-import dev.patrickgold.florisboard.ime.extension.ThemeExtension
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
@@ -70,6 +64,12 @@ import dev.patrickgold.florisboard.app.components.FlorisBottomBarPrimaryButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBarSecondaryButton
 import org.florisboard.lib.compose.FlorisButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBar
+import org.florisboard.ime.extension.ExtensionController
+import org.florisboard.ime.extension.ExtensionDefaults
+import org.florisboard.ime.extension.ExtensionManifest
+import org.florisboard.ime.extension.Keyboard3Extension
+import org.florisboard.ime.extension.LocalExtensionController
+import org.florisboard.ime.extension.ThemeExtension
 import org.florisboard.ime.io.AndroidStorage
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.LocalStorageController

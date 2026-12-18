@@ -49,7 +49,6 @@ import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.SegmentedRadioListItem
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
 import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
-import dev.patrickgold.florisboard.ime.extension.LocalExtensionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.inferFlorisApplication
@@ -57,6 +56,10 @@ import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.runtime.AndroidAppDataStorage
 import dev.patrickgold.jetpref.datastore.runtime.FileBasedStorage
 import kotlinx.coroutines.launch
+import org.florisboard.ime.backup.BackupArchiveFilter
+import org.florisboard.ime.backup.BackupArchiveMetadata
+import org.florisboard.ime.backup.BackupDefaults
+import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.io.FileRegistry
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.LocalStorageController
@@ -76,6 +79,8 @@ private data class BackupWorkspace(
     val archiveRef: FlorisRef,
     val metadata: BackupArchiveMetadata,
 )
+
+private const val FILE_PROVIDER_AUTHORITY = "${BuildConfig.APPLICATION_ID}.provider.file"
 
 @Composable
 fun BackupScreen() {
@@ -195,7 +200,7 @@ fun BackupScreen() {
                 BackupDestination.SHARE_INTENT -> {
                     val (_, path) = storage.resolve(workspace.archiveRef)
                     val uri =
-                        FileProvider.getUriForFile(context, BackupDefaults.FILE_PROVIDER_AUTHORITY, path.toFile())
+                        FileProvider.getUriForFile(context, FILE_PROVIDER_AUTHORITY, path.toFile())
                     val shareIntent = ShareCompat.IntentBuilder(context)
                         .setStream(uri)
                         .setType(FileRegistry.BackupArchive.mediaType)

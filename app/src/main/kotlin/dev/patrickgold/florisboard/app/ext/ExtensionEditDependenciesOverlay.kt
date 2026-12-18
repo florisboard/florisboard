@@ -26,8 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
-import dev.patrickgold.florisboard.ime.extension.ExtensionDependencyDecl
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
+import org.florisboard.ime.extension.ExtensionDependencyDecl
 import org.florisboard.lib.compose.FlorisInfoCard
 import org.florisboard.lib.compose.stringRes
 

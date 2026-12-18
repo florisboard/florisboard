@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.extension
+package org.florisboard.ime.extension
 
 import org.florisboard.ime.io.FlorisRef
 import org.k3lp.lib.meta.report.Report

@@ -36,18 +36,21 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.lib.kotlin)
+            implementation(projects.lib.snygg)
 
             implementation(libs.compose.multiplatform.runtime)
             implementation(libs.compose.multiplatform.foundation)
             implementation(libs.compose.multiplatform.material3)
             // TODO: remove and replace with imageVector or XML assets.
             implementation(libs.compose.multiplatform.material.icons.extended)
+            implementation(libs.compose.multiplatform.ui.tooling.preview)
             implementation(libs.k3lp.core)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.ktor.http)
             implementation(libs.okio)
             implementation(libs.patrickgold.jetpref.datastore.model)
         }
+
         commonTest.dependencies {
             implementation(libs.kotest.assertions.core)
             implementation(libs.kotest.property)
@@ -59,7 +62,6 @@ kotlin {
         androidMain.dependencies {
             implementation(projects.lib.android)
 
-            implementation(libs.androidx.compose.ui.tooling.preview)
             implementation(libs.androidx.core.ktx)
             implementation(libs.androidx.lifecycle.service)
             implementation(libs.androidx.lifecycle.viewmodel.ktx)

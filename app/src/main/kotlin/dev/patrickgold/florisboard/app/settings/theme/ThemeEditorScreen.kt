@@ -83,9 +83,6 @@ import dev.patrickgold.florisboard.app.apptheme.ScreenHorizontalPadding
 import dev.patrickgold.florisboard.app.apptheme.Shapes
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.ext.ExtensionComponentListItem
-import dev.patrickgold.florisboard.ime.extension.ExtensionValidation
-import dev.patrickgold.florisboard.ime.extension.ThemeExtension
-import dev.patrickgold.florisboard.ime.extension.extPreviewTheme
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
@@ -94,6 +91,7 @@ import dev.patrickgold.florisboard.ime.theme.ThemeController
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.florisboard.app.components.LocalPreviewFieldController
 import dev.patrickgold.florisboard.app.components.Validation
+import dev.patrickgold.florisboard.app.ext.ExtensionValidation
 import dev.patrickgold.florisboard.app.settings.theme.edit_rule.EditRuleDialog
 import dev.patrickgold.florisboard.app.settings.theme.edit_rule.SnyggEmptyRuleForAdding
 import dev.patrickgold.florisboard.lib.rememberValidationResult
@@ -104,6 +102,8 @@ import dev.patrickgold.jetpref.material.ui.JetPrefListItem
 import dev.patrickgold.jetpref.material.ui.JetPrefTextField
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.florisboard.ime.extension.ThemeExtension
+import org.florisboard.ime.extension.extPreviewTheme
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
 import org.florisboard.ime.io.readText

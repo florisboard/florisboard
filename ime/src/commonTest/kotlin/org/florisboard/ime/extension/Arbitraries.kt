@@ -43,7 +43,7 @@ fun Arb.Companion.extensionIdSegment(): Arb<String> = arbitrary {
 }.withEdgecases("a", "a0", "a_")
 
 /**
- * Generates an extension ID adhering to the regex specified by [org.florisboard.ime.extension.ExtensionMeta.id].
+ * Generates an extension ID adhering to the regex specified by [ExtensionDefaults.MetaIdRegex].
  */
 fun Arb.Companion.extensionId(range: IntRange = 1..4): Arb<String> = arbitrary {
     require(range.first >= 1)
