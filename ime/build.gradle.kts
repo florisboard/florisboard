@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlinx.kover)
+    alias(libs.plugins.kotest)
     alias(libs.plugins.ksp)
 }
 
@@ -48,7 +49,9 @@ kotlin {
             implementation(libs.patrickgold.jetpref.datastore.model)
         }
         commonTest.dependencies {
-            implementation(libs.kotlin.test.junit5)
+            implementation(libs.kotest.assertions.core)
+            implementation(libs.kotest.property)
+            implementation(libs.kotest.runner.junit5)
         }
 
         jvmMain.dependencies {}

@@ -105,16 +105,16 @@ value class FlorisRef private constructor(private val url: Url) : SourceFileRef 
         fun flioData(path: String): FlorisRef = flio(FS_DATA, path)
 
         /**
-         * Constructs a new [FlorisRef] pointing to a resource in an extension identified by [extId].
+         * Constructs a new [FlorisRef] pointing to a resource in an extension identified by [extensionId].
          *
          * Example: `flex://com.example.test/path/to/file.txt`
          *
-         * @param extId The extension ID.
+         * @param extensionId The extension ID.
          * @param path The relative path of the resource within the extension.
          *
          * @return The newly constructed reference.
          */
-        fun flex(extId: String, path: String): FlorisRef = from(PROTOCOL_FLEX, extId, path)
+        fun flex(extensionId: String, path: String): FlorisRef = from(PROTOCOL_FLEX, extensionId, path)
 
         /**
          * Constructs a new reference from given [str], this can point to any
