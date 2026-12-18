@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
+ * Copyright (C) 2021-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3
+package org.florisboard.ime.keyboard3
 
 import androidx.compose.ui.unit.LayoutDirection
-import dev.patrickgold.florisboard.ime.ImeUiMode
+import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.editor.EditorVariation
 import org.florisboard.ime.keyboard3.touch.InputShiftState
 
@@ -194,12 +194,4 @@ value class ImeStateFlags(val rawValue: ULong = STATE_ALL_ZERO) {
         get() = gettingFlag(F_DEBUG_SHOW_DRAG_AND_DROP_HELPERS)
 
     fun withDebugShowDragAndDropHelpers(v: Boolean) = settingFlag(F_DEBUG_SHOW_DRAG_AND_DROP_HELPERS, v)
-}
-
-fun ImeState.isAnyBottomSheetVisible(): Boolean {
-    return flags.isActionsEditorVisible || flags.isSubtypeSelectionVisible
-}
-
-fun ImeState.isFullscreenInputRequired(): Boolean {
-    return isAnyBottomSheetVisible()
 }

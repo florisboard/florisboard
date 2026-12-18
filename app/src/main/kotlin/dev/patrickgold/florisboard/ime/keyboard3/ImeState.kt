@@ -17,6 +17,7 @@
 package dev.patrickgold.florisboard.ime.keyboard3
 
 import org.florisboard.ime.keyboard3.ImeLayerIds
+import org.florisboard.ime.keyboard3.ImeStateFlags
 import org.k3lp.model.K3Model
 import org.k3lp.model.layer.K3LayerId
 import org.k3lp.runtime.K3Content
@@ -47,4 +48,12 @@ class ImeState(
         effRowCount: Int = this.effRowCount,
         flags: ImeStateFlags = this.flags,
     ) = ImeState(model, editor, content, touchLayerId, effRowCount, flags)
+}
+
+fun ImeState.isAnyBottomSheetVisible(): Boolean {
+    return flags.isActionsEditorVisible || flags.isSubtypeSelectionVisible
+}
+
+fun ImeState.isFullscreenInputRequired(): Boolean {
+    return isAnyBottomSheetVisible()
 }
