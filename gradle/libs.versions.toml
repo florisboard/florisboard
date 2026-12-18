@@ -18,7 +18,7 @@ cache4k = "0.14.0"
 compose-multiplatform = "1.12.1"
 compose-multiplatform-material3 = "1.9.0"
 compose-multiplatform-material-icons-extended = "1.7.3"
-coil = "3.4.0"
+coil = "3.6.0"
 k3lp = "1fc45d5-SNAPSHOT"
 kotlin = "2.4.20"
 kotlinx-coroutines = "1.11.0"
@@ -72,6 +72,7 @@ coil-gif = { module = "io.coil-kt.coil3:coil-gif", version.ref = "coil" }
 coil-video = { module = "io.coil-kt.coil3:coil-video", version.ref = "coil" }
 compose-multiplatform-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-multiplatform-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-multiplatform-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
 compose-multiplatform-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "compose-multiplatform-material-icons-extended" }
 compose-multiplatform-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-multiplatform-material3" }
 k3lp-core = { module = "org.k3lp:k3lp-core", version.ref = "k3lp" }

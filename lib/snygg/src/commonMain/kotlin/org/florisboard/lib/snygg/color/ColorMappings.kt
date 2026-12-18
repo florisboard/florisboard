@@ -52,11 +52,8 @@ object ColorMappings {
     ).toTypedArray()
 }
 
-
-
 @Composable
 expect fun systemAccentOrDefault(default: Color): Color
-
 
 /**
  * This is a helper method that uses [com.materialkolor.PaletteStyle.Neutral] as a default PaletteStyle.

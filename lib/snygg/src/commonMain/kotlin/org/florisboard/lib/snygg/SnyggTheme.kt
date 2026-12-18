@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The FlorisBoard Contributors
+ * Copyright (C) 2025-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,7 +32,6 @@ import org.florisboard.lib.snygg.value.SnyggFontWeightValue
 import org.florisboard.lib.snygg.value.SnyggStaticColorValue
 import org.florisboard.lib.snygg.value.SnyggUndefinedValue
 import org.florisboard.lib.snygg.value.SnyggUriValue
-import java.io.File
 
 /**
  * Pre-compiled style data for a SnyggTheme.
@@ -109,20 +108,19 @@ data class SnyggTheme internal constructor(
                         val fontList = fonts.getOrDefault(rule.fontName, mutableListOf())
                         propertySet.sets.forEach { fontSet ->
                             val src = fontSet.src as? SnyggUriValue ?: return@forEach
-                            val fontPath = assetResolver.resolveAbsolutePath(src.uri).getOrNull()
-                            if (fontPath == null) return@forEach
+                            val fontPath = assetResolver.resolveAbsolutePath(src.uri).getOrNull() ?: return@forEach
                             val fontStyle = (fontSet.fontStyle as? SnyggFontStyleValue)?.fontStyle
                             val fontWeight = (fontSet.fontWeight as? SnyggFontWeightValue)?.fontWeight
                             fontList.add(
-                                Font(
-                                    file = File(fontPath),
-                                    weight = fontWeight ?: FontWeight.Normal,
-                                    style = fontStyle ?: FontStyle.Normal,
+                                createFont(
+                                    fontPath = fontPath,
+                                    fontWeight = fontWeight ?: FontWeight.Normal,
+                                    fontStyle = fontStyle ?: FontStyle.Normal,
                                 )
                             )
                         }
                         if (fontList.isNotEmpty()) {
-                            fonts.put(rule.fontName, fontList)
+                            fonts[rule.fontName] = fontList
                         }
                     }
                     is SnyggElementRule -> {
@@ -176,3 +174,9 @@ private fun SnyggAttributes.isMatchForQuery(query: SnyggQueryAttributes): Boolea
 private fun SnyggSelector.isMatchForQuery(query: SnyggSelector): Boolean {
     return this == SnyggSelector.NONE || this == query
 }
+
+internal expect fun createFont(
+    fontPath: String,
+    fontWeight: FontWeight,
+    fontStyle: FontStyle,
+): Font

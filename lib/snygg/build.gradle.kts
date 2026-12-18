@@ -1,23 +1,6 @@
-
 import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
-/*
- * Copyright (C) 2025-2026 The FlorisBoard Contributors
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -29,6 +12,8 @@ plugins {
 }
 
 kotlin {
+    jvm()
+
     android {
         namespace = "org.florisboard.lib.snygg"
         compileSdk = providers.gradleProperty("projectCompileSdk").get().toInt()
@@ -58,22 +43,22 @@ kotlin {
             // TODO: remove and replace with imageVector or XML asset.
             //  This is only used in SnygIcon preview.
             implementation(libs.compose.multiplatform.material.icons.extended)
+            implementation(libs.compose.multiplatform.ui.tooling.preview)
 
             implementation(libs.coil.compose)
-            implementation(libs.coil.gif)
-            implementation(libs.coil.video)
             implementation(libs.kotlinx.serialization.json)
+        }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.test.junit5)
         }
 
         androidMain.dependencies {
             implementation(projects.lib.android)
 
             implementation(libs.androidx.core.ktx)
-            implementation(libs.androidx.compose.ui.tooling.preview)
-        }
-
-        commonTest.dependencies {
-            implementation(libs.kotlin.test.junit5)
+            implementation(libs.coil.gif)
+            implementation(libs.coil.video)
         }
     }
 }
