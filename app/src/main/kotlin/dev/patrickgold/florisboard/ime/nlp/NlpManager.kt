@@ -21,8 +21,6 @@ import android.os.SystemClock
 import android.util.LruCache
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.clipboardManager
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
-import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionProvider
 import dev.patrickgold.florisboard.ime.nlp.latin.LatinLanguageProvider
@@ -39,6 +37,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.ClipboardItemType
 import org.florisboard.lib.kotlin.guardedByLock
 import org.florisboard.lib.kotlin.collectLatestIn
 import org.k3lp.runtime.K3Content
@@ -390,7 +390,7 @@ class NlpManager(context: Context) {
                     if (currentItem.isSensitive) {
                         return@buildList
                     }
-                    if (currentItem.type == ItemType.TEXT) {
+                    if (currentItem.type == ClipboardItemType.TEXT) {
                         val text = currentItem.stringRepresentation()
                         val matches = buildList {
                             addAll(NetworkUtils.getEmailAddresses(text))
@@ -460,7 +460,7 @@ class NlpManager(context: Context) {
                     && contentText.isBlank()
                     // Check if clipboard content has any valid characters
                     && !currentItem.text.isNullOrBlank()
-                    && !blankStrRegex.matches(currentItem.text)
+                    && !blankStrRegex.matches(currentItem.text!!)
             }
     }
 }

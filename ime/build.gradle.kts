@@ -10,6 +10,7 @@ plugins {
     alias(libs.plugins.kotlinx.kover)
     alias(libs.plugins.kotest)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.androidx.room3)
 }
 
 kotlin {
@@ -39,6 +40,7 @@ kotlin {
             implementation(projects.lib.kotlin)
             implementation(projects.lib.snygg)
 
+            implementation(libs.androidx.room3.runtime)
             implementation(libs.cache4k)
             implementation(libs.compose.multiplatform.runtime)
             implementation(libs.compose.multiplatform.foundation)
@@ -77,8 +79,13 @@ dependencies {
         "kspAndroid",
         "kspJvm",
     ).forEach { configuration ->
+        add(configuration, libs.androidx.room3.compiler)
         add(configuration, libs.patrickgold.jetpref.datastore.model.processor)
     }
+}
+
+room3 {
+    schemaDirectory("$projectDir/schemas")
 }
 
 tasks.withType<Test> {

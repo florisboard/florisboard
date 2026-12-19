@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2025 The FlorisBoard Contributors
+ * Copyright (C) 2022-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,6 +23,7 @@ import android.content.ContentValues
 import android.content.Intent
 import android.content.UriMatcher
 import android.database.Cursor
+import android.database.MatrixCursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
@@ -36,6 +37,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.florisboard.lib.kotlin.tryOrNull
 import androidx.core.net.toUri
+import kotlinx.coroutines.runBlocking
+import org.florisboard.ime.clipboard.ClipboardFileInfo
+import org.florisboard.ime.clipboard.ClipboardFiles
+import org.florisboard.ime.clipboard.ClipboardFilesDao
+import org.florisboard.ime.clipboard.ClipboardFilesDatabase
+import org.florisboard.ime.clipboard.new
 
 /**
  * Allows apps to access images and videos on the clipboard.
@@ -91,18 +98,35 @@ class ClipboardMediaProvider : ContentProvider() {
         projection: Array<out String>?,
         selection: String?,
         selectionArgs: Array<out String>?,
-        sortOrder: String?
+        sortOrder: String?,
     ): Cursor? {
         val id = tryOrNull { ContentUris.parseId(uri) } ?: return null
+        val dao = clipboardFilesDao ?: return null
+        val file = runBlocking { dao.getById(id) }
         if (projection != null) {
-            if (projection.contains(MediaStore.Images.Media.ORIENTATION)) {
-                clipboardFilesDao?.getCursorByIdWithColumns(id, MediaStore.Images.Media.ORIENTATION)
-            } else {
-                //Return null if the projection query is invalid
-                return null
+            if (!projection.contains(MediaStore.Images.Media.ORIENTATION)) return null
+            return MatrixCursor(arrayOf(MediaStore.Images.Media.ORIENTATION), 1).apply {
+                addRow(arrayOf<Any?>(file.orientation))
             }
         }
-        return clipboardFilesDao?.getCursorById(id)
+        return MatrixCursor(
+            arrayOf(
+                ClipboardFiles.ID_COLUMN,
+                ClipboardFiles.DISPLAY_NAME_COLUMN,
+                ClipboardFiles.SIZE_COLUMN,
+                ClipboardFiles.ORIENTATION_COLUMN,
+            ),
+            1,
+        ).apply {
+            addRow(
+                arrayOf<Any?>(
+                    file.id,
+                    file.displayName,
+                    file.size,
+                    file.orientation,
+                ),
+            )
+        }
     }
 
     override fun getType(uri: Uri): String? {

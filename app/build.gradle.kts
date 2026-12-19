@@ -1,19 +1,3 @@
-/*
- * Copyright (C) 2022-2026 The FlorisBoard Contributors
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 import com.android.build.api.dsl.ApplicationExtension
 import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -26,6 +10,7 @@ plugins {
     alias(libs.plugins.mikepenz.aboutlibraries)
     alias(libs.plugins.kotest)
     alias(libs.plugins.kotlinx.kover)
+    alias(libs.plugins.androidx.room3)
 }
 
 val projectVersionName = providers.gradleProperty("projectVersionName").get()
@@ -43,9 +28,7 @@ kotlin {
         freeCompilerArgs.set(listOf(
             "-opt-in=kotlin.contracts.ExperimentalContracts",
             "-jvm-default=enable",
-            "-Xwhen-guards",
             "-Xexplicit-backing-fields",
-            "-Xcontext-parameters",
             "-XXLanguage:+LocalTypeAliases",
         ))
     }
@@ -153,10 +136,8 @@ aboutLibraries {
     }
 }
 
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
-    arg("room.incremental", "true")
-    arg("room.expandProjection", "true")
+room3 {
+    schemaDirectory("$projectDir/schemas")
 }
 
 tasks.withType<Test> {
@@ -193,8 +174,8 @@ dependencies {
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.profileinstaller)
-    ksp(libs.androidx.room.compiler)
-    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room3.compiler)
+    implementation(libs.androidx.room3.runtime)
     implementation(libs.androidx.window.core)
     implementation(libs.cache4k)
     implementation(libs.coil.compose)

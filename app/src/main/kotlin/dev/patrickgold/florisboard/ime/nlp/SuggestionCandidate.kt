@@ -25,10 +25,10 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.ui.graphics.vector.ImageVector
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
-import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.media.emoji.Emoji
 import dev.patrickgold.florisboard.lib.util.NetworkUtils
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.ClipboardItemType
 
 /**
  * Interface for a candidate item, which is returned by a suggestion provider and used by the UI logic to render
@@ -127,7 +127,7 @@ data class ClipboardSuggestionCandidate(
     val context: Context,
     val showSensitive: Boolean = false,
 ) : SuggestionCandidate {
-    override val text: CharSequence = clipboardItem.displayText(context, showSensitive)
+    override val text: CharSequence = clipboardItem.displayText(showSensitive)
 
     override val secondaryText: CharSequence? = null
 
@@ -138,14 +138,14 @@ data class ClipboardSuggestionCandidate(
     override val isEligibleForUserRemoval: Boolean = true
 
     override val icon: ImageVector = when (clipboardItem.type) {
-        ItemType.TEXT -> when {
+        ClipboardItemType.TEXT -> when {
             NetworkUtils.isEmailAddress(text) -> Icons.Default.Email
             NetworkUtils.isUrl(text) -> Icons.Default.Link
             NetworkUtils.isPhoneNumber(text) -> Icons.Default.Phone
             else -> Icons.AutoMirrored.Outlined.Assignment
         }
-        ItemType.IMAGE -> Icons.Default.Image
-        ItemType.VIDEO -> Icons.Default.Videocam
+        ClipboardItemType.IMAGE -> Icons.Default.Image
+        ClipboardItemType.VIDEO -> Icons.Default.Videocam
     }
 }
 

@@ -48,7 +48,6 @@ import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.SegmentedRadioListItem
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
-import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.inferFlorisApplication
@@ -59,11 +58,13 @@ import kotlinx.coroutines.launch
 import org.florisboard.ime.backup.BackupArchiveFilter
 import org.florisboard.ime.backup.BackupArchiveMetadata
 import org.florisboard.ime.backup.BackupDefaults
+import org.florisboard.ime.clipboard.ClipboardItemType
 import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.io.FileRegistry
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.ime.io.createWorkspace
+import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.ime.io.writeJson
 import org.florisboard.ime.io.zip
 import org.florisboard.lib.android.writeFromFile
@@ -147,13 +148,13 @@ fun BackupScreen() {
             storage.mkdirs(clipboardFilesRef)
             if (backupFilesFilter.inclClipboardTextItems) {
                 val itemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_TEXT_ITEMS_JSON_NAME)
-                storage.writeJson(itemsRef, clipboardHistory.filter { it.type == ItemType.TEXT })
+                storage.writeJson(itemsRef, clipboardHistory.filter { it.type == ClipboardItemType.TEXT })
             }
             if (backupFilesFilter.inclClipboardImageItems) {
                 val itemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_IMAGES_JSON_NAME)
-                storage.writeJson(itemsRef, clipboardHistory.filter { it.type == ItemType.IMAGE })
-                for (item in clipboardHistory.filter { it.type == ItemType.IMAGE }) {
-                    val id = ContentUris.parseId(item.uri!!)
+                storage.writeJson(itemsRef, clipboardHistory.filter { it.type == ClipboardItemType.IMAGE })
+                for (item in clipboardHistory.filter { it.type == ClipboardItemType.IMAGE }) {
+                    val id = ContentUris.parseId(item.mediaRef!!.toAndroidUri())
                     ClipboardFileStorage.getFileForId(context, id).copyTo(
                         clipboardFilesRef.subRef("${ClipboardFileStorage.CLIPBOARD_FILES_PATH}/$id").let { ref ->
                             val (_, path) = storage.resolve(ref)
@@ -164,9 +165,9 @@ fun BackupScreen() {
             }
             if (backupFilesFilter.inclClipboardVideoItems) {
                 val itemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_VIDEO_JSON_NAME)
-                storage.writeJson(itemsRef, clipboardHistory.filter { it.type == ItemType.VIDEO })
-                for (item in clipboardHistory.filter { it.type == ItemType.VIDEO }) {
-                    val id = ContentUris.parseId(item.uri!!)
+                storage.writeJson(itemsRef, clipboardHistory.filter { it.type == ClipboardItemType.VIDEO })
+                for (item in clipboardHistory.filter { it.type == ClipboardItemType.VIDEO }) {
+                    val id = ContentUris.parseId(item.mediaRef!!.toAndroidUri())
                     ClipboardFileStorage.getFileForId(context, id).copyTo(
                         clipboardFilesRef.subRef("${ClipboardFileStorage.CLIPBOARD_FILES_PATH}/$id").let { ref ->
                             val (_, path) = storage.resolve(ref)

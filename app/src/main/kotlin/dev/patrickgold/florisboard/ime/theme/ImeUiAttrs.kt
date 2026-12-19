@@ -16,7 +16,6 @@
 
 package dev.patrickgold.florisboard.ime.theme
 
-import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.keyboard3.ui.asAttrValue
 import dev.patrickgold.florisboard.ime.window.ImeWindowMode
 import org.florisboard.ime.keyboard3.touch.InputShiftState
@@ -83,11 +82,11 @@ sealed interface ImeUiAttrs {
         }
     }
 
-    data object ClipboardItemType : ImeUiAttr.Enumeration<ItemType>(
+    data object ClipboardItemType : ImeUiAttr.Enumeration<org.florisboard.ime.clipboard.ClipboardItemType>(
         name = "type",
-        allowedValues = ItemType.entries.map { it.name.lowercase() },
+        allowedValues = org.florisboard.ime.clipboard.ClipboardItemType.entries.map { it.name.lowercase() },
     ), ImeUiAttrs {
-        override fun encode(value: ItemType): String {
+        override fun encode(value: org.florisboard.ime.clipboard.ClipboardItemType): String {
             return value.name.lowercase()
         }
     }

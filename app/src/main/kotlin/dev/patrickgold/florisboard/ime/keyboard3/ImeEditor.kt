@@ -27,10 +27,11 @@ import androidx.core.view.inputmethod.InputConnectionCompat
 import androidx.core.view.inputmethod.InputContentInfoCompat
 import dev.patrickgold.florisboard.FlorisApplication
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
 import dev.patrickgold.florisboard.ime.editor.FlorisEditorInfo
 import dev.patrickgold.florisboard.ime.editor.ImeOptions
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.lib.android.AndroidVersion
 import org.k3lp.runtime.K3Editor
 import org.k3lp.runtime.K3SurroundingText
@@ -128,7 +129,7 @@ open class ImeEditor(
 
     fun performClipboardPasteMedia(item: ClipboardItem): Boolean {
         val ic = ic.get() ?: return false
-        val uri = item.uri ?: return false
+        val uri = item.mediaRef?.toAndroidUri() ?: return false
         val mimeTypes = item.mimeTypes
         val id = ContentUris.parseId(uri)
         val appContext = FlorisApplication.getHack() // TODO this is a hack

@@ -85,8 +85,6 @@ import coil3.compose.AsyncImage
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.clipboardManager
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
-import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
@@ -103,6 +101,10 @@ import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.florisboard.ime.ImeUiMode
+import org.florisboard.ime.clipboard.ClipboardHistory
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.ClipboardItemType
+import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.systemService
@@ -148,7 +150,7 @@ fun ClipboardInputLayout(
 
     var isFilterRowShown by remember { mutableStateOf(false) }
     var isSensitiveRevealed by remember { mutableStateOf(false) }
-    val activeFilterTypes = remember { mutableStateSetOf<ItemType>() }
+    val activeFilterTypes = remember { mutableStateSetOf<ClipboardItemType>() }
 
     val unfilteredHistory by clipboardManager.historyFlow.collectAsState()
     val hasSensitiveItems = unfilteredHistory.all.any { it.isSensitive }
@@ -306,12 +308,12 @@ fun ClipboardInputLayout(
                 },
             ),
         ) {
-            if (item.type == ItemType.IMAGE || item.type == ItemType.VIDEO) {
-                val uri = item.uri!!
+            if (item.type == ClipboardItemType.IMAGE || item.type == ClipboardItemType.VIDEO) {
+                val uri = item.mediaRef!!.toAndroidUri()
                 var errorMessage: String? by remember(uri) { mutableStateOf(null) }
 
                 val itemType = item.type.name.lowercase()
-                val isVideo = item.type == ItemType.VIDEO
+                val isVideo = item.type == ClipboardItemType.VIDEO
 
                 val errorText = errorMessage
                 if (errorText == null) {
@@ -414,7 +416,7 @@ fun ClipboardInputLayout(
                         fun FilterChip(
                             imageVector: ImageVector,
                             text: String,
-                            itemType: ItemType,
+                            itemType: ClipboardItemType,
                         ) {
                             val active = activeFilterTypes.contains(itemType)
                             val attributes = remember(active, itemType) {
@@ -439,17 +441,17 @@ fun ClipboardInputLayout(
                         FilterChip(
                             imageVector = Icons.Default.TextFields,
                             text = "Text",
-                            itemType = ItemType.TEXT,
+                            itemType = ClipboardItemType.TEXT,
                         )
                         FilterChip(
                             imageVector = Icons.Default.Image,
                             text = "Images",
-                            itemType = ItemType.IMAGE,
+                            itemType = ClipboardItemType.IMAGE,
                         )
                         FilterChip(
                             imageVector = Icons.Default.Movie,
                             text = "Videos",
-                            itemType = ItemType.VIDEO,
+                            itemType = ClipboardItemType.VIDEO,
                         )
                     }
                 }

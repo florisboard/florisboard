@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The FlorisBoard Contributors
+ * Copyright (C) 2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,11 +14,16 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.clipboard
+package org.florisboard.ime.clipboard
 
-enum class ClipboardSyncBehavior(val shouldSyncSet: Boolean, val shouldSyncClear: Boolean) {
-    NO_EVENTS(shouldSyncSet = false, shouldSyncClear = false),
-    ONLY_CLEAR_EVENTS(shouldSyncSet = false, shouldSyncClear = true),
-    ONLY_SET_EVENTS(shouldSyncSet = true, shouldSyncClear = false),
-    ALL_EVENTS(shouldSyncSet = true, shouldSyncClear = true);
+enum class ClipboardItemType(val value: Int) {
+    TEXT(1),
+    IMAGE(2),
+    VIDEO(3);
+
+    companion object {
+        fun fromInt(value : Int) : ClipboardItemType {
+            return entries.first { it.value == value }
+        }
+    }
 }

@@ -98,8 +98,6 @@ import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.SegmentedRadioListItem
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
-import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.inferFlorisApplication
@@ -113,6 +111,8 @@ import okio.IOException
 import org.florisboard.ime.backup.BackupArchiveFilter
 import org.florisboard.ime.backup.BackupArchiveMetadata
 import org.florisboard.ime.backup.BackupDefaults
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.ClipboardItemType
 import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.io.AndroidStorage
 import org.florisboard.ime.io.FlorisRef
@@ -120,6 +120,7 @@ import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.ime.io.createWorkspace
 import org.florisboard.ime.io.queryFileName
 import org.florisboard.ime.io.readJson
+import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.ime.io.toFlorisRef
 import org.florisboard.ime.io.unzip
 import org.florisboard.lib.compose.stringRes
@@ -272,19 +273,19 @@ fun RestoreScreen(isSetup: Boolean) {
                 val clipboardItemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_TEXT_ITEMS_JSON_NAME)
                 if (storage.exists(clipboardItemsRef)) {
                     val clipboardItemsList = storage.readJson<List<ClipboardItem>>(clipboardItemsRef)
-                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ItemType.TEXT })
+                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ClipboardItemType.TEXT })
                 }
             }
             if (state.filter.inclClipboardImageItems) {
                 val clipboardItemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_IMAGES_JSON_NAME)
                 if (storage.exists(clipboardItemsRef)) {
                     val clipboardItemsList = storage.readJson<List<ClipboardItem>>(clipboardItemsRef)
-                    for (item in clipboardItemsList.filter { it.type == ItemType.IMAGE }) {
+                    for (item in clipboardItemsList.filter { it.type == ClipboardItemType.IMAGE }) {
                         ClipboardFileStorage.insertFileFromBackupIfNotExisting(
                             context,
                             clipboardFilesRef.subRef(
                                 "${ClipboardFileStorage.CLIPBOARD_FILES_PATH}/${
-                                    item.uri!!.path!!.split(
+                                    item.mediaRef!!.toAndroidUri().path!!.split(
                                         '/'
                                     ).last()
                                 }"
@@ -294,19 +295,19 @@ fun RestoreScreen(isSetup: Boolean) {
                             },
                         )
                     }
-                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ItemType.IMAGE })
+                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ClipboardItemType.IMAGE })
                 }
             }
             if (state.filter.inclClipboardVideoItems) {
                 val clipboardItemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_VIDEO_JSON_NAME)
                 if (storage.exists(clipboardItemsRef)) {
                     val clipboardItemsList = storage.readJson<List<ClipboardItem>>(clipboardItemsRef)
-                    for (item in clipboardItemsList.filter { it.type == ItemType.VIDEO }) {
+                    for (item in clipboardItemsList.filter { it.type == ClipboardItemType.VIDEO }) {
                         ClipboardFileStorage.insertFileFromBackupIfNotExisting(
                             context,
                             clipboardFilesRef.subRef(
                                 "${ClipboardFileStorage.CLIPBOARD_FILES_PATH}/${
-                                    item.uri!!.path!!.split(
+                                    item.mediaRef!!.toAndroidUri().path!!.split(
                                         '/'
                                     ).last()
                                 }"
@@ -316,7 +317,7 @@ fun RestoreScreen(isSetup: Boolean) {
                             },
                         )
                     }
-                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ItemType.VIDEO })
+                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ClipboardItemType.VIDEO })
                 }
             }
         }

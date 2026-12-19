@@ -25,8 +25,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.clipboard.ClipboardManager
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
-import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.editor.FlorisEditorInfo
 import dev.patrickgold.florisboard.ime.editor.ImeOptions
 import dev.patrickgold.florisboard.ime.editor.InputAttributes
@@ -47,6 +45,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.florisboard.ime.ImeUiMode
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.ClipboardItemType
 import org.florisboard.ime.editor.EditorVariation
 import org.florisboard.ime.editor.IncognitoMode
 import org.florisboard.ime.io.StorageController
@@ -546,7 +546,7 @@ class ImeController(
 
         fun emitClipboardItem(item: ClipboardItem?): Boolean {
             return item != null && when (item.type) {
-                ItemType.TEXT -> {
+                ClipboardItemType.TEXT -> {
                     val text = item.text?.asK3String()
                     if (text != null) {
                         emitText(text)
@@ -555,7 +555,7 @@ class ImeController(
                         false
                     }
                 }
-                ItemType.IMAGE, ItemType.VIDEO -> {
+                ClipboardItemType.IMAGE, ClipboardItemType.VIDEO -> {
                     state.editor.performClipboardPasteMedia(item)
                 }
             }.also {

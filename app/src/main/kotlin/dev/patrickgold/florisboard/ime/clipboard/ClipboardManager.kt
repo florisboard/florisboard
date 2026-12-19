@@ -20,10 +20,6 @@ import android.content.ClipData
 import android.content.Context
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.appContext
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardHistoryDao
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardHistoryDatabase
-import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
-import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import java.io.Closeable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +33,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.florisboard.ime.clipboard.ClipboardHistory
+import org.florisboard.ime.clipboard.ClipboardHistoryDao
+import org.florisboard.ime.clipboard.ClipboardHistoryDatabase
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.ClipboardItemType
+import org.florisboard.ime.clipboard.ClipboardSyncBehavior
+import org.florisboard.ime.clipboard.new
+import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.lib.android.AndroidClipboardManager
 import org.florisboard.lib.android.AndroidClipboardManager_OnPrimaryClipChangedListener
 import org.florisboard.lib.android.clearPrimaryClipAnyApi
@@ -231,7 +235,7 @@ class ClipboardManager(
     private fun insertOrMoveBeginning(newItem: ClipboardItem) {
         if (prefs.clipboard.historyEnabled.get()) {
             val historyElement = currentHistory.all.firstOrNull { item ->
-                item.type == ItemType.TEXT && item.text == newItem.text && item.isSensitive == newItem.isSensitive
+                item.type == ClipboardItemType.TEXT && item.text == newItem.text && item.isSensitive == newItem.isSensitive
             }
             if (historyElement != null) {
                 moveToTheBeginning(
@@ -352,7 +356,7 @@ class ClipboardManager(
                 clipHistoryDao?.delete(item.id)
             }
             tryOrNull {
-                val uri = item.uri
+                val uri = item.mediaRef?.toAndroidUri()
                 if (uri != null) {
                     appContext.contentResolver.delete(uri, null, null)
                 }

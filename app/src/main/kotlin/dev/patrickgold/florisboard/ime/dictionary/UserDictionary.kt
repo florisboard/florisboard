@@ -21,18 +21,18 @@ import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.provider.UserDictionary
-import androidx.room.ColumnInfo
-import androidx.room.Dao
-import androidx.room.Database
-import androidx.room.Delete
-import androidx.room.Entity
-import androidx.room.Insert
-import androidx.room.PrimaryKey
-import androidx.room.Query
-import androidx.room.RoomDatabase
-import androidx.room.TypeConverter
-import androidx.room.TypeConverters
-import androidx.room.Update
+import androidx.room3.ColumnInfo
+import androidx.room3.ColumnTypeConverter
+import androidx.room3.ColumnTypeConverters
+import androidx.room3.Dao
+import androidx.room3.Database
+import androidx.room3.Delete
+import androidx.room3.Entity
+import androidx.room3.Insert
+import androidx.room3.PrimaryKey
+import androidx.room3.Query
+import androidx.room3.RoomDatabase
+import androidx.room3.Update
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.lib.ValidationRule
@@ -219,7 +219,7 @@ interface UserDictionaryDatabase {
 }
 
 @Database(entities = [UserDictionaryEntry::class], version = 1)
-@TypeConverters(FlorisUserDictionaryDatabase.Converters::class)
+@ColumnTypeConverters(FlorisUserDictionaryDatabase.Converters::class)
 abstract class FlorisUserDictionaryDatabase : RoomDatabase(), UserDictionaryDatabase {
     companion object {
         const val DB_FILE_NAME = "floris_user_dictionary"
@@ -232,7 +232,7 @@ abstract class FlorisUserDictionaryDatabase : RoomDatabase(), UserDictionaryData
     }
 
     class Converters {
-        @TypeConverter
+        @ColumnTypeConverter
         fun localeToString(locale: FlorisLocale?): String? {
             return when (locale) {
                 null -> null
@@ -240,7 +240,7 @@ abstract class FlorisUserDictionaryDatabase : RoomDatabase(), UserDictionaryData
             }
         }
 
-        @TypeConverter
+        @ColumnTypeConverter
         fun stringToLocale(string: String?): FlorisLocale? {
             return when (string) {
                 null, "all", "null", "" -> null

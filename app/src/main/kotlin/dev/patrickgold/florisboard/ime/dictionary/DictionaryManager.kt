@@ -17,7 +17,7 @@
 package dev.patrickgold.florisboard.ime.dictionary
 
 import android.content.Context
-import androidx.room.Room
+import androidx.room3.Room
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
