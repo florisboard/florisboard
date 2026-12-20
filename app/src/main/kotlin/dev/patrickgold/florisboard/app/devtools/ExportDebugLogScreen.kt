@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.clipboardManager
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showShortToast
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
@@ -48,6 +47,8 @@ import dev.patrickgold.florisboard.lib.devtools.Devtools
 import kotlinx.coroutines.launch
 import org.florisboard.lib.compose.FlorisButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBar
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.lib.compose.florisHorizontalScroll
 import org.florisboard.lib.compose.florisScrollbar
 import org.florisboard.lib.compose.stringRes
@@ -57,7 +58,7 @@ import org.florisboard.lib.compose.stringRes
 fun ExportDebugLogScreen() {
     val prefs by FlorisPreferenceStore
     val context = LocalContext.current
-    val clipboardManager by context.clipboardManager()
+    val clipboardController = LocalClipboardController.current
     val interactionController = LocalInteractionController.current
     val scope = rememberCoroutineScope()
 
@@ -82,7 +83,8 @@ fun ExportDebugLogScreen() {
                     FlorisButton(
                         onClick = {
                             scope.launch {
-                                clipboardManager.addNewPlaintext(debugLog!!.joinToString("\n"))
+                                val item = ClipboardItem.text(debugLog!!.joinToString("\n"))
+                                clipboardController.setPrimaryClip(item)
                                 interactionController.showShortToast(copyToClipboardMsg)
                             }
                         },
@@ -93,7 +95,8 @@ fun ExportDebugLogScreen() {
                     FlorisButton(
                         onClick = {
                             scope.launch {
-                                clipboardManager.addNewPlaintext(formattedDebugLog!!.joinToString("\n"))
+                                val item = ClipboardItem.text(formattedDebugLog!!.joinToString("\n"))
+                                clipboardController.setPrimaryClip(item)
                                 interactionController.showShortToast(copyToClipboardMsg)
                             }
                         },

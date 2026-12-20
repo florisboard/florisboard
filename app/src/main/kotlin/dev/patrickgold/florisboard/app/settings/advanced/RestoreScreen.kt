@@ -113,6 +113,7 @@ import org.florisboard.ime.backup.BackupArchiveMetadata
 import org.florisboard.ime.backup.BackupDefaults
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.ClipboardItemType
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.io.AndroidStorage
 import org.florisboard.ime.io.FlorisRef
@@ -168,6 +169,7 @@ sealed interface RestoreScreenState {
 @Composable
 fun RestoreScreen(isSetup: Boolean) {
     val context = LocalContext.current
+    val clipboardController = LocalClipboardController.current
     val extensionController = LocalExtensionController.current
     val interactionController = LocalInteractionController.current
     val navController = LocalNavController.current
@@ -261,9 +263,8 @@ fun RestoreScreen(isSetup: Boolean) {
             )
         }
 
-        val clipboardManager = context.inferFlorisApplication().clipboardManager.value
         if (shouldReset) {
-            clipboardManager.clearFullHistory()
+            clipboardController.deleteAllClips()
             ClipboardFileStorage.resetClipboardFileStorage(context)
         }
         if (state.filter.inclClipboard() != ToggleableState.Off) {
@@ -273,7 +274,7 @@ fun RestoreScreen(isSetup: Boolean) {
                 val clipboardItemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_TEXT_ITEMS_JSON_NAME)
                 if (storage.exists(clipboardItemsRef)) {
                     val clipboardItemsList = storage.readJson<List<ClipboardItem>>(clipboardItemsRef)
-                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ClipboardItemType.TEXT })
+                    clipboardController.insertClips(items = clipboardItemsList.filter { it.type == ClipboardItemType.TEXT })
                 }
             }
             if (state.filter.inclClipboardImageItems) {
@@ -295,7 +296,7 @@ fun RestoreScreen(isSetup: Boolean) {
                             },
                         )
                     }
-                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ClipboardItemType.IMAGE })
+                    clipboardController.insertClips(items = clipboardItemsList.filter { it.type == ClipboardItemType.IMAGE })
                 }
             }
             if (state.filter.inclClipboardVideoItems) {
@@ -317,7 +318,7 @@ fun RestoreScreen(isSetup: Boolean) {
                             },
                         )
                     }
-                    clipboardManager.restoreHistory(items = clipboardItemsList.filter { it.type == ClipboardItemType.VIDEO })
+                    clipboardController.insertClips(items = clipboardItemsList.filter { it.type == ClipboardItemType.VIDEO })
                 }
             }
         }

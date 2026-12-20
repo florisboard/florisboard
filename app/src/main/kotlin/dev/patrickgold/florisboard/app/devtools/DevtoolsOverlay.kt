@@ -40,7 +40,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.clipboardManager
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
@@ -49,6 +48,7 @@ import dev.patrickgold.florisboard.inferFlorisApplication
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.snygg.SnyggMissingSchemaException
 import java.text.SimpleDateFormat
@@ -99,11 +99,10 @@ fun DevtoolsOverlay(modifier: Modifier = Modifier) {
 
 @Composable
 private fun DevtoolsClipboardOverlay() {
-    val context = LocalContext.current
-    val clipboardManager by context.clipboardManager()
+    val clipboardController = LocalClipboardController.current
 
     DevtoolsOverlayBox(title = "Clipboard overlay") {
-        val primaryClip by clipboardManager.primaryClipFlow.collectAsState()
+        val primaryClip by clipboardController.activePrimaryClip.collectAsState()
         Text(
             modifier = Modifier.padding(bottom = 8.dp, start = 8.dp, end = 8.dp),
             text = primaryClip.toString(),

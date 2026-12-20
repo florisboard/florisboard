@@ -256,6 +256,7 @@ class FlorisImeService : LifecycleInputMethodService() {
     private val prefs by FlorisPreferenceStore
     private val appContext = inferFlorisApplication()
     val storageController = appContext.storageController
+    val clipboardController = appContext.clipboardController
     val imeController = appContext.imeController
     val themeController = appContext.themeController
 

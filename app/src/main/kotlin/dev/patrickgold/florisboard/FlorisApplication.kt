@@ -30,7 +30,7 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.NoBackupPreferenceModel
 import dev.patrickgold.florisboard.app.NoBackupPreferenceStore
-import dev.patrickgold.florisboard.ime.clipboard.ClipboardManager
+import dev.patrickgold.florisboard.ime.clipboard.AndroidClipboardController
 import dev.patrickgold.florisboard.ime.core.SubtypeManager
 import dev.patrickgold.florisboard.ime.dictionary.DictionaryManager
 import dev.patrickgold.florisboard.ime.keyboard3.ImeController
@@ -81,11 +81,11 @@ class FlorisApplication : Application() {
     val preferenceStoreLoaded = MutableStateFlow(false)
 
     lateinit var storageController: AndroidStorageController
+    lateinit var clipboardController: AndroidClipboardController
     lateinit var extensionController: ExtensionController
     lateinit var imeController: ImeController
     lateinit var themeController: ThemeController
 
-    val clipboardManager = lazy { ClipboardManager(this) }
     val glideTypingManager = lazy { GlideTypingManager(this) }
     val nlpManager = lazy { NlpManager(this) }
     val subtypeManager = lazy { SubtypeManager(this) }
@@ -105,8 +105,9 @@ class FlorisApplication : Application() {
             CrashUtility.install(this)
 
             storageController = AndroidStorageController(this)
+            clipboardController = AndroidClipboardController(this)
             extensionController = ExtensionController(storageController)
-            imeController = ImeController(storageController, clipboardManager.value)
+            imeController = ImeController(storageController, clipboardController)
             themeController = ThemeController(
                 storageController,
                 extensionController,
@@ -149,7 +150,7 @@ class FlorisApplication : Application() {
             Log.i("PREFS", resultNoBackupPrefs.toString())
             preferenceStoreLoaded.value = true
         }
-        clipboardManager.value.initializeForContext(this)
+        clipboardController.initializeForContext(this)
         DictionaryManager.init(this)
     }
 
@@ -191,8 +192,6 @@ tailrec fun Context.inferFlorisApplication(): FlorisApplication {
 }
 
 fun Context.appContext() = lazyOf(this.inferFlorisApplication())
-
-fun Context.clipboardManager() = this.inferFlorisApplication().clipboardManager
 
 fun Context.glideTypingManager() = this.inferFlorisApplication().glideTypingManager
 

@@ -30,6 +30,7 @@ import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionCon
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.rememberAndroidInteractionController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeTheme
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.lib.compose.ProvideLocalizedResources
 
@@ -66,6 +67,7 @@ class ImeRootView(val ims: FlorisImeService) : AbstractComposeView(ims) {
         val interactionController = rememberAndroidInteractionController(prefs)
 
         CompositionLocalProvider(
+            LocalClipboardController provides ims.clipboardController,
             LocalImeController provides ims.imeController,
             LocalInteractionController provides interactionController,
             LocalStorageController provides ims.storageController,

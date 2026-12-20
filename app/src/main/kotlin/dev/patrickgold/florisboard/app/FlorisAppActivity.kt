@@ -57,6 +57,7 @@ import dev.patrickgold.florisboard.app.components.rememberPreviewFieldController
 import dev.patrickgold.florisboard.lib.util.AppVersionUtils
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.ProvideDefaultDialogPrefStrings
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.lib.android.AndroidVersion
@@ -186,6 +187,7 @@ class FlorisAppActivity : ComponentActivity() {
         val isImeSetUp by noBackupPrefs.isImeSetUp.collectAsState()
 
         CompositionLocalProvider(
+            LocalClipboardController provides appContext.clipboardController,
             LocalExtensionController provides appContext.extensionController,
             LocalImeController provides appContext.imeController,
             LocalInteractionController provides interactionController,

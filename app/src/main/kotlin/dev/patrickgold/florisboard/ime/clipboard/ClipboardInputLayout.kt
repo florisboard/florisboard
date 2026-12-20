@@ -84,7 +84,6 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.clipboardManager
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
@@ -104,6 +103,7 @@ import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.clipboard.ClipboardHistory
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.ClipboardItemType
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.lib.android.AndroidKeyguardManager
@@ -139,7 +139,7 @@ fun ClipboardInputLayout(
     val prefs by FlorisPreferenceStore
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    val clipboardManager by context.clipboardManager()
+    val clipboardController = LocalClipboardController.current
     val imeController = LocalImeController.current
     val interactionController = LocalInteractionController.current
     val androidKeyguardManager = remember { context.systemService(AndroidKeyguardManager::class) }
@@ -152,7 +152,7 @@ fun ClipboardInputLayout(
     var isSensitiveRevealed by remember { mutableStateOf(false) }
     val activeFilterTypes = remember { mutableStateSetOf<ClipboardItemType>() }
 
-    val unfilteredHistory by clipboardManager.historyFlow.collectAsState()
+    val unfilteredHistory by clipboardController.activeHistory.collectAsState()
     val hasSensitiveItems = unfilteredHistory.all.any { it.isSensitive }
     val filteredHistory = remember(unfilteredHistory, activeFilterTypes.toSet()) {
         if (activeFilterTypes.isEmpty()) {
@@ -304,7 +304,11 @@ fun ClipboardInputLayout(
                     popupItem = item
                 },
                 onClick = {
-                    clipboardManager.pasteItem(item)
+                    scope.launch {
+                        imeController.updateState {
+                            emitClipboardItem(item)
+                        }
+                    }
                 },
             ),
         ) {
@@ -522,9 +526,9 @@ fun ClipboardInputLayout(
                                 }),
                             ) {
                                 if (popupItem!!.isPinned) {
-                                    clipboardManager.unpinClip(popupItem!!)
+                                    clipboardController.unpinClip(popupItem!!)
                                 } else {
-                                    clipboardManager.pinClip(popupItem!!)
+                                    clipboardController.pinClip(popupItem!!)
                                 }
                                 popupItem = null
                             }
@@ -532,14 +536,18 @@ fun ClipboardInputLayout(
                                 icon = Icons.Default.Delete,
                                 text = stringRes(R.string.clip__delete_item),
                             ) {
-                                clipboardManager.deleteClip(popupItem!!, onlyIfUnpinned = false)
+                                clipboardController.deleteClip(popupItem!!)
                                 popupItem = null
                             }
                             PopupAction(
                                 icon = Icons.Outlined.ContentPasteGo,
                                 text = stringRes(R.string.clip__paste_item),
                             ) {
-                                clipboardManager.pasteItem(popupItem!!)
+                                scope.launch {
+                                    imeController.updateState {
+                                        emitClipboardItem(popupItem!!)
+                                    }
+                                }
                                 popupItem = null
                             }
                         }
@@ -602,7 +610,7 @@ fun ClipboardInputLayout(
                                 },
                                 onClick = {
                                     scope.launch {
-                                        clipboardManager.clearExactHistory(filteredHistory.unpinned)
+                                        clipboardController.deleteClips(filteredHistory.unpinned)
                                         interactionController.showShortToast(clearedHistoryMsg)
                                     }
                                     showClearAllHistory = false

@@ -52,6 +52,7 @@ import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
 import dev.patrickgold.florisboard.lib.devtools.flogError
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.lib.compose.ProvideLocalizedResources
 import org.florisboard.lib.snygg.ui.SnyggBox
@@ -88,6 +89,7 @@ class ExtractedInputRootView(val ims: FlorisImeService, eet: ExtractEditText?) :
         val interactionController = rememberAndroidInteractionController(prefs)
 
         CompositionLocalProvider(
+            LocalClipboardController provides ims.clipboardController,
             LocalImeController provides ims.imeController,
             LocalInteractionController provides interactionController,
             LocalStorageController provides ims.storageController,

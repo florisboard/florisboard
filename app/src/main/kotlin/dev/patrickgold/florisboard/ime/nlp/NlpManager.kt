@@ -20,7 +20,6 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.LruCache
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.clipboardManager
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionProvider
 import dev.patrickgold.florisboard.ime.nlp.latin.LatinLanguageProvider
@@ -53,8 +52,8 @@ class NlpManager(context: Context) {
 
     private val prefs by FlorisPreferenceStore
     val appContext = context.inferFlorisApplication()
+    val clipboardController = appContext.clipboardController
     val imeController = appContext.imeController
-    private val clipboardManager by context.clipboardManager()
     private val subtypeManager by context.subtypeManager()
 
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
@@ -86,7 +85,7 @@ class NlpManager(context: Context) {
     var debugOverlayVersion = MutableStateFlow(0)
 
     init {
-        clipboardManager.primaryClipFlow.collectLatestIn(scope) {
+        clipboardController.activePrimaryClip.collectLatestIn(scope) {
             assembleCandidates()
         }
         prefs.suggestion.enabled.asFlow().collectLatestIn(scope) {
@@ -373,7 +372,7 @@ class NlpManager(context: Context) {
                 append(content.surroundingText.textSelected)
                 append(content.surroundingText.textAfter)
             }
-            val currentItem = validateClipboardItem(clipboardManager.primaryClip, lastClipboardItemId, text)
+            val currentItem = validateClipboardItem(clipboardController.activePrimaryClip.value, lastClipboardItemId, text)
                 ?: return emptyList()
 
             return buildList {

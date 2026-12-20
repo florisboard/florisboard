@@ -24,7 +24,6 @@ import android.view.inputmethod.InputConnection
 import androidx.compose.runtime.staticCompositionLocalOf
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.ime.clipboard.ClipboardManager
 import dev.patrickgold.florisboard.ime.editor.FlorisEditorInfo
 import dev.patrickgold.florisboard.ime.editor.ImeOptions
 import dev.patrickgold.florisboard.ime.editor.InputAttributes
@@ -45,6 +44,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.florisboard.ime.ImeUiMode
+import org.florisboard.ime.clipboard.ClipboardController
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.ClipboardItemType
 import org.florisboard.ime.editor.EditorVariation
@@ -85,7 +85,7 @@ val LocalImeController = staticCompositionLocalOf<ImeController> {
 @OptIn(ExperimentalAtomicApi::class)
 class ImeController(
     storageController: StorageController,
-    val clipboardManager: ClipboardManager, // TODO ClipboardController
+    val clipboardController: ClipboardController,
     initialState: ImeState = ImeState(),
     val touchModelCache: TouchModelCache = TouchModelCache(),
 ) : K3InputMethod<ImeState, ImeEditor, ImeController.UpdateImeStateScope>(
@@ -352,7 +352,7 @@ class ImeController(
                     if (state.editor.info.isRichInputEditor) {
                         val text = state.content.surroundingText.textSelected
                         if (text.isNotEmpty()) {
-                            clipboardManager.addNewPlaintext(text)
+                            clipboardController.setPrimaryClip(ClipboardItem.text(text))
                         }
                     } else {
                         state.editor.performClipboardCopy()
@@ -362,7 +362,7 @@ class ImeController(
                     if (state.editor.info.isRichInputEditor) {
                         val text = state.content.surroundingText.textSelected
                         if (text.isNotEmpty()) {
-                            clipboardManager.addNewPlaintext(text)
+                            clipboardController.setPrimaryClip(ClipboardItem.text(text))
                             emitBackspace()
                         }
                     } else {
@@ -371,18 +371,15 @@ class ImeController(
                 }
                 ImeActions.ClipboardPaste -> {
                     if (state.editor.info.isRichInputEditor) {
-                        emitClipboardItem(clipboardManager.primaryClip)
+                        emitClipboardItem(clipboardController.activePrimaryClip.value)
                     } else {
                         state.editor.performClipboardPaste()
                     }
                 }
-                ImeActions.ClipboardClearHistory -> clipboardManager.clearHistory()
-                ImeActions.ClipboardClearFullHistory -> clipboardManager.clearFullHistory()
+                ImeActions.ClipboardClearHistory -> clipboardController.deleteAllUnpinnedClips()
+                ImeActions.ClipboardClearFullHistory -> clipboardController.deleteAllClips()
                 ImeActions.ClipboardClearPrimaryClip -> {
-                    if (prefs.clipboard.clearPrimaryClipAffectsHistoryIfUnpinned.get()) {
-                        clipboardManager.primaryClip?.let { clipboardManager.deleteClip(it, onlyIfUnpinned = true) }
-                    }
-                    clipboardManager.updatePrimaryClip(null)
+                    clipboardController.clearPrimaryClip()
                     // TODO we have no ref here:
                     //  appContext.showShortToastSync(R.string.clipboard__cleared_primary_clip)
                 }

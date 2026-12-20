@@ -24,9 +24,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import dev.patrickgold.florisboard.clipboardManager
+import dev.patrickgold.florisboard.ime.clipboard.compareMimeTypes
+import dev.patrickgold.florisboard.ime.editor.FlorisEditorInfo
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.subtypeManager
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.systemService
@@ -40,25 +43,23 @@ fun rememberDerivedEnabledState(
 ): State<Boolean> {
     val context = LocalContext.current
 
-    val clipboardManager by context.clipboardManager()
-    val primaryClip by clipboardManager.primaryClipFlow.collectAsState()
-
+    val clipboardController = LocalClipboardController.current
     val imeController = LocalImeController.current
-    val imeState by imeController.activeState.collectAsState()
-
     val subtypeManager by context.subtypeManager()
-    val subtypes by subtypeManager.subtypesFlow.collectAsState()
-
     val androidKeyguardManager = remember {
         context.systemService(AndroidKeyguardManager::class)
     }
+
+    val primaryClip by clipboardController.activePrimaryClip.collectAsState()
+    val imeState by imeController.activeState.collectAsState()
+    val subtypes by subtypeManager.subtypesFlow.collectAsState()
     // TODO observe it.isDeviceLocked || it.isKeyguardLocked
     val isDeviceLocked by remember { mutableStateOf(false) }
 
     return remember(output) {
         derivedStateOf {
             val isSelectionCollapsed = imeState.content.selection.isCollapsed()
-            val isPrimaryClipPastable = clipboardManager.canBePasted(primaryClip)
+            val isPrimaryClipPastable = determineIsPastable(primaryClip, imeState.editor.info)
             val isRichInputEditor = imeState.editor.info.isRichInputEditor
             val isMultiLingual = subtypes.size > 1
             val isDeviceLocked = isDeviceLocked
@@ -85,4 +86,18 @@ fun rememberDerivedEnabledState(
             }
         }
     }
+}
+
+private fun determineIsPastable(
+    clip: ClipboardItem?,
+    info: FlorisEditorInfo,
+): Boolean {
+    return clip != null && (
+        clip.mimeTypes.contains("text/plain") ||
+            info.contentMimeTypes.any { editorType ->
+                clip.mimeTypes.any { clipType ->
+                    compareMimeTypes(clipType, editorType)
+                }
+            }
+    )
 }

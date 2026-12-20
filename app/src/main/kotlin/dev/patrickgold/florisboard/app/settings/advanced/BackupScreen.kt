@@ -50,7 +50,6 @@ import dev.patrickgold.florisboard.app.components.SegmentedRadioListItem
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
-import dev.patrickgold.florisboard.inferFlorisApplication
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.runtime.AndroidAppDataStorage
 import dev.patrickgold.jetpref.datastore.runtime.FileBasedStorage
@@ -59,6 +58,7 @@ import org.florisboard.ime.backup.BackupArchiveFilter
 import org.florisboard.ime.backup.BackupArchiveMetadata
 import org.florisboard.ime.backup.BackupDefaults
 import org.florisboard.ime.clipboard.ClipboardItemType
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.io.FileRegistry
 import org.florisboard.ime.io.FlorisRef
@@ -86,6 +86,7 @@ private const val FILE_PROVIDER_AUTHORITY = "${BuildConfig.APPLICATION_ID}.provi
 @Composable
 fun BackupScreen() {
     val context = LocalContext.current
+    val clipboardController = LocalClipboardController.current
     val extensionController = LocalExtensionController.current
     val interactionController = LocalInteractionController.current
     val navController = LocalNavController.current
@@ -142,8 +143,7 @@ fun BackupScreen() {
         }
 
         if (backupFilesFilter.inclClipboard() != ToggleableState.Off) {
-            val clipboardManager = context.inferFlorisApplication().clipboardManager.value
-            val clipboardHistory = clipboardManager.currentHistory.all
+            val clipboardHistory = clipboardController.activeHistory.value.all
             val clipboardFilesRef = backupDirRef.subRef("clipboard")
             storage.mkdirs(clipboardFilesRef)
             if (backupFilesFilter.inclClipboardTextItems) {

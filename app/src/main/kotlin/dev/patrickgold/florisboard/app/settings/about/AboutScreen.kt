@@ -44,19 +44,20 @@ import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
-import dev.patrickgold.florisboard.clipboardManager
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.ui.Preference
+import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.lib.android.stringRes
 import org.florisboard.lib.compose.FlorisCanvasIcon
 import org.florisboard.lib.compose.stringRes
 
 @Composable
 fun AboutScreen() {
+    val clipboardController = LocalClipboardController.current
     val navController = LocalNavController.current
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
-    val clipboardManager by context.clipboardManager()
 
     val appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
@@ -89,7 +90,7 @@ fun AboutScreen() {
                 Preference(
                     onClick = {
                         try {
-                            clipboardManager.addNewPlaintext(appVersion)
+                            clipboardController.setPrimaryClip(ClipboardItem.text(appVersion))
                             Toast.makeText(context, R.string.about__version_copied__title, Toast.LENGTH_SHORT).show()
                         } catch (e: Throwable) {
                             Toast.makeText(
