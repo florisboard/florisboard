@@ -29,7 +29,7 @@ class SnyggStylesheetEditor(
     init {
         if (initRules != null) {
             rules.putAll(
-                initRules.mapValues { (_, propertySet) -> propertySet.edit() }
+                initRules.mapValues { [_, propertySet] -> propertySet.edit() }
             )
         }
     }
@@ -70,7 +70,7 @@ class SnyggStylesheetEditor(
     }
 
     fun build(): SnyggStylesheet {
-        val rulesMap = rules.mapValues { (_, propertySetEditor) -> propertySetEditor.build() }
+        val rulesMap = rules.mapValues { [_, propertySetEditor] -> propertySetEditor.build() }
         return SnyggStylesheet(schema, rulesMap)
     }
 

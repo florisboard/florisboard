@@ -207,11 +207,11 @@ private fun computeTouchKeyboard(
         } else null
     } else null
 
-    val rowCount = layers.maxOf { (_, layer) -> layer.rows.size }.coerceAtLeast(4) +
+    val rowCount = layers.maxOf { [_, layer] -> layer.rows.size }.coerceAtLeast(4) +
         if (numberRow != null) 1 else 0
 
     val touchLayers = buildMap {
-        for ((_, layer) in layers) {
+        for ([_, layer] in layers) {
             if (layer.id == ImeLayerIds.Numrow) {
                 // the numrow layer is not intended as a standalone layer => do not waste compute time on it here
                 put(layer.id, TouchLayer.Empty)
@@ -245,6 +245,7 @@ private fun computeTouchKeyboard(
                 }
                 var keyWidthSum = 0f
                 val keyWidths = mutableListOf<Float>()
+                @Suppress("DestructuringDeclaration")
                 for (key in row) {
                     val keyWidthPx = when {
                         mayStretchKeys && key.stretch -> desiredStretchKeyWidth * key.width.toFloat()
@@ -258,7 +259,7 @@ private fun computeTouchKeyboard(
                     mayGrowKeys && !mayStretchKeys -> (1f - keyWidthSum) / 2
                     else -> 0f
                 }
-                for ((i, key) in row.withIndex()) {
+                for ([i, key] in row.withIndex()) {
                     val isFnKey = key.id == TouchKey.FnKeyId
                     val keyWidthPx = keyWidths[i]
                     val keyBoundsPx = Rect(

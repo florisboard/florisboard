@@ -34,6 +34,7 @@ tasks {
         compilerOptions.freeCompilerArgs = listOf(
             "-opt-in=kotlin.contracts.ExperimentalContracts",
             "-jvm-default=enable",
+            "-Xname-based-destructuring=complete",
         )
     }
     compileTestKotlin {

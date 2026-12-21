@@ -27,13 +27,18 @@ kotlin {
         jvmTarget.set(JvmTarget.JVM_11)
         freeCompilerArgs.set(listOf(
             "-opt-in=kotlin.contracts.ExperimentalContracts",
+            "-Xname-based-destructuring=name-mismatch",
         ))
     }
 }
 
 configure<LibraryExtension> {
     namespace = "org.florisboard.lib.android"
-    compileSdk = providers.gradleProperty("projectCompileSdk").get().toInt()
+    compileSdk {
+        val major = providers.gradleProperty("projectCompileSdk").map { it.toInt() }.get()
+        val minor = providers.gradleProperty("projectCompileSdkMinor").map { it.toInt() }.get()
+        version = release(major) { minorApiLevel = minor }
+    }
 
     defaultConfig {
         minSdk = providers.gradleProperty("projectMinSdk").get().toInt()

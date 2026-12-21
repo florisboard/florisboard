@@ -48,8 +48,8 @@ class HangulUnicode : Composer {
 
     private fun reverseComp(map: Map<Char, List<String>>): Map<Char, List<Char>> {
         val ret = mutableMapOf<Char, List<Char>>()
-        for ((first, v) in map) {
-            val (seconds, comps) = v
+        for ([first, v] in map) {
+            val [seconds, comps] = v
             for (i in seconds.indices) {
                 ret[comps[i]] = listOf(first, seconds[i])
             }
@@ -83,7 +83,7 @@ class HangulUnicode : Composer {
         if (lastChar in initials && c in medials) {
             return Pair(1, "${syllable(initials.indexOf(lastChar), medials.indexOf(c), 0)}")
         } else if (lastOrd in 44032..55203) { // syllable
-            val (ini, med, fin) = syllableBlocks(lastOrd)
+            val [ini, med, fin] = syllableBlocks(lastOrd)
 
             // underscore is a sentinel in the "finals" string
             if (c == '_') {

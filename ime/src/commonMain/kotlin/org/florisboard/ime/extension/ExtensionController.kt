@@ -153,7 +153,7 @@ class ExtensionController(
         }
 
         fun removeWhere(storage: Storage, predicate: (Extension<*>) -> Boolean) {
-            extensions.entries.removeAll { (_, extension) ->
+            extensions.entries.removeAll { [_, extension] ->
                 if (predicate(extension)) {
                     storage.deleteRecursively(extension.sourceRef)
                     true
@@ -234,7 +234,7 @@ class ExtensionController(
         private fun handleBackup(event: Event.Backup) {
             val (backupDirRef, filter) = event
             val extensionsDir = backupDirRef.subRef(BackupDefaults.FILES_DIR).subRef(EXTENSIONS_PATH)
-            for ((extensionId, extension) in userSource.extensions) {
+            for ([extensionId, extension] in userSource.extensions) {
                 if (!filter.includes(extension.type)) {
                     continue
                 }
@@ -274,7 +274,7 @@ class ExtensionController(
                 }
                 val manifest = try {
                     storage.readJson<ExtensionManifest>(manifestRef)
-                } catch (e: Throwable) {
+                } catch (_: Throwable) {
                     continue
                 }
                 if (isLegacyMode && entryRef.okioPathName != manifest.meta.id + ".flex") {

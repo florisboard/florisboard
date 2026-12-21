@@ -48,6 +48,8 @@ data class ImeFormFactor(
     }
 
     companion object {
+        private typealias BP = WindowSizeClass.Companion
+
         /**
          * The form factor for a zero-size window.
          */
@@ -59,7 +61,6 @@ data class ImeFormFactor(
          * @param boundsDp The root window bounds in dp.
          */
         fun of(boundsDp: DpRect): ImeFormFactor {
-            typealias BP = WindowSizeClass.Companion
             val sizeClass = WindowSizeClass.BREAKPOINTS_V2.computeWindowSizeClass(
                 widthDp = boundsDp.width.value,
                 heightDp = boundsDp.height.value,

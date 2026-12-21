@@ -1,6 +1,6 @@
 [versions]
 # Main
-android-gradle-plugin = "9.2.1"
+android-gradle-plugin = "9.5.3"
 androidx-activity = "1.13.0"
 androidx-autofill = "1.3.0"
 androidx-collection = "1.6.0"
@@ -19,17 +19,17 @@ compose-multiplatform = "1.12.1"
 compose-multiplatform-material3 = "1.9.0"
 compose-multiplatform-material-icons-extended = "1.7.3"
 coil = "3.6.0"
-k3lp = "1fc45d5-SNAPSHOT"
-kotlin = "2.4.20"
+k3lp = "1fc45d5-SNAPSHOT" # TODO release lib
+kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
-kotlinx-serialization-json = "1.11.0"
+kotlinx-serialization-json = "1.13.0"
 ksp = "2.3.11"
 ktor = "3.6.3"
 material-kolor = "4.1.1"
 mikepenz-aboutlibraries = "15.2.0"
 okio = "3.18.2"
 patrickgold-compose-tooltip = "0.2.0-rc02"
-patrickgold-jetpref = "0.5.0-beta01"
+patrickgold-jetpref = "df2c3d9-SNAPSHOT" # TODO release lib
 
 # Testing
 androidx-benchmark = "1.4.1"

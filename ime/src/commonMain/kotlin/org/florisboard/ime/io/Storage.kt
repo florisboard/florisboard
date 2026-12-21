@@ -32,7 +32,7 @@ import okio.buffer
 abstract class Storage {
     abstract fun canAccessStorage(ref: FlorisRef): Boolean
 
-    abstract fun resolve(ref: FlorisRef): Pair<FileSystem, Path>
+    abstract fun resolve(ref: FlorisRef): ResolveResult
 
     fun delete(ref: FlorisRef, mustExist: Boolean = false) {
         val (fs, path) = resolve(ref)
@@ -89,8 +89,8 @@ abstract class Storage {
     }
 
     fun copy(srcRef: FlorisRef, dstRef: FlorisRef) {
-        val (srcFs, srcPath) = resolve(srcRef)
-        val (dstFs, dstPath) = resolve(dstRef)
+        (val srcFs = fs, val srcPath = path) = resolve(srcRef)
+        (val dstFs = fs, val dstPath = path) = resolve(dstRef)
         copyFile(srcFs, srcPath, dstFs, dstPath)
     }
 
@@ -112,8 +112,8 @@ abstract class Storage {
     }
 
     fun copyRecursively(srcRef: FlorisRef, dstRef: FlorisRef) {
-        val (srcFs, srcPath) = resolve(srcRef)
-        val (dstFs, dstPath) = resolve(dstRef)
+        (val srcFs = fs, val srcPath = path) = resolve(srcRef)
+        (val dstFs = fs, val dstPath = path) = resolve(dstRef)
         val srcMetadata = srcFs.metadataOrNull(srcPath)
         val dstMetadata = dstFs.metadataOrNull(dstPath)
         if (srcMetadata == null) {
@@ -155,12 +155,17 @@ abstract class Storage {
     }
 
     fun atomicMove(srcRef: FlorisRef, dstRef: FlorisRef) {
-        val (srcFs, srcPath) = resolve(srcRef)
-        val (dstFs, dstPath) = resolve(dstRef)
+        (val srcFs = fs, val srcPath = path) = resolve(srcRef)
+        (val dstFs = fs, val dstPath = path) = resolve(dstRef)
         if (srcFs === dstFs) {
             srcFs.atomicMove(srcPath, dstPath)
         } else {
             throw IOException("atomic move requires same fs, but was different: srcFs=$srcFs, dstFs=$dstFs")
         }
     }
+
+    data class ResolveResult(
+        val fs: FileSystem,
+        val path: Path,
+    )
 }

@@ -18,7 +18,11 @@ kotlin {
 
     android {
         namespace = "org.florisboard.ime"
-        compileSdk = providers.gradleProperty("projectCompileSdk").get().toInt()
+        compileSdk {
+            val major = providers.gradleProperty("projectCompileSdk").map { it.toInt() }.get()
+            val minor = providers.gradleProperty("projectCompileSdkMinor").map { it.toInt() }.get()
+            version = release(major) { minorApiLevel = minor }
+        }
         minSdk = providers.gradleProperty("projectMinSdk").get().toInt()
 
         compilerOptions {
@@ -30,8 +34,9 @@ kotlin {
 
     compilerOptions {
         freeCompilerArgs.set(listOf(
-            "-Xconsistent-data-class-copy-visibility",
             "-opt-in=kotlin.contracts.ExperimentalContracts",
+            "-Xconsistent-data-class-copy-visibility",
+            "-Xname-based-destructuring=complete",
         ))
     }
 

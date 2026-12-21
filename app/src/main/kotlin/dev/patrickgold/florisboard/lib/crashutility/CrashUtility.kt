@@ -165,10 +165,10 @@ abstract class CrashUtility private constructor() {
         @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
         fun handleStagedButUnhandledExceptions() {
             val e = stagedException ?: return
-            val handler = Thread.getDefaultUncaughtExceptionHandler()
+            val handler = Thread.getDefaultUncaughtExceptionHandler() ?: return
             if (handler is UncaughtExceptionHandler) {
                 stagedException = null
-                handler.uncaughtException(null, e)
+                handler.uncaughtException(Thread.currentThread(), e)
             }
         }
 

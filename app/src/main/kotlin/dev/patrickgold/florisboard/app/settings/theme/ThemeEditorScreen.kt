@@ -197,7 +197,7 @@ fun ThemeEditorScreen(
     }
 
     val definedVariables = remember(stylesheetEditor.version.intValue) {
-        stylesheetEditor.rules.firstNotNullOfOrNull { (rule, propertySet) ->
+        stylesheetEditor.rules.firstNotNullOfOrNull { [rule, propertySet] ->
             if (rule is SnyggAnnotationRule.Defines && propertySet is SnyggSinglePropertySetEditor) {
                 propertySet.properties
             } else {
@@ -207,7 +207,7 @@ fun ThemeEditorScreen(
     }
 
     val fontNames = remember(stylesheetEditor.version.intValue) {
-        stylesheetEditor.rules.mapNotNull { (rule, _) ->
+        stylesheetEditor.rules.mapNotNull { [rule, _] ->
             if (rule is SnyggAnnotationRule.Font) {
                 rule.fontName
             } else {
@@ -345,7 +345,7 @@ fun ThemeEditorScreen(
                         onEdit = { showEditComponentMetaDialog = true },
                     )
                     if (stylesheetEditor.rules.isEmpty() ||
-                        (stylesheetEditor.rules.size == 1 && stylesheetEditor.rules.all { (rule, _) -> rule == SnyggAnnotationRule.Defines })
+                        (stylesheetEditor.rules.size == 1 && stylesheetEditor.rules.all { [rule, _] -> rule == SnyggAnnotationRule.Defines })
                     ) {
                         Text(
                             modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
@@ -356,7 +356,7 @@ fun ThemeEditorScreen(
                 }
             }
 
-            items(stylesheetEditor.rules.toList()) { (rule, propertySet) -> key(rule) {
+            items(stylesheetEditor.rules.toList()) { [rule, propertySet] -> key(rule) {
                 val propertySetSpec = SnyggSpec.propertySetSpecOf(rule)
                 val isVariablesRule = rule == SnyggAnnotationRule.Defines
                 SegmentedListColumn {
@@ -409,7 +409,7 @@ fun ThemeEditorScreen(
                     ) {
                         val missingRequiredPropertyNames = remember(propertySetSpec, propertySet) {
                             buildList {
-                                for ((propertyName, propertySpec) in propertySetSpec?.properties.orEmpty()) {
+                                for ([propertyName, propertySpec] in propertySetSpec?.properties.orEmpty()) {
                                     if (propertySpec.required && !propertySet.properties.containsKey(propertyName)) {
                                         add(propertyName)
                                     }
@@ -428,8 +428,8 @@ fun ThemeEditorScreen(
                                 content = { Text("Required property '$propertyName' does not exist") },
                             )
                         }
-                        for ((index, entry) in propertySet.properties.entries.withIndex()) {
-                            val (propertyName, propertyValue) = entry
+                        for ([index, entry] in propertySet.properties.entries.withIndex()) {
+                            val [propertyName, propertyValue] = entry
                             val effIndex = baseIndex + missingRequiredPropertyNames.size + index
                             val effCount = count + missingRequiredPropertyNames.size
                             SegmentedListItem(
@@ -909,7 +909,7 @@ private fun SnyggRuleRow(
                         )
                     }
                 }
-                for ((attrKey, attrValue) in rule.attributes) {
+                for ([attrKey, attrValue] in rule.attributes) {
                     AttributesList(text = attrKey, list = attrValue.toString())
                 }
             } else {

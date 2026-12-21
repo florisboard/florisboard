@@ -19,7 +19,6 @@ package org.florisboard.ime.io
 import android.content.Context
 import okio.FileSystem
 import okio.IOException
-import okio.Path
 import okio.Path.Companion.toOkioPath
 
 class AndroidStorage(
@@ -39,28 +38,28 @@ class AndroidStorage(
         }
     }
 
-    override fun resolve(ref: FlorisRef): Pair<FileSystem, Path> {
+    override fun resolve(ref: FlorisRef): ResolveResult {
         return when {
             ref.isFlioAssets -> {
-                assetFs to ref.okioRelPath
+                ResolveResult(assetFs, ref.okioRelPath)
             }
             ref.isFlioCache -> {
                 val base = context.cacheDir.toOkioPath()
                 val path = (base / ref.okioRelPath).normalized()
                 // TODO startsWith check
-                systemFs to path
+                ResolveResult(systemFs, path)
             }
             ref.isFlioData -> {
                 val base = context.filesDir.toOkioPath()
                 val path = (base / ref.okioRelPath).normalized()
                 // TODO startsWith check
-                systemFs to path
+                ResolveResult(systemFs, path)
             }
             ref.protocolName == "content" -> {
                 // is this a hack? yes
                 // does it work? also yes :)
                 val path = ref.encodeBase64Path()
-                contentResolverFs to path
+                ResolveResult(contentResolverFs, path)
             }
             else -> throw IOException("unknown ref scheme ${ref.protocolName}")
         }

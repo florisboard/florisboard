@@ -32,7 +32,6 @@ import android.view.inputmethod.CursorAnchorInfo
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InlineSuggestionsRequest
 import android.view.inputmethod.InlineSuggestionsResponse
-import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.inline.InlinePresentationSpec
@@ -91,10 +90,6 @@ class FlorisImeService : LifecycleInputMethodService() {
     companion object {
         private val InlineSuggestionUiSmallestSize = Size(0, 0)
         private val InlineSuggestionUiBiggestSize = Size(Int.MAX_VALUE, Int.MAX_VALUE)
-
-        fun currentInputConnection(): InputConnection? {
-            return FlorisImeServiceReference.get()?.currentInputConnection
-        }
 
         /**
          * Hides the IME and launches [FlorisAppActivity].
@@ -185,7 +180,7 @@ class FlorisImeService : LifecycleInputMethodService() {
                     return imm?.switchToLastInputMethod(window.attributes.token) == true
                 }
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             flogError { "Unable to switch to the previous IME" }
             imm?.showInputMethodPicker()
         }
@@ -211,7 +206,7 @@ class FlorisImeService : LifecycleInputMethodService() {
                     return imm?.switchToNextInputMethod(window.attributes.token, false) == true
                 }
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             flogError { "Unable to switch to the next IME" }
             imm?.showInputMethodPicker()
         }
@@ -260,7 +255,6 @@ class FlorisImeService : LifecycleInputMethodService() {
     val imeController = appContext.imeController
     val themeController = appContext.themeController
 
-    private val nlpManager by nlpManager()
     private val subtypeManager by subtypeManager()
 
     val windowController = ImeWindowController(prefs, lifecycleScope)
@@ -292,7 +286,7 @@ class FlorisImeService : LifecycleInputMethodService() {
             prefs.localization.displayKeyboardLabelsInSubtypeLanguage.asFlow(),
         ) { systemLocales, subtype, shouldUseSubtypeLanguage ->
             systemLocales to (if (shouldUseSubtypeLanguage) subtype.primaryLocale else null)
-        }.collectIn(lifecycleScope) { (systemLocales, subtypeLocale) ->
+        }.collectIn(lifecycleScope) { [systemLocales, subtypeLocale] ->
             val config = Configuration().apply {
                 setToDefaults()
                 if (subtypeLocale != null) {

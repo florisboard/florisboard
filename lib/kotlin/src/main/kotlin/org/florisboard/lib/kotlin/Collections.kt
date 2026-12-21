@@ -18,7 +18,7 @@ package org.florisboard.lib.kotlin
 
 @Throws(NoSuchElementException::class)
 fun <K, V> Map<K, V>.getKeyByValue(value: V): K {
-    for ((k, v) in this.entries) {
+    for ([k, v] in this.entries) {
         if (value == v) return k
     }
     throw NoSuchElementException("Value $value is missing in the map.")

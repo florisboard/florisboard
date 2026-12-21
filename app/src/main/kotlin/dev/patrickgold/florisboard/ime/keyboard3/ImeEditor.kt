@@ -191,7 +191,7 @@ open class ImeEditor(
             val appContext = FlorisApplication.getHack()  // TODO this is a hack
             appContext.startActivity(chooser)
             true
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             false
         }
     }

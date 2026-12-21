@@ -35,9 +35,12 @@ val QuickActionJsonConfig = Json {
 
     serializersModule += SerializersModule {
         polymorphic(QuickAction::class) {
+            @Suppress("DEPRECATION") // needed for backwards compatibility
             subclass(QuickAction.InsertKey::class, QuickAction.InsertKey.serializer())
+            @Suppress("DEPRECATION") // needed for backwards compatibility
             subclass(QuickAction.InsertText::class, QuickAction.InsertText.serializer())
             subclass(QuickAction.InsertK3Descriptor::class, QuickAction.InsertK3Descriptor.serializer())
+            @Suppress("DEPRECATION") // needed for backwards compatibility
             defaultDeserializer { QuickAction.InsertKey.serializer() }
         }
         polymorphic(KeyData::class) {

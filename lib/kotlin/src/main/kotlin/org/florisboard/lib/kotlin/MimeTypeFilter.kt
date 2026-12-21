@@ -58,7 +58,7 @@ class MimeTypeFilter {
         if (mimeTypeParts.size != 2 || mimeTypeParts[0].isEmpty() || mimeTypeParts[1].isEmpty()) {
             return false
         }
-        for ((filter0, filter1) in filters) {
+        for ([filter0, filter1] in filters) {
             if (mimeTypeParts[0].matches(filter0) && mimeTypeParts[1].matches(filter1)) {
                 return true
             }

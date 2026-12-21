@@ -93,8 +93,8 @@ fun Storage.deleteAllWorkspaces() {
 }
 
 fun Storage.unzip(srcRef: FlorisRef, dstRef: FlorisRef) {
-    val (srcFs, srcPath) = resolve(srcRef)
-    val (dstFs, dstPath) = resolve(dstRef)
+    (val srcFs = fs, val srcPath = path) = resolve(srcRef)
+    (val dstFs = fs, val dstPath = path) = resolve(dstRef)
     dstFs.createDirectories(dstPath)
     val zipFs = srcFs.openZip(srcPath)
     for (entry in zipFs.listRecursively(".".toPath())) {
@@ -115,8 +115,8 @@ fun Storage.unzip(srcRef: FlorisRef, dstRef: FlorisRef) {
 }
 
 fun Storage.zip(srcRef: FlorisRef, dstRef: FlorisRef) {
-    val (srcFs, srcPath) = resolve(srcRef)
-    val (dstFs, dstPath) = resolve(dstRef)
+    (val srcFs = fs, val srcPath = path) = resolve(srcRef)
+    (val dstFs = fs, val dstPath = path) = resolve(dstRef)
     ZipOutputStream(dstFs.sink(dstPath).buffer().outputStream()).use { zip ->
         for (path in srcFs.listRecursively(srcPath)) {
             val name = path.relativeTo(srcPath).segments.joinToString("/")

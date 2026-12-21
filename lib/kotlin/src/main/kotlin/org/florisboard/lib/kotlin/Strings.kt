@@ -71,8 +71,8 @@ fun String.curlyFormat(vararg args: CurlyArg): String {
 fun String.curlyFormat(args: List<CurlyArg>): String {
     if (args.isEmpty()) return this
     val sb = StringBuilder(this)
-    for ((n, arg) in args.withIndex()) {
-        val (argName, argValue) = arg
+    for ([n, arg] in args.withIndex()) {
+        val [argName, argValue] = arg
         sb.formatCurlyArg(n.toString(), argValue)
         sb.formatCurlyArg(argName, argValue)
     }
