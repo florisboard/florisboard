@@ -18,15 +18,10 @@ import dev.patrickgold.florisboard.ime.text.key.KeyCode
 package dev.patrickgold.florisboard.ime.keyboard3
 
 import android.icu.text.BreakIterator
-import android.text.TextUtils
 import android.view.KeyEvent
-import android.view.inputmethod.InputConnection
 import androidx.compose.runtime.staticCompositionLocalOf
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.ime.editor.FlorisEditorInfo
-import dev.patrickgold.florisboard.ime.editor.ImeOptions
-import dev.patrickgold.florisboard.ime.editor.InputAttributes
 import dev.patrickgold.florisboard.ime.keyboard3.extension.loadFoundationKeyboard
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionType
 import dev.patrickgold.florisboard.ime.nlp.BreakIterators
@@ -47,7 +42,8 @@ import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.clipboard.ClipboardController
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.ClipboardItemType
-import org.florisboard.ime.editor.EditorVariation
+import org.florisboard.ime.editor.EditorCapsMode
+import org.florisboard.ime.editor.EditorType
 import org.florisboard.ime.editor.IncognitoMode
 import org.florisboard.ime.io.StorageController
 import org.florisboard.ime.keyboard3.ImeActions
@@ -71,7 +67,6 @@ import org.k3lp.runtime.K3Content
 import org.k3lp.runtime.K3InputMethod
 import org.k3lp.runtime.K3SurroundingText
 import org.k3lp.runtime.K3TextRange
-import java.lang.ref.WeakReference
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
@@ -199,66 +194,26 @@ class ImeController(
     inner class UpdateImeStateScope(
         state: ImeState,
     ) : UpdateStateScope<ImeState, ImeEditor>(state) {
-        fun handleStartInputView(
-            ic: WeakReference<InputConnection>,
-            info: FlorisEditorInfo,
-        ) {
-            val newTouchLayerId: K3LayerId
-            val editorVariation: EditorVariation
-            when (info.inputAttributes.type) {
-                InputAttributes.Type.NUMBER -> {
-                    editorVariation = EditorVariation.NORMAL
-                    newTouchLayerId = ImeLayerIds.Numpad
-                }
-                InputAttributes.Type.PHONE -> {
-                    editorVariation = EditorVariation.NORMAL
-                    newTouchLayerId = ImeLayerIds.Telpad
-                }
-                InputAttributes.Type.TEXT -> {
-                    editorVariation = when (info.inputAttributes.variation) {
-                        InputAttributes.Variation.EMAIL_ADDRESS,
-                        InputAttributes.Variation.WEB_EMAIL_ADDRESS,
-                            -> {
-                            EditorVariation.EMAIL_ADDRESS
-                        }
-                        InputAttributes.Variation.PASSWORD,
-                        InputAttributes.Variation.VISIBLE_PASSWORD,
-                        InputAttributes.Variation.WEB_PASSWORD,
-                            -> {
-                            EditorVariation.PASSWORD
-                        }
-                        InputAttributes.Variation.URI -> {
-                            EditorVariation.URI
-                        }
-                        else -> {
-                            EditorVariation.NORMAL
-                        }
-                    }
-                    newTouchLayerId = ImeLayerIds.Base
-                }
-                else -> {
-                    editorVariation = EditorVariation.NORMAL
-                    newTouchLayerId = ImeLayerIds.Base
-                }
+        fun handleStartInputView(editor: ImeEditor) {
+            val type = editor.info.type
+            val newTouchLayerId = when (type) {
+                is EditorType.Number -> ImeLayerIds.Numpad
+                is EditorType.Phone-> ImeLayerIds.Telpad
+                else -> ImeLayerIds.Base
             }
-            val initialSelection = info.initialSelection
-            val initialSurrounding = K3SurroundingText(
-                textBefore = info.getInitialTextBeforeCursor(20)?.toString() ?: "",
-                textSelected = info.getInitialSelectedText()?.toString() ?: "",
-                textAfter = info.getInitialTextAfterCursor(20)?.toString() ?: "",
-            )
+            val initialSelection = editor.info.initialSelection
+            val initialSurrounding = editor.info.initialSurroundingText
 
             val rememberCapsLockState = prefs.typing.rememberCapsLockState.get() &&
                 state.flags.inputShiftState == InputShiftState.CAPS_LOCK
 
             state = state.copy(
-                editor = ImeEditor(ic, info),
+                editor = editor,
                 touchLayerId = when {
                     rememberCapsLockState && newTouchLayerId.isTextLayer() -> ImeLayerIds.Caps
                     else -> newTouchLayerId
                 },
                 flags = state.flags
-                    .withEditorVariation(editorVariation)
                     .withImeUiMode(
                         if (state.flags.imeUiMode != ImeUiMode.CLIPBOARD || prefs.clipboard.historyHideOnNextTextField.get()) {
                             ImeUiMode.TEXT
@@ -275,23 +230,17 @@ class ImeController(
                         }
                     )
                     .withComposingEnabled(
-                        when (newTouchLayerId) {
-                            ImeLayerIds.Numpad, ImeLayerIds.Telpad -> false
-                            else -> editorVariation != EditorVariation.PASSWORD &&
-                                // TODO review if this is the correct approach for composing region support detection
-                                //  important: for codemirror6 in browsers, it is important that composing is disabled,
-                                //  else all sorts of weird behavior starts to occur
-                                info.isRichInputEditor &&
-                                info.inputAttributes.flagTextAutoCorrect &&
-                                !info.inputAttributes.variation.isWeb
-                        }
+                        // TODO review if this is the correct approach for composing region support detection
+                        //  important: for codemirror6 in browsers, it is important that composing is disabled,
+                        //  else all sorts of weird behavior starts to occur
+                        type is EditorType.Text && !type.isPassword && !type.isWeb && type.shouldAutoCorrect
                     )
                     .withIncognitoMode(
                         when (prefs.suggestion.incognitoMode.get()) {
                             IncognitoMode.FORCE_OFF -> false
                             IncognitoMode.FORCE_ON -> true
                             IncognitoMode.DYNAMIC_ON_OFF -> {
-                                info.imeOptions.flagNoPersonalizedLearning ||
+                                editor.info.noPersonalizedLearning ||
                                     prefs.suggestion.forceIncognitoModeFromDynamic.get()
                             }
                         }
@@ -349,7 +298,7 @@ class ImeController(
                 ImeActions.ArrowUp -> state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_UP)
                 // TODO clipboard manager needs a rewrite to match the new state paradigm
                 ImeActions.ClipboardCopy -> {
-                    if (state.editor.info.isRichInputEditor) {
+                    if (state.editor.supportsRichInput) {
                         val text = state.content.surroundingText.textSelected
                         if (text.isNotEmpty()) {
                             clipboardController.setPrimaryClip(ClipboardItem.text(text))
@@ -359,7 +308,7 @@ class ImeController(
                     }
                 }
                 ImeActions.ClipboardCut -> {
-                    if (state.editor.info.isRichInputEditor) {
+                    if (state.editor.supportsRichInput) {
                         val text = state.content.surroundingText.textSelected
                         if (text.isNotEmpty()) {
                             clipboardController.setPrimaryClip(ClipboardItem.text(text))
@@ -370,7 +319,7 @@ class ImeController(
                     }
                 }
                 ImeActions.ClipboardPaste -> {
-                    if (state.editor.info.isRichInputEditor) {
+                    if (state.editor.supportsRichInput) {
                         emitClipboardItem(clipboardController.activePrimaryClip.value)
                     } else {
                         state.editor.performClipboardPaste()
@@ -441,8 +390,7 @@ class ImeController(
 
         override fun emitBackspace() {
             expectedContentQueue.clear()
-            val info = state.editor.info
-            if (info.isRawInputEditor) {
+            if (!state.editor.supportsRichInput) {
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
                 return
             }
@@ -459,8 +407,7 @@ class ImeController(
 
         fun emitForwardDelete() {
             expectedContentQueue.clear()
-            val info = state.editor.info
-            if (info.isRawInputEditor) {
+            if (!state.editor.supportsRichInput) {
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
                 return
             }
@@ -499,36 +446,23 @@ class ImeController(
 
         override fun emitEnter() {
             val info = state.editor.info
+            val enterAction = info.enterAction
             val isShiftPressed = false // TODO inputEventDispatcher.isPressed(KeyCode.SHIFT)
-            if (info.imeOptions.flagNoEnterAction || info.inputAttributes.flagTextMultiLine && isShiftPressed) {
+            if (enterAction == null || info.type.isMultiline && isShiftPressed) {
                 emitEnterKey()
             } else {
-                when (val action = info.imeOptions.action) {
-                    ImeOptions.Action.UNSPECIFIED,
-                    ImeOptions.Action.DONE,
-                    ImeOptions.Action.GO,
-                    ImeOptions.Action.NEXT,
-                    ImeOptions.Action.PREVIOUS,
-                    ImeOptions.Action.SEARCH,
-                    ImeOptions.Action.SEND -> emitEnterAction(action)
-                    else -> emitEnterKey()
-                }
+                state.editor.performEditorAction(enterAction)
             }
         }
 
         fun emitEnterKey() {
-            val info = state.editor.info
-            if (info.isRawInputEditor) {
-                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
-            } else {
+            if (state.editor.supportsRichInput) {
                 //emitText(NEWLINE_SEQ)
                 // TODO evaluate if it is a good idea to always send KEYCODE_ENTER
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
+            } else {
+                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
             }
-        }
-
-        fun emitEnterAction(action: ImeOptions.Action) {
-            state.editor.performEditorAction(action)
         }
 
         fun emitCandidate(candidate: SuggestionCandidate) {
@@ -566,7 +500,7 @@ class ImeController(
 
         fun emitCompletion(candidate: SuggestionCandidate): Boolean {
             val text = candidate.text.toString()
-            if (text.isEmpty() || state.editor.info.isRawInputEditor) return false
+            if (text.isEmpty() || !state.editor.supportsRichInput) return false
 //            val content = activeContent
 //            return if (content.composing.isValid) {
 //                phantomSpace.setActive(showComposingRegion = false, candidate = candidate)
@@ -629,9 +563,8 @@ class ImeController(
         fun reevaluateInputShiftState() {
             val isPeekOngoing = false // TODO
             if (state.flags.inputShiftState == InputShiftState.CAPS_LOCK || isPeekOngoing) return
-            val capsMode = state.content.cursorCapsMode(state.editor.info.inputAttributes)
-            val shift = prefs.typing.autoCapitalization.get()
-                && capsMode != InputAttributes.CapsMode.NONE
+            val capsMode = state.editor.getEffectiveCapsMode(state.content)
+            val shift = prefs.typing.autoCapitalization.get() && capsMode != EditorCapsMode.NONE
                 // && subtypeManager.activeSubtype.primaryLocale.supportsCapitalization
             val inputShiftState = when {
                 shift -> InputShiftState.SHIFTED_AUTOMATIC
@@ -732,10 +665,4 @@ private class ExpectedContentQueue {
     fun clear() {
         list.clear()
     }
-}
-
-fun K3Content.cursorCapsMode(inputAttributes: InputAttributes): InputAttributes.CapsMode {
-    return InputAttributes.CapsMode.fromFlags(
-        TextUtils.getCapsMode(surroundingText.textBefore, surroundingText.textBefore.length, inputAttributes.raw)
-    )
 }

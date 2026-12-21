@@ -14,17 +14,11 @@
  * limitations under the License.
  */
 
-package org.florisboard.ime.editor
+package org.florisboard.ime.keyboard3.touch
 
-enum class EditorVariation(val value: Int) {
-    NORMAL(0),
-    EMAIL_ADDRESS(1),
-    PASSWORD(2),
-    URI(3);
-
-    companion object {
-        fun fromInt(int: Int) = entries.firstOrNull { it.value == int } ?: NORMAL
-    }
-
-    fun toInt() = value
+enum class TouchKeyVariation {
+    NORMAL,
+    EMAIL_ADDRESS,
+    PASSWORD,
+    URI;
 }

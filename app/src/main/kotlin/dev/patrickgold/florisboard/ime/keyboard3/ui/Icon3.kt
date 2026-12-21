@@ -19,6 +19,7 @@ package dev.patrickgold.florisboard.ime.keyboard3.ui
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowLeft
 import androidx.compose.material.icons.automirrored.filled.ArrowRightAlt
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -58,10 +59,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.vectorResource
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.ime.editor.ImeOptions
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.window.ImeWindowMode
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
+import org.florisboard.ime.editor.EditorAction
 import org.florisboard.ime.keyboard3.ImeIcons
 import org.florisboard.ime.keyboard3.touch.InputShiftState
 import org.florisboard.lib.compose.icons.ForwardDelete
@@ -81,8 +82,8 @@ fun Icon3(
     val windowController = LocalWindowController.current
 
     val imeState by imeController.activeState.collectAsState()
-    val imeOptions by remember { derivedStateOf { imeState.editor.info.imeOptions } }
-    val inputAttributes by remember { derivedStateOf { imeState.editor.info.inputAttributes } }
+    val type by remember { derivedStateOf { imeState.editor.info.type } }
+    val enterAction by remember { derivedStateOf { imeState.editor.info.enterAction } }
     val inputShiftState by remember { derivedStateOf { imeState.flags.inputShiftState } }
     val debugShowDragAndDropHelpers by remember {
         derivedStateOf { imeState.flags.debugShowDragAndDropHelpers }
@@ -91,24 +92,24 @@ fun Icon3(
     val windowConfig by windowController.activeWindowConfig.collectAsState()
     val windowMode by remember { derivedStateOf { windowConfig.mode } }
 
-    val imageVector = remember(value, imeOptions, inputAttributes, inputShiftState, windowMode) {
+    val imageVector = remember(value, type, enterAction, inputShiftState, windowMode) {
         when (value) {
             ImeIcons.DragMarker -> {
                 if (debugShowDragAndDropHelpers) Icons.Default.Close else null
             }
             ImeIcons.Enter -> {
-                if (imeOptions.flagNoEnterAction || inputAttributes.flagTextMultiLine) {
+                if (enterAction == null || type.isMultiline) {
                     Icons.AutoMirrored.Filled.KeyboardReturn
                 } else {
-                    when (imeOptions.action) {
-                        ImeOptions.Action.DONE -> Icons.Default.Done
-                        ImeOptions.Action.GO -> Icons.AutoMirrored.Filled.ArrowRightAlt
-                        ImeOptions.Action.NEXT -> Icons.AutoMirrored.Filled.ArrowRightAlt
-                        ImeOptions.Action.NONE -> Icons.AutoMirrored.Filled.KeyboardReturn
-                        ImeOptions.Action.PREVIOUS -> Icons.AutoMirrored.Filled.ArrowRightAlt
-                        ImeOptions.Action.SEARCH -> Icons.Default.Search
-                        ImeOptions.Action.SEND -> Icons.AutoMirrored.Filled.Send
-                        ImeOptions.Action.UNSPECIFIED -> Icons.AutoMirrored.Filled.KeyboardReturn
+                    when (enterAction) {
+                        is EditorAction.Unspecified -> Icons.AutoMirrored.Filled.KeyboardReturn
+                        is EditorAction.Done -> Icons.Default.Done
+                        is EditorAction.Go -> Icons.AutoMirrored.Filled.ArrowRightAlt
+                        is EditorAction.Search -> Icons.Default.Search
+                        is EditorAction.Send -> Icons.AutoMirrored.Filled.Send
+                        is EditorAction.Previous -> Icons.AutoMirrored.Filled.ArrowLeft
+                        is EditorAction.Next -> Icons.AutoMirrored.Filled.ArrowRightAlt
+                        else -> Icons.AutoMirrored.Filled.KeyboardReturn
                     }
                 }
             }

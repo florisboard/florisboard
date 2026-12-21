@@ -92,6 +92,8 @@ import dev.patrickgold.florisboard.ime.keyboard3.interaction.showShortToast
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.ime.editor.emojiCompatMetadataVersion
+import org.florisboard.ime.editor.emojiCompatReplaceAll
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.systemService
 import org.florisboard.lib.compose.florisScrollbar

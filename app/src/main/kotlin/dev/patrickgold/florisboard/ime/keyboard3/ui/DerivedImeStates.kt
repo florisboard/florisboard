@@ -25,11 +25,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import dev.patrickgold.florisboard.ime.clipboard.compareMimeTypes
-import dev.patrickgold.florisboard.ime.editor.FlorisEditorInfo
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.subtypeManager
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.LocalClipboardController
+import org.florisboard.ime.editor.FlorisEditorInfo
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.systemService
@@ -60,7 +60,7 @@ fun rememberDerivedEnabledState(
         derivedStateOf {
             val isSelectionCollapsed = imeState.content.selection.isCollapsed()
             val isPrimaryClipPastable = determineIsPastable(primaryClip, imeState.editor.info)
-            val isRichInputEditor = imeState.editor.info.isRichInputEditor
+            val isRichInputEditor = imeState.editor.supportsRichInput
             val isMultiLingual = subtypes.size > 1
             val isDeviceLocked = isDeviceLocked
             when (output) {

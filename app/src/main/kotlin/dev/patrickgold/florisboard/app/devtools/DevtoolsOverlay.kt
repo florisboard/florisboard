@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
+ * Copyright (C) 2021-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -116,6 +116,7 @@ private fun DevtoolsInputStateOverlay() {
     val imeController = LocalImeController.current
 
     val imeState by imeController.activeState.collectAsState()
+    val editor by remember { derivedStateOf { imeState.editor } }
     val info by remember { derivedStateOf { imeState.editor.info } }
     val content by remember { derivedStateOf { imeState.content } }
 
@@ -123,7 +124,7 @@ private fun DevtoolsInputStateOverlay() {
 
     DevtoolsOverlayBox(title = "Input state overlay") {
         DevtoolsSubGroup(title = "EditorInfo") {
-            DevtoolsText(text = "Type=${info.inputAttributes.type} Variation=${info.inputAttributes.variation} IsRich=${info.isRichInputEditor}")
+            DevtoolsText(text = "Type=${info.type} IsRich=${editor.supportsRichInput}")
             DevtoolsText(text = "InitialSelection: ${info.initialSelection}")
         }
         DevtoolsSubGroup(title = "EditorContent") {

@@ -20,19 +20,25 @@ import android.content.ClipDescription
 import android.content.ContentUris
 import android.content.Intent
 import android.os.SystemClock
+import android.text.TextUtils
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import androidx.core.view.inputmethod.InputConnectionCompat
 import androidx.core.view.inputmethod.InputContentInfoCompat
 import dev.patrickgold.florisboard.FlorisApplication
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
-import dev.patrickgold.florisboard.ime.editor.FlorisEditorInfo
-import dev.patrickgold.florisboard.ime.editor.ImeOptions
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.editor.EditorAction
+import org.florisboard.ime.editor.EditorCapsMode
+import org.florisboard.ime.editor.FlorisEditorInfo
+import org.florisboard.ime.editor.fromAndroidCapsMode
+import org.florisboard.ime.editor.toAndroidCapsMode
 import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.lib.android.AndroidVersion
+import org.k3lp.runtime.K3Content
 import org.k3lp.runtime.K3Editor
 import org.k3lp.runtime.K3SurroundingText
 import org.k3lp.runtime.K3TextRange
@@ -44,6 +50,9 @@ open class ImeEditor(
     val ic: WeakReference<InputConnection>,
     val info: FlorisEditorInfo,
 ) : K3Editor {
+    val supportsRichInput: Boolean
+        get() = info.type.supportsRichInput
+
     fun getSurroundingText(charsBefore: Int, charsAfter: Int): K3SurroundingText {
         val ic = ic.get() ?: return K3SurroundingText.Empty
         // TODO maybe use eet for getSurroundingText??
@@ -65,6 +74,13 @@ open class ImeEditor(
             textBefore = textBeforeCursor.toString(),
             textSelected = textSelected.toString(),
             textAfter = textAfterCursor.toString(),
+        )
+    }
+
+    fun getEffectiveCapsMode(content: K3Content): EditorCapsMode {
+        val textBefore = content.surroundingText.textBefore
+        return EditorCapsMode.fromAndroidCapsMode(
+            TextUtils.getCapsMode(textBefore, textBefore.length, info.type.capsMode.toAndroidCapsMode())
         )
     }
 
@@ -129,6 +145,7 @@ open class ImeEditor(
 
     fun performClipboardPasteMedia(item: ClipboardItem): Boolean {
         val ic = ic.get() ?: return false
+        val androidEditorInfo = info.platformInfo as? EditorInfo ?: return false
         val uri = item.mediaRef?.toAndroidUri() ?: return false
         val mimeTypes = item.mimeTypes
         val id = ContentUris.parseId(uri)
@@ -142,16 +159,16 @@ open class ImeEditor(
         )
         ic.finishComposingText()
         val flags = InputConnectionCompat.INPUT_CONTENT_GRANT_READ_URI_PERMISSION
-        return InputConnectionCompat.commitContent(ic, info.base, inputContentInfo, flags, null)
+        return InputConnectionCompat.commitContent(ic, androidEditorInfo, inputContentInfo, flags, null)
     }
 
     fun performSelectAll(): Boolean {
         val ic = ic.get() ?: return false
         ic.finishComposingText()
-        return if (info.isRawInputEditor) {
-            sendDownUpKeyEvent(KeyEvent.KEYCODE_A, meta(ctrl = true))
-        } else {
+        return if (supportsRichInput) {
             ic.performContextMenuAction(android.R.id.selectAll)
+        } else {
+            sendDownUpKeyEvent(KeyEvent.KEYCODE_A, meta(ctrl = true))
         }
     }
 
@@ -187,9 +204,9 @@ open class ImeEditor(
         return sendDownUpKeyEvent(KeyEvent.KEYCODE_Z, meta(ctrl = true, shift = true))
     }
 
-    fun performEditorAction(action: ImeOptions.Action) {
+    fun performEditorAction(action: EditorAction) {
         val ic = ic.get() ?: return
-        ic.performEditorAction(action.toInt())
+        ic.performEditorAction(action.id)
     }
 
     private fun meta(

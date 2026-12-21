@@ -53,6 +53,7 @@ import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
 import dev.patrickgold.florisboard.lib.devtools.flogError
 import org.florisboard.ime.clipboard.LocalClipboardController
+import org.florisboard.ime.editor.EditorAction
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.lib.compose.ProvideLocalizedResources
 import org.florisboard.lib.snygg.ui.SnyggBox
@@ -148,19 +149,23 @@ class ExtractedInputRootView(val ims: FlorisImeService, eet: ExtractEditText?) :
                                 FlorisImeUi.ExtractedLandscapeInputAction.elementName,
                                 onClick = {
                                     ims.imeController.updateStateBlocking {
-                                        if (editorInfo.extractedActionId != 0) {
-                                            state.editor.ic.get()?.performEditorAction(editorInfo.extractedActionId)
-                                        } else {
-                                            state.editor.performEditorAction(editorInfo.imeOptions.action)
+                                        editorInfo.fullscreenAction?.let { action ->
+                                            state.editor.performEditorAction(action)
                                         }
                                     }
                                 },
                                 modifier = Modifier.padding(horizontal = 8.dp),
                             ) {
                                 SnyggText(
-                                    text = editorInfo.extractedActionLabel
-                                        ?: ims.getTextForImeAction(editorInfo.imeOptions.action.toInt())
-                                        ?: "ACTION",
+                                    text = editorInfo.fullscreenAction?.let { action ->
+                                        action.label?.toString() ?: (
+                                            if (action !is EditorAction.Custom) {
+                                                ims.getTextForImeAction(action.id) ?: "Custom (${action.id})"
+                                            } else {
+                                                "Custom (${action.id})"
+                                            }
+                                        )
+                                    } ?: "No action"
                                 )
                             }
                         }

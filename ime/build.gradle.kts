@@ -67,6 +67,7 @@ kotlin {
             implementation(projects.lib.android)
 
             implementation(libs.androidx.core.ktx)
+            implementation(libs.androidx.emoji2)
             implementation(libs.androidx.lifecycle.service)
             implementation(libs.androidx.lifecycle.viewmodel.ktx)
         }

@@ -18,7 +18,6 @@ package org.florisboard.ime.keyboard3
 
 import androidx.compose.ui.unit.LayoutDirection
 import org.florisboard.ime.ImeUiMode
-import org.florisboard.ime.editor.EditorVariation
 import org.florisboard.ime.keyboard3.touch.InputShiftState
 
 /**
@@ -32,7 +31,6 @@ import org.florisboard.ime.keyboard3.touch.InputShiftState
  *
  * <Byte 3> | <Byte 2> | <Byte 1> | <Byte 0> | Description
  * ---------|----------|----------|----------|---------------------------------
- *          |          |          | 1111     | Active [EditorVariation]
  *          |          |       11 |          | InputShiftState
  *          |          |     1    |          | Is manual selection mode
  *          |          |    1     |          | Is manual selection mode (start)
@@ -61,8 +59,6 @@ import org.florisboard.ime.keyboard3.touch.InputShiftState
 @JvmInline
 value class ImeStateFlags(val rawValue: ULong = STATE_ALL_ZERO) {
     companion object {
-        const val M_KEY_VARIATION: ULong =                  0x0Fu
-        const val O_KEY_VARIATION: Int =                    4
         const val M_INPUT_SHIFT_STATE: ULong =              0x03u
         const val O_INPUT_SHIFT_STATE: Int =                8
         const val M_IME_UI_MODE: ULong =                    0x07u
@@ -108,11 +104,6 @@ value class ImeStateFlags(val rawValue: ULong = STATE_ALL_ZERO) {
     override fun toString(): String {
         return "0x" + rawValue.toString(16).padStart(16, '0')
     }
-
-    val editorVariation: EditorVariation
-        get() = EditorVariation.fromInt(gettingRegion(M_KEY_VARIATION, O_KEY_VARIATION))
-
-    fun withEditorVariation(v: EditorVariation) = settingRegion(M_KEY_VARIATION, O_KEY_VARIATION, v.toInt())
 
     val inputShiftState: InputShiftState
         get() = InputShiftState.fromInt(gettingRegion(M_INPUT_SHIFT_STATE, O_INPUT_SHIFT_STATE))
