@@ -45,7 +45,7 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
             checkAll(
                 Arb.rootInsetsWithVerticalOffset(),
                 Arb.enum<ImeWindowMode.Fixed>(),
-            ) { (rootInsets, offset), fixedMode ->
+            ) { [rootInsets, offset], fixedMode ->
                 val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
                 val windowController = ImeWindowController(prefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
@@ -111,7 +111,7 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
             checkAll(
                 Arb.rootInsetsWithVerticalOffset(),
                 Arb.enum<ImeWindowMode.Fixed>(),
-            ) { (rootInsets, offset), fixedMode ->
+            ) { [rootInsets, offset], fixedMode ->
                 val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
                 val windowController = ImeWindowController(prefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
@@ -176,7 +176,7 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
             checkAll(
                 Arb.rootInsetsWithHorizontalOffset(),
                 Arb.enum<ImeWindowMode.Fixed>(),
-            ) { (rootInsets, offset), fixedMode ->
+            ) { [rootInsets, offset], fixedMode ->
                 val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
                 val windowController = ImeWindowController(prefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
@@ -242,7 +242,7 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
             checkAll(
                 Arb.rootInsetsWithHorizontalOffset(),
                 Arb.enum<ImeWindowMode.Fixed>(),
-            ) { (rootInsets, offset), fixedMode ->
+            ) { [rootInsets, offset], fixedMode ->
                 val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
                 val windowController = ImeWindowController(prefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
@@ -310,7 +310,7 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
             checkAll(
                 Arb.rootInsetsWithVerticalOffset(),
                 Arb.enum<ImeWindowMode.Floating>(),
-            ) { (rootInsets, offset), floatingMode ->
+            ) { [rootInsets, offset], floatingMode ->
                 val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
                 val windowController = ImeWindowController(prefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
@@ -373,7 +373,7 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
             checkAll(
                 Arb.rootInsetsWithVerticalOffset(),
                 Arb.enum<ImeWindowMode.Floating>(),
-            ) { (rootInsets, offset), floatingMode ->
+            ) { [rootInsets, offset], floatingMode ->
                 val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
                 val windowController = ImeWindowController(prefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
@@ -445,7 +445,7 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
             checkAll(
                 Arb.rootInsetsWithHorizontalOffset(),
                 Arb.enum<ImeWindowMode.Floating>(),
-            ) { (rootInsets, offset), floatingMode ->
+            ) { [rootInsets, offset], floatingMode ->
                 val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
                 val windowController = ImeWindowController(prefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
@@ -517,7 +517,7 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
             checkAll(
                 Arb.rootInsetsWithHorizontalOffset(),
                 Arb.enum<ImeWindowMode.Floating>(),
-            ) { (rootInsets, offset), floatingMode ->
+            ) { [rootInsets, offset], floatingMode ->
                 val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
                 val windowController = ImeWindowController(prefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)

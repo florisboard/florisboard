@@ -33,7 +33,7 @@ class ExtensionAuthorTest : FunSpec({
 
     context("ExtensionAuthor.from()") {
         context("with valid, well-formatted input") {
-            withData(validAuthorPairs) { (authorStr, authorObj) ->
+            withData(validAuthorPairs) { [authorStr, authorObj] ->
                 ExtensionMaintainer.from(authorStr) shouldBe authorObj
             }
         }
@@ -43,7 +43,7 @@ class ExtensionAuthorTest : FunSpec({
                 "  Jane Doe " to ExtensionMaintainer(name = "Jane Doe"),
                 " jane123" to ExtensionMaintainer(name = "jane123"),
                 "  Jane Doe    <jane.doe@gmail.com>     " to ExtensionMaintainer(name = "Jane Doe", email = "jane.doe@gmail.com"),
-            ) { (authorStr, authorObj) ->
+            ) { [authorStr, authorObj] ->
                 ExtensionMaintainer.from(authorStr) shouldBe authorObj
             }
         }
@@ -65,7 +65,7 @@ class ExtensionAuthorTest : FunSpec({
     }
 
     context("Test ExtensionAuthor.toString()") {
-        withData(validAuthorPairs) { (authorStr, authorObj) ->
+        withData(validAuthorPairs) { [authorStr, authorObj] ->
             authorObj.toString() shouldBe authorStr
         }
     }

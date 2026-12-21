@@ -156,7 +156,7 @@ class FlorisRefTest : FunSpec({
             Case(path = "/a/b/", expectedPathName = "b"),
             Case(path = "/a/test.txt", expectedPathName = "test.txt"),
             Case(path = "/a/b/../test.txt", expectedPathName = "test.txt"),
-        ) { (path, pathName) ->
+        ) { [path, pathName] ->
             val ref = FlorisRef.flio("test", path)
             ref.okioPathName shouldBe pathName
         }

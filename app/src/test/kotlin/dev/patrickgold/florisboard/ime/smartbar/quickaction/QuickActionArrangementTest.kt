@@ -60,7 +60,7 @@ class QuickActionArrangementTest : FunSpec({
                 QuickAction.InsertKey(TextKeyData.SETTINGS),
                 true,
             ),
-        ) { (arrangement, action, expectedContains) ->
+        ) { [arrangement, action, expectedContains] ->
             arrangement.contains(action) shouldBe expectedContains
         }
     }
@@ -161,7 +161,7 @@ class QuickActionArrangementTest : FunSpec({
                     QuickAction.InsertKey(TextKeyData.VIEW_SYMBOLS),
                 ),
             ),
-        ) { (beforeDistinct, afterDistinct) ->
+        ) { [beforeDistinct, afterDistinct] ->
             beforeDistinct.distinct() shouldBe afterDistinct
         }
     }

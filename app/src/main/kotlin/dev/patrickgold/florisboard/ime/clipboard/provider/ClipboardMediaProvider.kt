@@ -79,10 +79,11 @@ class ClipboardMediaProvider : ContentProvider() {
     }
 
     fun init() {
-        clipboardFilesDao = ClipboardFilesDatabase.new(context!!).clipboardFilesDao()
-
-        for (clipboardFileInfo in clipboardFilesDao?.getAll() ?: emptyList()) {
-            cachedFileInfos[clipboardFileInfo.id] = clipboardFileInfo
+        ioScope.launch {
+            clipboardFilesDao = ClipboardFilesDatabase.new(context!!).clipboardFilesDao()
+            for (clipboardFileInfo in clipboardFilesDao?.getAll() ?: emptyList()) {
+                cachedFileInfos[clipboardFileInfo.id] = clipboardFileInfo
+            }
         }
     }
 

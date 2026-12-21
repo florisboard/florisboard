@@ -50,19 +50,19 @@ data class ClipboardFileInfo(
 @Dao
 interface ClipboardFilesDao {
     @Query("SELECT * FROM ${ClipboardFiles.TABLE_NAME} WHERE ${ClipboardFiles.ID_COLUMN} == (:uid)")
-    fun getById(uid: Long) : ClipboardFileInfo
+    suspend fun getById(uid: Long) : ClipboardFileInfo
 
     @Query("SELECT ${ClipboardFiles.ORIENTATION_COLUMN} FROM ${ClipboardFiles.TABLE_NAME} WHERE ${ClipboardFiles.ID_COLUMN} == :uid")
-    fun getOrientationById(uid: Long): Int?
+    suspend fun getOrientationById(uid: Long): Int?
 
     @Query("DELETE FROM ${ClipboardFiles.TABLE_NAME} WHERE ${ClipboardFiles.ID_COLUMN} == (:id)")
-    fun delete(id: Long)
+    suspend fun delete(id: Long)
 
     @Insert
-    fun insert(vararg clipboardFileInfos: ClipboardFileInfo)
+    suspend fun insert(vararg clipboardFileInfos: ClipboardFileInfo)
 
     @Query("SELECT * FROM ${ClipboardFiles.TABLE_NAME}")
-    fun getAll(): List<ClipboardFileInfo>
+    suspend fun getAll(): List<ClipboardFileInfo>
 }
 
 @Database(entities = [ClipboardFileInfo::class], version = 2)

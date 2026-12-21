@@ -50,37 +50,37 @@ data class ClipboardHistory(val all: List<ClipboardItem>) {
 @Dao
 interface ClipboardHistoryDao {
     @Query("SELECT * FROM ${ClipboardHistory.TABLE_NAME}")
-    fun getAll(): List<ClipboardItem>
+    suspend fun getAll(): List<ClipboardItem>
 
     @Query("SELECT * FROM ${ClipboardHistory.TABLE_NAME}")
     fun getAllAsFlow(): Flow<List<ClipboardItem>>
 
     @Insert
-    fun insert(item: ClipboardItem): Long
+    suspend fun insert(item: ClipboardItem): Long
 
     @Update
-    fun update(item: ClipboardItem)
+    suspend fun update(item: ClipboardItem)
 
     @Update
-    fun update(items: List<ClipboardItem>)
+    suspend fun update(items: List<ClipboardItem>)
 
     @Query("DELETE FROM ${ClipboardHistory.TABLE_NAME} WHERE ${ClipboardHistory.ID_COLUMN} = :id")
-    fun delete(id: Long)
+    suspend fun delete(id: Long)
 
     @Query("DELETE FROM ${ClipboardHistory.TABLE_NAME} WHERE ${ClipboardHistory.ID_COLUMN} = :id AND not isPinned ")
-    fun deleteIfUnpinned(id: Long)
+    suspend fun deleteIfUnpinned(id: Long)
 
     @Delete
-    fun delete(items: List<ClipboardItem>)
+    suspend fun delete(items: List<ClipboardItem>)
 
     @Query("DELETE FROM ${ClipboardHistory.TABLE_NAME}")
-    fun deleteAll()
+    suspend fun deleteAll()
 
     @Query("DELETE FROM ${ClipboardHistory.TABLE_NAME} WHERE type = :type")
-    fun deleteAllFromType(type: ClipboardItemType)
+    suspend fun deleteAllFromType(type: ClipboardItemType)
 
     @Query("DELETE FROM ${ClipboardHistory.TABLE_NAME} WHERE NOT isPinned")
-    fun deleteAllUnpinned()
+    suspend fun deleteAllUnpinned()
 }
 
 @Database(
