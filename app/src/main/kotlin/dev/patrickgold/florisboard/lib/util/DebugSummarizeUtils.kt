@@ -54,7 +54,7 @@ private fun Bundle.debugSummarize(): String {
     val bundle = this
     return buildString {
         append("[")
-        for ((i, key) in bundle.keySet().withIndex()) {
+        for ([i, key] in bundle.keySet().withIndex()) {
             if (i > 0) {
                 append(",")
             }

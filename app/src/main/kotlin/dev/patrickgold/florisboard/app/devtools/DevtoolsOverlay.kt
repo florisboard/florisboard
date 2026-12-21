@@ -148,8 +148,8 @@ private fun DevtoolsSpellingOverlay() {
 
     val sortedEntries = suggestionsInfos.entries.sortedByDescending { it.key }
     DevtoolsOverlayBox(title = "Spelling overlay (${sortedEntries.size})") {
-        for ((timestamp, wordInfoPair) in sortedEntries) {
-            val (word, info) = wordInfoPair
+        for ([timestamp, wordInfoPair] in sortedEntries) {
+            val [word, info] = wordInfoPair
             val suggestions = info.suggestions()
             Column(modifier = Modifier.padding(horizontal = 8.dp)) {
                 val date = DateFormat.format(Date(timestamp))
@@ -163,7 +163,7 @@ private fun DevtoolsSpellingOverlay() {
                     appendLine("isTypo: ${info.isTypo} | isGrammarError: ${info.isGrammarError}")
                     if (info.isTypo || info.isGrammarError) {
                         appendLine("providing corrections list of size n=${suggestions.size}")
-                        for ((n, suggestion) in suggestions.withIndex()) {
+                        for ([n, suggestion] in suggestions.withIndex()) {
                             append("  [$n] = string[${suggestion.length}] { \"")
                             append(suggestion)
                             appendLine("\" }")
@@ -186,13 +186,11 @@ private fun DevtoolsInlineAutofillOverlay() {
     val inlineSuggestions by NlpInlineAutofill.suggestions.collectAsState()
 
     DevtoolsOverlayBox(title = "Inline autofill overlay (${inlineSuggestions.size})") {
-        for (inlineSuggestion in inlineSuggestions) {
+        for ((info, view) in inlineSuggestions) {
             DevtoolsSubGroup(title = "NlpInlineSuggestion") {
-                val info = inlineSuggestion.info
                 DevtoolsText(text = "info.type:     ${info.type}")
                 DevtoolsText(text = "info.source:   ${info.source}")
                 DevtoolsText(text = "info.isPinned: ${info.isPinned}")
-                val view = inlineSuggestion.view
                 DevtoolsText(text = "view: ${view?.javaClass?.name}")
             }
         }

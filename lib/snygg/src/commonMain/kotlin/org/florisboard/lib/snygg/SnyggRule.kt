@@ -112,8 +112,7 @@ sealed interface SnyggAnnotationRule : SnyggRule {
          * @since 0.5.0-alpha01
          */
         fun fromOrNull(str: String): Defines? {
-            pattern.matchEntire(str) ?: return null
-            return Defines
+            return if (pattern.matchEntire(str) != null) Defines else null
         }
     }
 

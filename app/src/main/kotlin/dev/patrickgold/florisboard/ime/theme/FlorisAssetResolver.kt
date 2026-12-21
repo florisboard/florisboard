@@ -31,7 +31,7 @@ class FlorisAssetResolver(val theme: ThemeController.Theme) : SnyggAssetResolver
         check(extensionRef.isFlioCache || extensionRef.isFlioData)
         val storage = checkNotNull(theme.storage) { "Storage was null" }
         // resolve implies within storage bounds & exists
-        val (fs, extPath) = storage.resolve(extensionRef)
+        val (fs, extPath = path) = storage.resolve(extensionRef)
         val assetPath = fs.canonicalizeOrNull(
             path = extPath / (uri.path ?: "").removePrefix("/"),
             base = extPath,

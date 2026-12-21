@@ -222,7 +222,7 @@ private fun ExtensionDetails(
                         .horizontalScroll(rememberScrollState()),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    for ((n, maintainer) in meta.maintainers.withIndex()) {
+                    for ([n, maintainer] in meta.maintainers.withIndex()) {
                         if (n > 0) {
                             Spacer(modifier = Modifier.width(8.dp))
                         }
@@ -243,7 +243,7 @@ private fun ExtensionDetails(
                             .horizontalScroll(rememberScrollState()),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        for ((n, keyword) in keywords.withIndex()) {
+                        for ([n, keyword] in keywords.withIndex()) {
                             if (n > 0) {
                                 Spacer(modifier = Modifier.width(8.dp))
                             }

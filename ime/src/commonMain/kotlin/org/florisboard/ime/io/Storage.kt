@@ -89,8 +89,8 @@ abstract class Storage {
     }
 
     fun copy(srcRef: FlorisRef, dstRef: FlorisRef) {
-        (val srcFs = fs, val srcPath = path) = resolve(srcRef)
-        (val dstFs = fs, val dstPath = path) = resolve(dstRef)
+        val (srcFs = fs, srcPath = path) = resolve(srcRef)
+        val (dstFs = fs, dstPath = path) = resolve(dstRef)
         copyFile(srcFs, srcPath, dstFs, dstPath)
     }
 
@@ -112,8 +112,8 @@ abstract class Storage {
     }
 
     fun copyRecursively(srcRef: FlorisRef, dstRef: FlorisRef) {
-        (val srcFs = fs, val srcPath = path) = resolve(srcRef)
-        (val dstFs = fs, val dstPath = path) = resolve(dstRef)
+        val (srcFs = fs, srcPath = path) = resolve(srcRef)
+        val (dstFs = fs, dstPath = path) = resolve(dstRef)
         val srcMetadata = srcFs.metadataOrNull(srcPath)
         val dstMetadata = dstFs.metadataOrNull(dstPath)
         if (srcMetadata == null) {
@@ -155,8 +155,8 @@ abstract class Storage {
     }
 
     fun atomicMove(srcRef: FlorisRef, dstRef: FlorisRef) {
-        (val srcFs = fs, val srcPath = path) = resolve(srcRef)
-        (val dstFs = fs, val dstPath = path) = resolve(dstRef)
+        val (srcFs = fs, srcPath = path) = resolve(srcRef)
+        val (dstFs = fs, dstPath = path) = resolve(dstRef)
         if (srcFs === dstFs) {
             srcFs.atomicMove(srcPath, dstPath)
         } else {

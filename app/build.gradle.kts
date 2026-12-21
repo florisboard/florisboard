@@ -28,7 +28,7 @@ kotlin {
         freeCompilerArgs.set(listOf(
             "-opt-in=kotlin.contracts.ExperimentalContracts",
             "-jvm-default=enable",
-            "-Xname-based-destructuring=name-mismatch", // cannot use complete because of JetPref yet!
+            "-Xname-based-destructuring=complete",
         ))
     }
 }

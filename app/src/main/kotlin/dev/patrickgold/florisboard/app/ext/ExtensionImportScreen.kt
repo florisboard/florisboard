@@ -166,7 +166,7 @@ fun ExtensionImportScreen(
     val idBase = AtomicInt(0)
     val importFiles = remember { mutableStateMapOf<Int, ImportFile>() }
     val importBtnEnabled by remember {
-        derivedStateOf { importFiles.isNotEmpty() && importFiles.all { (_, v) -> v is ImportFile.Success } }
+        derivedStateOf { importFiles.isNotEmpty() && importFiles.all { [_, v] -> v is ImportFile.Success } }
     }
 
     fun launchImportJob(uri: Uri) = scope.launch {
@@ -255,7 +255,7 @@ fun ExtensionImportScreen(
 
     DisposableEffect(Unit) {
         onDispose {
-            for ((_, importFile) in importFiles) {
+            for ([_, importFile] in importFiles) {
                 importFile.workspaceRef?.let { workspaceRef ->
                     try {
                         storage.deleteRecursively(workspaceRef)
@@ -296,7 +296,7 @@ fun ExtensionImportScreen(
                     onClick = {
                         scope.launch {
                             runCatching {
-                                for ((_, importFile) in importFiles) {
+                                for ([_, importFile] in importFiles) {
                                     if (importFile is ImportFile.Success) {
                                         extensionController.import(importFile.unzippedRef)
                                     }

@@ -111,7 +111,7 @@ fun BackupScreen() {
             backupWorkspace = null
             scope.launch {
                 try {
-                    val (_, archivePath) = storage.resolve(workspace.archiveRef)
+                    val (archivePath = path) = storage.resolve(workspace.archiveRef)
                     context.contentResolver.writeFromFile(uri, archivePath.toFile())
                     interactionController.showLongToast(successMsg)
                     navController.popBackStack()
@@ -132,7 +132,7 @@ fun BackupScreen() {
             val prefRef = backupDirRef
                 .subRef(AndroidAppDataStorage.JETPREF_DIR_NAME)
                 .subRef("${FlorisPreferenceModel.NAME}.${AndroidAppDataStorage.JETPREF_FILE_EXT}")
-            val (_, prefPath) = storage.resolve(prefRef)
+            val (prefPath = path) = storage.resolve(prefRef)
             FlorisPreferenceStore.export(FileBasedStorage(prefPath.toString())).getOrThrow()
         }
         if (filter.includesAnyExtension()) {
@@ -153,11 +153,11 @@ fun BackupScreen() {
             if (backupFilesFilter.inclClipboardImageItems) {
                 val itemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_IMAGES_JSON_NAME)
                 storage.writeJson(itemsRef, clipboardHistory.filter { it.type == ClipboardItemType.IMAGE })
-                for (item in clipboardHistory.filter { it.type == ClipboardItemType.IMAGE }) {
-                    val id = ContentUris.parseId(item.mediaRef!!.toAndroidUri())
+                for ((mediaRef) in clipboardHistory.filter { it.type == ClipboardItemType.IMAGE }) {
+                    val id = ContentUris.parseId(mediaRef!!.toAndroidUri())
                     ClipboardFileStorage.getFileForId(context, id).copyTo(
                         clipboardFilesRef.subRef("${ClipboardFileStorage.CLIPBOARD_FILES_PATH}/$id").let { ref ->
-                            val (_, path) = storage.resolve(ref)
+                            val (path) = storage.resolve(ref)
                             path.toFile()
                         }
                     )
@@ -166,11 +166,11 @@ fun BackupScreen() {
             if (backupFilesFilter.inclClipboardVideoItems) {
                 val itemsRef = clipboardFilesRef.subRef(BackupDefaults.CLIPBOARD_VIDEO_JSON_NAME)
                 storage.writeJson(itemsRef, clipboardHistory.filter { it.type == ClipboardItemType.VIDEO })
-                for (item in clipboardHistory.filter { it.type == ClipboardItemType.VIDEO }) {
-                    val id = ContentUris.parseId(item.mediaRef!!.toAndroidUri())
+                for ((mediaRef) in clipboardHistory.filter { it.type == ClipboardItemType.VIDEO }) {
+                    val id = ContentUris.parseId(mediaRef!!.toAndroidUri())
                     ClipboardFileStorage.getFileForId(context, id).copyTo(
                         clipboardFilesRef.subRef("${ClipboardFileStorage.CLIPBOARD_FILES_PATH}/$id").let { ref ->
-                            val (_, path) = storage.resolve(ref)
+                            val (path) = storage.resolve(ref)
                             path.toFile()
                         }
                     )
@@ -199,7 +199,7 @@ fun BackupScreen() {
                     backUpToFileSystemLauncher.launch(workspace.archiveRef.okioPathName)
                 }
                 BackupDestination.SHARE_INTENT -> {
-                    val (_, path) = storage.resolve(workspace.archiveRef)
+                    val (path) = storage.resolve(workspace.archiveRef)
                     val uri =
                         FileProvider.getUriForFile(context, FILE_PROVIDER_AUTHORITY, path.toFile())
                     val shareIntent = ShareCompat.IntentBuilder(context)

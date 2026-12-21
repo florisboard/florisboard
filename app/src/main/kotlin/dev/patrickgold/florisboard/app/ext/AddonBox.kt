@@ -86,7 +86,7 @@ internal fun ExtensionIndex.generateUpdateUrl(
         encodedFragment(
             buildString {
                 append("data={")
-                for ((index, extension) in extensions.values.withIndex()) {
+                for ([index, extension] in extensions.values.withIndex()) {
                     if (index > 0) {
                         append(",")
                     }

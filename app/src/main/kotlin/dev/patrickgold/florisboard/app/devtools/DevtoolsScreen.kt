@@ -58,7 +58,7 @@ fun DevtoolsScreen() {
     val navController = LocalNavController.current
     val scope = rememberCoroutineScope()
 
-    val (showDialog, setShowDialog) = remember { mutableStateOf(false) }
+    val [showDialog, setShowDialog] = remember { mutableStateOf(false) }
 
     FlorisScreenNg(
         title = stringRes(R.string.devtools__title),

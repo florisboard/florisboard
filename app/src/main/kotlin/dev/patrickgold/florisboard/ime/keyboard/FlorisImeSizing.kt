@@ -115,7 +115,7 @@ fun ProvideKeyboardRowBaseHeight(content: @Composable () -> Unit) {
             rowHeight to smartbarRowHeight
         }
     }
-    val (rowHeight, smartbarRowHeight) = heights
+    val [rowHeight, smartbarRowHeight] = heights
 
     SideEffect {
         val marginV = InlineSuggestionsChipMargin.calculateTopPadding() +

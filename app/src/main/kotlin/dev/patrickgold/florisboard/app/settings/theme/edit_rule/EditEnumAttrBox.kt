@@ -46,7 +46,7 @@ fun EditEnumAttrBox(
     updateAttributes: (SnyggAttributes) -> Unit,
 ) {
     val allEntries = attrSpec.allowedValues
-    val (alreadyAddedEntries, notYetAddedEntries) = remember(attributes, attrSpec) {
+    val [alreadyAddedEntries, notYetAddedEntries] = remember(attributes, attrSpec) {
         allEntries.partition { entry ->
             attributes[attrSpec.name]?.contains(entry) == true
         }

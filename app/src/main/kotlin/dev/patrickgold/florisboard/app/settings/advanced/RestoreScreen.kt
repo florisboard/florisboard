@@ -248,7 +248,7 @@ fun RestoreScreen(isSetup: Boolean) {
                 .subRef(AndroidAppDataStorage.JETPREF_DIR_NAME)
                 .subRef("${FlorisPreferenceModel.NAME}.${AndroidAppDataStorage.JETPREF_FILE_EXT}")
             if (storage.exists(prefRef)) {
-                val (_, prefPath) = storage.resolve(prefRef)
+                val (prefPath = path) = storage.resolve(prefRef)
                 val fileBasedStorage = FileBasedStorage(prefPath.toString())
                 FlorisPreferenceStore.import(state.importStrategy, fileBasedStorage).getOrThrow()
             }
@@ -291,7 +291,7 @@ fun RestoreScreen(isSetup: Boolean) {
                                     ).last()
                                 }"
                             ).let { ref ->
-                                val (_, path) = storage.resolve(ref)
+                                val (path) = storage.resolve(ref)
                                 path.toFile()
                             },
                         )
@@ -313,7 +313,7 @@ fun RestoreScreen(isSetup: Boolean) {
                                     ).last()
                                 }"
                             ).let { ref ->
-                                val (_, path) = storage.resolve(ref)
+                                val (path) = storage.resolve(ref)
                                 path.toFile()
                             },
                         )

@@ -105,7 +105,7 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
                 CandidatesDisplayMode.CLASSIC -> candidates.subList(0, 3.coerceAtMost(candidates.size))
                 else -> candidates
             }
-            for ((n, candidate) in list.withIndex()) {
+            for ([n, candidate] in list.withIndex()) {
                 if (n > 0) {
                     SnyggSpacer(
                         elementName = FlorisImeUi.SmartbarCandidateSpacer.elementName,

@@ -173,7 +173,7 @@ class FlorisSpellCheckerService : SpellCheckerService() {
             textInfos: Array<out TextInfo>,
         ): Array<SpellingResult> {
             if (prefs.devtools.showSpellingOverlay.get()) {
-                for ((n, info) in this.withIndex()) {
+                for ([n, info] in this.withIndex()) {
                     nlpManager.addToDebugOverlay(textInfos[n].text, info)
                 }
             }

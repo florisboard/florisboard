@@ -113,10 +113,10 @@ fun ThemeSelectionScreen(action: ThemeSelectionScreenAction?) {
         },
     ) { contentPadding ->
         ScrollableScreenColumn(contentPadding) {
-            for ((extensionId, extension) in themeIndex.extensions) key(extensionId) {
+            for ([extensionId, extension] in themeIndex.extensions) key(extensionId) {
                 val components = extension.manifest.themes.sortedBy { it.name }
                 SegmentedListColumn(title = extension.manifest.meta.title) {
-                    for ((index, component) in components.withIndex()) key(extensionId, component.id) {
+                    for ([index, component] in components.withIndex()) key(extensionId, component.id) {
                         val selected = activeThemeId.extensionId == extensionId &&
                             activeThemeId.componentId == component.id
                         SegmentedListItem(

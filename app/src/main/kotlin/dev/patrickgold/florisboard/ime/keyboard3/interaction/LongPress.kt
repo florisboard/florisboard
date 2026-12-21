@@ -76,7 +76,7 @@ fun layoutExtendedLongPressKeys(
         } else {
             // prioritizes distance to anchor (according to available space)
             // aka row 0 before row 1 && right before left
-            val (xFactor, yFactor) = when {
+            val [xFactor, yFactor] = when {
                 isMultiLine && nRightUsed0 == 0 && nRightMax != 0 -> {
                     ++nRightUsed0 to 0
                 }

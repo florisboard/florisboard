@@ -290,7 +290,7 @@ private fun ImeKeyboardKeyBox(
                 .scaleToFitHorizontally(),
         ) {
             if (touchKey.shouldOverrideDisplayWithMultiTapKeys) {
-                for ((index, multiTapKey) in multiTapKeys.withIndex()) {
+                for ([index, multiTapKey] in multiTapKeys.withIndex()) {
                     Display3(
                         modifier = if (touchKey.shouldHighlightPendingMultiTapKey && index == multiTapIndex) {
                             Modifier.background(Color.Red) // TODO customizable

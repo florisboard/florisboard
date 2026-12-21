@@ -39,10 +39,10 @@ suspend fun <R> List<Emoji>.searchByInput(
                     .let { if (it) 1.0 else 0.0 }
                 emoji to (nameWeight * 0.7 + keywordWeight * 0.3)
             }
-            .sorted { (_, a), (_, b) -> b.compareTo(a) }
+            .sorted { [_, a], [_, b] -> b.compareTo(a) }
             .limit(limit)
-            .filter { (_, a) -> a > 0 }
-            .map { (emoji, _) -> transform(emoji) }
+            .filter { [_, a] -> a > 0 }
+            .map { [emoji, _] -> transform(emoji) }
             .collect(Collectors.toList())
     }
 }

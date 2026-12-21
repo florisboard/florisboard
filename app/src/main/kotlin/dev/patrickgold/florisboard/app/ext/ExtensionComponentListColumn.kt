@@ -70,7 +70,7 @@ fun ExtensionComponentListColumn(
             )
         }
         if (components.isNotEmpty()) {
-            for ((index, component) in components.withIndex()) {
+            for ([index, component] in components.withIndex()) {
                 ExtensionComponentListItem(
                     shapes = ListItemDefaults.segmentedShapes(offset + index, count),
                     component = component,

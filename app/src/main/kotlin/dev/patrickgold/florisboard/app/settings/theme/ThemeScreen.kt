@@ -185,7 +185,7 @@ fun ThemeScreen() {
 
             SegmentedListColumn(title = "Installed themes") {
                 val extensions = themeIndex.extensions.values.toList()
-                for ((index, extension) in extensions.withIndex()) key(extension.manifest.meta.id) {
+                for ([index, extension] in extensions.withIndex()) key(extension.manifest.meta.id) {
                     SegmentedListItem(
                         onClick = { navController.navigate(Routes.Ext.Detail(extension.manifest.meta.id)) },
                         shapes = ListItemDefaults.segmentedShapes(index, extensions.size),

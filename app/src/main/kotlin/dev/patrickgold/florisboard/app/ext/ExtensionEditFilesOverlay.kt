@@ -244,7 +244,7 @@ private fun FileListColumn(
 
     SegmentedListColumn(title = title) {
         val count = fileRefs.size + 1
-        for ((index, fileRef) in fileRefs.withIndex()) {
+        for ([index, fileRef] in fileRefs.withIndex()) {
             SegmentedListItem(
                 onClick = { dialogFileRef = fileRef },
                 shapes = ListItemDefaults.segmentedShapes(index, count),

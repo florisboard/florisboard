@@ -69,7 +69,7 @@ fun AndroidSettingsScreen(name: String?) {
             ),
         ) {
             val count = nameValueTable.size
-            itemsIndexed(nameValueTable) { index, (fieldName, key) ->
+            itemsIndexed(nameValueTable) { index, [fieldName, key] ->
                 Preference(
                     onClick = { dialogKey = key },
                     shapes = ListItemDefaults.segmentedShapes(index, count),

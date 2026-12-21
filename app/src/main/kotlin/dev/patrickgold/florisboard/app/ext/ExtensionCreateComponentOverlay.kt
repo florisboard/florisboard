@@ -85,7 +85,7 @@ fun ExtensionCreateComponentOverlay(
             for (component in components) {
                 put(ExtensionComponentName("", component.id), component)
             }
-            for ((_, extension) in extensionIndex.extensions) {
+            for ([_, extension] in extensionIndex.extensions) {
                 if (extension.manifest.meta.id == extensionId) {
                     continue
                 }
@@ -237,8 +237,8 @@ fun ExtensionCreateComponentOverlay(
             if (createFrom == CreateFrom.EXISTING) {
                 SegmentedListColumn {
                     val count = componentsForSelection.size
-                    for ((index, entry) in componentsForSelection.entries.withIndex()) {
-                        val (componentName, component) = entry
+                    for ([index, entry] in componentsForSelection.entries.withIndex()) {
+                        val [componentName, component] = entry
                         SegmentedRadioListItem(
                             onClick = { selectedComponentName = componentName },
                             selected = selectedComponentName == componentName,

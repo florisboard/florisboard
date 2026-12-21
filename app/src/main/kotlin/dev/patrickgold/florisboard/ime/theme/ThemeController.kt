@@ -69,7 +69,7 @@ class ThemeController(
 
     val effectiveThemeIndex = extensionController.activeIndex.map { extensionIndex ->
         val themeExtensions = buildMap(extensionIndex.extensions.size) {
-            extensionIndex.extensions.forEach { (extensionId, extension) ->
+            extensionIndex.extensions.forEach { [extensionId, extension] ->
                 if (extension is ThemeExtension) {
                     put(extensionId, extension)
                 }

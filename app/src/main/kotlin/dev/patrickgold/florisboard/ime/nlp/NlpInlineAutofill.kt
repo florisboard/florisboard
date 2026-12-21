@@ -69,7 +69,7 @@ object NlpInlineAutofill {
             val suggestionsArray = Array<NlpInlineAutofillSuggestion?>(rawSuggestions.size) { null }
 
             flogInfo { "showInlineSuggestions: [${sequenceId}] start inflating suggestions" }
-            for ((index, rawSuggestion) in rawSuggestions.withIndex()) {
+            for ([index, rawSuggestion] in rawSuggestions.withIndex()) {
                 rawSuggestion.inflate(context, size, context.mainExecutor) { view ->
                     suggestionsArray[index] = NlpInlineAutofillSuggestion(rawSuggestion.info, view)
                     latch.countDown()

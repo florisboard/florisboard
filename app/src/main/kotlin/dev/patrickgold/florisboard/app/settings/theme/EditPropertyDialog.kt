@@ -578,7 +578,7 @@ private fun PropertyValueEditor(
                         val size = sizeStr.toFloatOrNull()?.let { SnyggPercentageSizeValue(it) }
                         onValueChange(size ?: SnyggPercentageSizeValue(0f))
                     },
-                    isError = value.percentage < 0f || value.percentage > 1f,
+                    isError = value.percentage !in 0f..1f,
                 )
                 Text(
                     modifier = Modifier.padding(start = 8.dp),
@@ -643,7 +643,7 @@ private fun PropertyValueEditor(
                     fun ClickableFilesWithHeading(title: String, refs: List<FlorisRef>) {
                         SegmentedListColumn(title = title) {
                             val count = refs.size
-                            for ((index, ref) in refs.withIndex()) {
+                            for ([index, ref] in refs.withIndex()) {
                                 SegmentedListItem(
                                     onClick = {
                                         // TODO relativeTo

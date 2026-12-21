@@ -158,7 +158,7 @@ fun FnKeyScreen() {
             SegmentedListColumn(
                 title = stringRes(R.string.settings__fn_key__long_press_group_title),
             ) {
-                for ((index, action) in longPressActions.withIndex()) key(action) {
+                for ([index, action] in longPressActions.withIndex()) key(action) {
                     ActionPreference(
                         shapes = ListItemDefaults.segmentedShapes(index, longPressActions.size + 1),
                         model = model,
