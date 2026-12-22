@@ -40,6 +40,8 @@ data class ClipboardHistory(val all: List<ClipboardItem>) {
     companion object {
         private const val RECENT_TIMESPAN_MS = 300_000 // 300 sec = 5 min
 
+        const val NUM_GRID_COLUMNS_AUTO: Int = 0
+
         const val TABLE_NAME: String = "clipboard_history"
         const val ID_COLUMN: String = "_id"
 

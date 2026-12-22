@@ -16,15 +16,14 @@
 
 package dev.patrickgold.florisboard.ime.media.emoji
 
-import dev.patrickgold.florisboard.ime.keyboard.KeyData
-import dev.patrickgold.florisboard.ime.text.key.KeyCode
-import dev.patrickgold.florisboard.ime.text.key.KeyType
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
-import java.util.stream.IntStream
+import org.florisboard.ime.legacy.KeyCode
+import org.florisboard.ime.legacy.KeyData
+import org.florisboard.ime.legacy.KeyType
 import kotlin.streams.toList
 
 enum class EmojiSkinTone(val id: Int) {
@@ -54,17 +53,10 @@ class Emoji(val value: String, val name: String, val keywords: List<String>) : K
 
     val hairStyle: EmojiHairStyle
 
-    val codePoints: IntStream
-        get() = value.codePoints()
-
     init {
         val codePoints = value.codePoints().toList()
         skinTone = EmojiSkinTone.entries.firstOrNull { codePoints.contains(it.id) } ?: EmojiSkinTone.DEFAULT
         hairStyle = EmojiHairStyle.entries.firstOrNull { codePoints.contains(it.id) } ?: EmojiHairStyle.DEFAULT
-    }
-
-    override fun asString(isForDisplay: Boolean): String {
-        return value
     }
 
     override fun toString(): String {

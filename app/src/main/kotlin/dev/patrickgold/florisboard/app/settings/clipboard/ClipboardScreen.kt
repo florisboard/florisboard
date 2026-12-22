@@ -23,12 +23,12 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
-import dev.patrickgold.florisboard.ime.clipboard.CLIPBOARD_HISTORY_NUM_GRID_COLUMNS_AUTO
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.ui.DialogSliderPreference
 import dev.patrickgold.jetpref.datastore.ui.ExperimentalJetPrefDatastoreUi
 import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
+import org.florisboard.ime.clipboard.ClipboardHistory
 import org.florisboard.ime.clipboard.ClipboardSyncBehavior
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.pluralsRes
@@ -105,7 +105,7 @@ fun ClipboardScreen() {
                     primaryLabel = stringRes(R.string.screen_orientation__portrait),
                     secondaryLabel = stringRes(R.string.screen_orientation__landscape),
                     valueLabel = { numGridColumns ->
-                        if (numGridColumns == CLIPBOARD_HISTORY_NUM_GRID_COLUMNS_AUTO) {
+                        if (numGridColumns == ClipboardHistory.NUM_GRID_COLUMNS_AUTO) {
                             stringRes(R.string.general__auto)
                         } else {
                             numGridColumns.toString()

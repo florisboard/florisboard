@@ -14,8 +14,10 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.text.key
+package org.florisboard.ime.legacy
 
+// This is legacy API only kept for parsing and migrating old persisted data. DO NOT DEFINE ANYTHING NEW HERE!
+@Suppress("unused")
 object KeyCode {
     const val UNSPECIFIED =                    0
 

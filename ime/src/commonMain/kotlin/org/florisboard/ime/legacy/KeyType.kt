@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.text.key
+package org.florisboard.ime.legacy
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -29,6 +29,7 @@ import kotlinx.serialization.encoding.Encoder
  * List of possible key types:
  *  [Wikipedia](https://en.wikipedia.org/wiki/Keyboard_layout#Key_types)
  */
+// This is legacy API only kept for parsing and migrating old persisted data. DO NOT DEFINE ANYTHING NEW HERE!
 @Serializable(with = KeyTypeSerializer::class)
 enum class KeyType {
     CHARACTER,

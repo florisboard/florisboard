@@ -19,8 +19,8 @@ package dev.patrickgold.florisboard.ime.text.gestures
 import android.content.Context
 import android.view.MotionEvent
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.ime.text.key.KeyCode
 import dev.patrickgold.florisboard.lib.util.ViewUtils
+import org.florisboard.ime.legacy.KeyCode
 import kotlin.math.pow
 import kotlin.math.sqrt
 
