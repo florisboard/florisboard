@@ -209,7 +209,7 @@ interface SuggestionProvider : NlpProvider {
     suspend fun determineLocalComposing(
         subtype: Subtype,
         textBeforeSelection: CharSequence,
-        breakIterators: BreakIteratorGroup,
+        breakIterators: BreakIterators,
         localLastCommitPosition: Int,
     ): K3TextRange {
         return breakIterators.word(subtype.primaryLocale) {

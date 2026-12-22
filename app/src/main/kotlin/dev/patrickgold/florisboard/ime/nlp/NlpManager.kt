@@ -41,7 +41,6 @@ import org.florisboard.ime.clipboard.ClipboardItemType
 import org.florisboard.lib.kotlin.guardedByLock
 import org.florisboard.lib.kotlin.collectLatestIn
 import org.k3lp.runtime.K3Content
-import org.k3lp.runtime.K3TextRange
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.properties.Delegates
 
@@ -165,14 +164,6 @@ class NlpManager(context: Context) {
             maxSuggestionCount = maxSuggestionCount,
             allowPossiblyOffensive = !imePrefs.suggestion.blockPossiblyOffensive.get(),
             isPrivateSession = false// TODO keyboardManager.activeState.isIncognitoMode,
-        )
-    }
-
-    suspend fun determineLocalComposing(
-        textBeforeSelection: CharSequence, breakIterators: BreakIteratorGroup, localLastCommitPosition: Int
-    ): K3TextRange {
-        return getSuggestionProvider(subtypeManager.activeSubtype).determineLocalComposing(
-            subtypeManager.activeSubtype, textBeforeSelection, breakIterators, localLastCommitPosition
         )
     }
 
