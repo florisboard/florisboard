@@ -123,6 +123,7 @@ open class ImeEditor(
 
     fun performClipboardPaste(): Boolean {
         val ic = ic.get() ?: return false
+        ic.finishComposingText()
         return ic.performContextMenuAction(android.R.id.paste)
     }
 

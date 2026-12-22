@@ -203,7 +203,8 @@ data class ClipboardItem(
     infix fun isEqualTo(other: ClipData?): Boolean {
         if (other == null) return false
         return when (type) {
-            ItemType.TEXT -> text == other.getItemAt(0).text
+            // Compare as plain text, so a styled system clip (SpannableString) still matches the item saved from it
+            ItemType.TEXT -> text == other.getItemAt(0).text?.toString()
             ItemType.IMAGE, ItemType.VIDEO -> uri == other.getItemAt(0).uri
         }
     }

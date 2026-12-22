@@ -536,22 +536,14 @@ class ImeController(
 //                candidate.sourceProvider?.notifySuggestionAccepted(subtypeManager.activeSubtype, candidate)
 //            }
             when (candidate) {
-                is ClipboardSuggestionCandidate -> emitClipboardItem(candidate.clipboardItem)
+                is ClipboardSuggestionCandidate -> emitClipboardItem(candidate.clipboardItem, candidate.forcePlainText)
                 else -> emitCompletion(candidate)
             }
         }
 
-        fun emitClipboardItem(item: ClipboardItem?): Boolean {
+        fun emitClipboardItem(item: ClipboardItem?, forcePlainText: Boolean = false): Boolean {
             return item != null && when (item.type) {
-                ItemType.TEXT -> {
-                    val text = item.text?.asK3String()
-                    if (text != null) {
-                        emitText(text)
-                        true
-                    } else {
-                        false
-                    }
-                }
+                ItemType.TEXT -> emitClipboardText(item, forcePlainText)
                 ItemType.IMAGE, ItemType.VIDEO -> {
                     state.editor.performClipboardPasteMedia(item)
                 }
@@ -562,6 +554,16 @@ class ImeController(
                     )
                 }
             }
+        }
+
+        private fun emitClipboardText(item: ClipboardItem, forcePlainText: Boolean): Boolean {
+            if (!forcePlainText && clipboardManager.canPasteWithFormatting(item)) {
+                return state.editor.performClipboardPaste()
+            }
+            val text = item.text?.asK3String()
+            if (text == null) return false
+            emitText(text)
+            return true
         }
 
         fun emitCompletion(candidate: SuggestionCandidate): Boolean {
