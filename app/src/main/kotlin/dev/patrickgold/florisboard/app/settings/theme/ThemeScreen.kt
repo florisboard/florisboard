@@ -43,7 +43,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextOverflow
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
@@ -58,6 +57,7 @@ import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.datastore.ui.LocalTimePickerPreference
 import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.datastore.ui.isMaterialYou
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.extension.ExtensionComponentName
 import org.florisboard.ime.extension.ExtensionType
 import org.florisboard.ime.theme.PreferredThemeMode
@@ -66,16 +66,16 @@ import org.florisboard.lib.snygg.color.ColorMappings
 
 @Composable
 fun ThemeScreen() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val context = LocalContext.current
     val navController = LocalNavController.current
     val themeController = LocalThemeController.current
     val uriHandler = LocalUriHandler.current
 
     val themeIndex by themeController.effectiveThemeIndex.collectAsState()
-    val mode by prefs.theme.mode.collectAsState()
-    val dayThemeId by prefs.theme.dayThemeId.collectAsState()
-    val nightThemeId by prefs.theme.nightThemeId.collectAsState()
+    val mode by imePrefs.theme.mode.collectAsState()
+    val dayThemeId by imePrefs.theme.dayThemeId.collectAsState()
+    val nightThemeId by imePrefs.theme.nightThemeId.collectAsState()
 
     @Composable
     fun rememberThemeName(themeId: ExtensionComponentName): String {
@@ -96,7 +96,7 @@ fun ThemeScreen() {
                 val countOffset = if (mode == PreferredThemeMode.FOLLOW_TIME) 2 else 0
                 val count = 4 + countOffset
                 ListPreference(
-                    prefs.theme.mode,
+                    imePrefs.theme.mode,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     icon = Icons.Default.BrightnessAuto,
                     title = stringRes(R.string.pref__theme__mode__label),
@@ -104,13 +104,13 @@ fun ThemeScreen() {
                 )
                 if (mode == PreferredThemeMode.FOLLOW_TIME) {
                     LocalTimePickerPreference(
-                        prefs.theme.sunriseTime,
+                        imePrefs.theme.sunriseTime,
                         shapes = ListItemDefaults.segmentedShapes(1, count),
                         title = stringRes(R.string.pref__theme__sunrise_time__label),
                         icon = Icons.Default.WbTwilight,
                     )
                     LocalTimePickerPreference(
-                        prefs.theme.sunsetTime,
+                        imePrefs.theme.sunsetTime,
                         shapes = ListItemDefaults.segmentedShapes(2, count),
                         title = stringRes(R.string.pref__theme__sunset_time__label),
                         icon = Icons.Default.Brightness2,
@@ -121,7 +121,7 @@ fun ThemeScreen() {
                     icon = Icons.Default.LightMode,
                     title = stringRes(R.string.pref__theme__day),
                     summary = rememberThemeName(dayThemeId),
-                    enabledIf = { prefs.theme.mode isNotEqualTo PreferredThemeMode.ALWAYS_NIGHT },
+                    enabledIf = { imePrefs.theme.mode isNotEqualTo PreferredThemeMode.ALWAYS_NIGHT },
                     onClick = {
                         navController.navigate(Routes.Settings.ThemeSelection(ThemeSelectionScreenAction.SELECT_DAY))
                     },
@@ -131,13 +131,13 @@ fun ThemeScreen() {
                     icon = Icons.Default.DarkMode,
                     title = stringRes(R.string.pref__theme__night),
                     summary = rememberThemeName(nightThemeId),
-                    enabledIf = { prefs.theme.mode isNotEqualTo PreferredThemeMode.ALWAYS_DAY },
+                    enabledIf = { imePrefs.theme.mode isNotEqualTo PreferredThemeMode.ALWAYS_DAY },
                     onClick = {
                         navController.navigate(Routes.Settings.ThemeSelection(ThemeSelectionScreenAction.SELECT_NIGHT))
                     },
                 )
                 ColorPickerPreference(
-                    pref = prefs.theme.accentColor,
+                    pref = imePrefs.theme.accentColor,
                     shapes = ListItemDefaults.segmentedShapes(3 + countOffset, count),
                     title = stringRes(R.string.pref__theme__theme_accent_color__label),
                     defaultValueLabel = stringRes(R.string.action__default),

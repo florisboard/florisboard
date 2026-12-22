@@ -43,13 +43,13 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.rememberAndroidInteractionController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeTheme
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.devtools.flogError
 import org.florisboard.ime.editor.EditorAction
@@ -86,8 +86,8 @@ class ExtractedInputRootView(val ims: FlorisImeService, eet: ExtractEditText?) :
 
     @Composable
     fun Content() {
-        val prefs by FlorisPreferenceStore
-        val interactionController = rememberAndroidInteractionController(prefs)
+        val imePrefs by ImePreferenceStore
+        val interactionController = rememberAndroidInteractionController(imePrefs)
 
         CompositionLocalProvider(
             LocalClipboardController provides ims.clipboardController,

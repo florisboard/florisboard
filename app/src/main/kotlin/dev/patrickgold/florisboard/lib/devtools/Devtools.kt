@@ -22,11 +22,11 @@ import android.os.Build
 import android.os.Debug
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.lib.titlecase
 import dev.patrickgold.florisboard.lib.util.TimeUtils
 import dev.patrickgold.florisboard.lib.util.UnitUtils
 import dev.patrickgold.florisboard.subtypeManager
+import org.florisboard.ime.ImePreferenceModel
 import java.io.BufferedReader
 import java.io.IOException
 import java.io.InputStreamReader
@@ -34,9 +34,9 @@ import org.florisboard.lib.android.systemService
 
 @Suppress("MemberVisibilityCanBePrivate")
 object Devtools {
-    fun generateDebugLog(context: Context, prefs: FlorisPreferenceModel? = null, includeLogcat: Boolean = false): String {
+    fun generateDebugLog(context: Context, imePrefs: ImePreferenceModel? = null, includeLogcat: Boolean = false): String {
         return buildString {
-            append(generateDebugLogHeader(context, prefs))
+            append(generateDebugLogHeader(context, imePrefs))
             if (includeLogcat) {
                 appendLine()
                 append(generateLogcatDump())
@@ -44,14 +44,14 @@ object Devtools {
         }
     }
 
-    fun generateDebugLogHeader(context: Context, prefs: FlorisPreferenceModel? = null): String {
+    fun generateDebugLogHeader(context: Context, imePrefs: ImePreferenceModel? = null): String {
         return buildString {
             append(generateSystemInfoLog(context))
             appendLine()
             append(generateAppInfoLog(context))
-            if (prefs != null) {
+            if (imePrefs != null) {
                 appendLine()
-                append(generateFeatureConfigLog(prefs))
+                append(generateFeatureConfigLog(imePrefs))
             }
             appendLine()
             append(generateExtensionConfigLog(context))
@@ -60,13 +60,13 @@ object Devtools {
         }
     }
 
-    fun generateDebugLogForGithub(context: Context, prefs: FlorisPreferenceModel? = null, includeLogcat: Boolean = false): String {
+    fun generateDebugLogForGithub(context: Context, imePrefs: ImePreferenceModel? = null, includeLogcat: Boolean = false): String {
         return buildString {
             appendLine("<details>")
             appendLine("<summary>Detailed info (Debug log header)</summary>")
             appendLine()
             appendLine("```")
-            append(generateDebugLogHeader(context, prefs))
+            append(generateDebugLogHeader(context, imePrefs))
             appendLine()
             appendLine("```")
             appendLine("</details>")
@@ -112,14 +112,14 @@ object Devtools {
         }
     }
 
-    fun generateFeatureConfigLog(prefs: FlorisPreferenceModel, withTitle: Boolean = true): String {
+    fun generateFeatureConfigLog(imePrefs: ImePreferenceModel, withTitle: Boolean = true): String {
         return buildString {
             if (withTitle) appendLine("======= FEATURE CONFIG =======")
-            append("Smartbar enabled            : ").appendLine(prefs.smartbar.enabled.get())
-            append("Suggestions enabled         : ").appendLine(prefs.suggestion.enabled.get())
-            append("Inline autofill enabled     : ").appendLine(prefs.suggestion.api30InlineSuggestionsEnabled.get())
-            append("Glide enabled               : ").appendLine(prefs.glide.enabled.get())
-            append("Internal clipboard enabled  : ").appendLine(prefs.clipboard.useInternalClipboard.get())
+            append("Smartbar enabled            : ").appendLine(imePrefs.smartbar.enabled.get())
+            append("Suggestions enabled         : ").appendLine(imePrefs.suggestion.enabled.get())
+            append("Inline autofill enabled     : ").appendLine(imePrefs.suggestion.api30InlineSuggestionsEnabled.get())
+            append("Glide enabled               : ").appendLine(imePrefs.glide.enabled.get())
+            append("Internal clipboard enabled  : ").appendLine(imePrefs.clipboard.useInternalClipboard.get())
         }
     }
 

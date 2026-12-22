@@ -30,23 +30,23 @@ import android.widget.Toolbar
 import androidx.activity.ComponentActivity
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import org.florisboard.lib.android.stringRes
 import dev.patrickgold.florisboard.lib.devtools.Devtools
+import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.devtools.LogTopic
 import org.florisboard.ime.devtools.flogWarning
 import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KProperty
 
-private class SafePreferenceInstanceWrapper : ReadOnlyProperty<Any?, FlorisPreferenceModel?> {
+private class SafePreferenceInstanceWrapper : ReadOnlyProperty<Any?, ImePreferenceModel?> {
     val cachedPreferenceModel = try {
-        FlorisPreferenceStore
+        ImePreferenceStore
     } catch (_: Throwable) {
         null
     }
 
-    override fun getValue(thisRef: Any?, property: KProperty<*>): FlorisPreferenceModel? {
+    override fun getValue(thisRef: Any?, property: KProperty<*>): ImePreferenceModel? {
         return cachedPreferenceModel?.getValue(thisRef, property)
     }
 }
@@ -54,7 +54,7 @@ private class SafePreferenceInstanceWrapper : ReadOnlyProperty<Any?, FlorisPrefe
 class CrashDialogActivity : ComponentActivity() {
     private var stacktraces: List<CrashUtility.Stacktrace> = listOf()
     private var errorReport: StringBuilder = StringBuilder()
-    private val prefs by SafePreferenceInstanceWrapper()
+    private val imePrefs by SafePreferenceInstanceWrapper()
 
     private val stacktrace by lazy { findViewById<TextView>(R.id.stacktrace) }
     private val reportInstructions by lazy { findViewById<TextView>(R.id.report_instructions) }
@@ -92,7 +92,7 @@ class CrashDialogActivity : ComponentActivity() {
             appendLine("#### Attached logs and stacktrace files")
             appendCollapsibleSection(
                 summary = "Detailed info (Debug log header)",
-                details = Devtools.generateDebugLog(this@CrashDialogActivity, prefs, includeLogcat = false),
+                details = Devtools.generateDebugLog(this@CrashDialogActivity, imePrefs, includeLogcat = false),
             )
             appendLine()
             if (stacktraces.isNotEmpty()) {

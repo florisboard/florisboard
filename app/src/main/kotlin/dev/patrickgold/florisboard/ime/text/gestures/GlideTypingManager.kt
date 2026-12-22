@@ -17,17 +17,12 @@
 package dev.patrickgold.florisboard.ime.text.gestures
 
 import android.content.Context
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
-import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
 import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.florisboard.subtypeManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlin.math.min
+import org.florisboard.ime.ImePreferenceStore
 
 /**
  * Handles the [GlideTypingClassifier]. Basically responsible for linking [GlideTypingGesture.Detector]
@@ -38,7 +33,7 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
         private const val MAX_SUGGESTION_COUNT = 8
     }
 
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val nlpManager by context.nlpManager()
     private val subtypeManager by context.subtypeManager()
 
@@ -62,7 +57,7 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
         //this.glideTypingClassifier.addGesturePoint(normalized)
 
         val time = System.currentTimeMillis()
-        if (prefs.glide.showPreview.get() && time - lastTime > prefs.glide.previewRefreshDelay.get()) {
+        if (imePrefs.glide.showPreview.get() && time - lastTime > imePrefs.glide.previewRefreshDelay.get()) {
             updateSuggestionsAsync(1, false) {}
             lastTime = time
         }

@@ -39,7 +39,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
@@ -48,6 +47,7 @@ import dev.patrickgold.florisboard.inferFlorisApplication
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.snygg.SnyggMissingSchemaException
@@ -59,16 +59,16 @@ private val DateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH-mm-ss", FlorisLocale.
 
 @Composable
 fun DevtoolsOverlay(modifier: Modifier = Modifier) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val context = LocalContext.current
     val appContext = context.inferFlorisApplication()
     val themeController = LocalThemeController.current
 
-    val devtoolsEnabled by prefs.devtools.enabled.collectAsState()
-    val showPrimaryClip by prefs.devtools.showPrimaryClip.collectAsState()
-    val showInputStateOverlay by prefs.devtools.showInputStateOverlay.collectAsState()
-    val showSpellingOverlay by prefs.devtools.showSpellingOverlay.collectAsState()
-    val showInlineAutofillOverlay by prefs.devtools.showInlineAutofillOverlay.collectAsState()
+    val devtoolsEnabled by imePrefs.devtools.enabled.collectAsState()
+    val showPrimaryClip by imePrefs.devtools.showPrimaryClip.collectAsState()
+    val showInputStateOverlay by imePrefs.devtools.showInputStateOverlay.collectAsState()
+    val showSpellingOverlay by imePrefs.devtools.showSpellingOverlay.collectAsState()
+    val showInlineAutofillOverlay by imePrefs.devtools.showInlineAutofillOverlay.collectAsState()
     val prefsLoaded by appContext.preferenceStoreLoaded.collectAsState()
 
     val theme by themeController.effectiveTheme.collectAsState()

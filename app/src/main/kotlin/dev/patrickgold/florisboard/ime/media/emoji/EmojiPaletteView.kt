@@ -83,12 +83,12 @@ import androidx.compose.ui.window.Popup
 import androidx.emoji2.text.EmojiCompat
 import androidx.emoji2.widget.EmojiTextView
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.editor.emojiCompatMetadataVersion
 import org.florisboard.ime.editor.emojiCompatReplaceAll
 import org.florisboard.ime.keyboard3.interaction.InteractionKind
@@ -96,6 +96,7 @@ import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.showShortToast
 import org.florisboard.ime.media.emoji.Emoji
 import org.florisboard.ime.media.emoji.EmojiCategory
+import org.florisboard.ime.media.emoji.EmojiHistoryHelper
 import org.florisboard.ime.media.emoji.EmojiSet
 import org.florisboard.ime.media.emoji.EmojiSkinTone
 import org.florisboard.lib.android.AndroidKeyguardManager
@@ -139,7 +140,7 @@ fun EmojiPaletteView(
     fullEmojiMappings: EmojiData,
     modifier: Modifier = Modifier,
 ) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val context = LocalContext.current
     val imeController = LocalImeController.current
 
@@ -167,8 +168,8 @@ fun EmojiPaletteView(
 
     val deviceLocked = androidKeyguardManager.let { it.isDeviceLocked || it.isKeyguardLocked }
 
-    val preferredSkinTone by prefs.emoji.preferredSkinTone.collectAsState()
-    val emojiHistoryEnabled by prefs.emoji.historyEnabled.collectAsState()
+    val preferredSkinTone by imePrefs.emoji.preferredSkinTone.collectAsState()
+    val emojiHistoryEnabled by imePrefs.emoji.historyEnabled.collectAsState()
 
     var activeCategory by remember(emojiHistoryEnabled) {
         if (emojiHistoryEnabled) {
@@ -205,7 +206,7 @@ fun EmojiPaletteView(
                     imeController.updateState {
                         emitText(emoji.value.asK3String())
                     }
-                    EmojiHistoryHelper.markEmojiUsed(prefs, emoji)
+                    EmojiHistoryHelper.markEmojiUsed(imePrefs, emoji)
                 }
             },
             onHistoryAction = {
@@ -322,7 +323,7 @@ fun EmojiPaletteView(
                 // Purposely using remember here to prevent recomposition, as this would cause rapid
                 // emoji changes for the user when in recently used category.
                 remember(recentlyUsedVersion) {
-                    val data = prefs.emoji.historyData.get()
+                    val data = imePrefs.emoji.historyData.get()
                     EmojiMappingForView(
                         pinned = data.pinned.map { EmojiSet(listOf(it)) },
                         recent = data.recent.map { EmojiSet(listOf(it)) },
@@ -542,12 +543,12 @@ private fun EmojiHistoryPopup(
     onHistoryAction: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val scope = rememberCoroutineScope()
     val emojiKeyHeight = FlorisImeSizing.smartbarHeight
     val interactionController = LocalInteractionController.current
-    val pinnedUS by prefs.emoji.historyPinnedUpdateStrategy.collectAsState()
-    val recentUS by prefs.emoji.historyRecentUpdateStrategy.collectAsState()
+    val pinnedUS by imePrefs.emoji.historyPinnedUpdateStrategy.collectAsState()
+    val recentUS by imePrefs.emoji.historyRecentUpdateStrategy.collectAsState()
     val showMoveLeft = isCurrentlyPinned && !pinnedUS.isAutomatic || !recentUS.isAutomatic
     val showMoveRight = isCurrentlyPinned && !pinnedUS.isAutomatic || !recentUS.isAutomatic
 
@@ -593,14 +594,14 @@ private fun EmojiHistoryPopup(
                     Action(
                         icon = Icons.Outlined.PushPin,
                         action = {
-                            EmojiHistoryHelper.unpinEmoji(prefs, emoji)
+                            EmojiHistoryHelper.unpinEmoji(imePrefs, emoji)
                         },
                     )
                 } else {
                     Action(
                         icon = Icons.Outlined.PushPin,
                         action = {
-                            EmojiHistoryHelper.pinEmoji(prefs, emoji)
+                            EmojiHistoryHelper.pinEmoji(imePrefs, emoji)
                         },
                     )
                 }
@@ -608,7 +609,7 @@ private fun EmojiHistoryPopup(
                     Action(
                         icon = Icons.AutoMirrored.Default.KeyboardArrowLeft,
                         action = {
-                            EmojiHistoryHelper.moveEmoji(prefs, emoji, -1)
+                            EmojiHistoryHelper.moveEmoji(imePrefs, emoji, -1)
                         },
                     )
                 }
@@ -616,7 +617,7 @@ private fun EmojiHistoryPopup(
                     Action(
                         icon = Icons.AutoMirrored.Default.KeyboardArrowRight,
                         action = {
-                            EmojiHistoryHelper.moveEmoji(prefs, emoji, 1)
+                            EmojiHistoryHelper.moveEmoji(imePrefs, emoji, 1)
                         },
                     )
                 }
@@ -624,7 +625,7 @@ private fun EmojiHistoryPopup(
                 Action(
                     icon = Icons.Outlined.Delete,
                     action = {
-                        EmojiHistoryHelper.removeEmoji(prefs, emoji)
+                        EmojiHistoryHelper.removeEmoji(imePrefs, emoji)
                         interactionController.showShortToast(
                             actionMsg,
                             "emoji" to emoji.value,

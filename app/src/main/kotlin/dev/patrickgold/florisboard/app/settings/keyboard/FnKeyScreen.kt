@@ -49,7 +49,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.window.DialogProperties
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.SpotlightSwitchPreference
@@ -63,6 +62,7 @@ import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import dev.patrickgold.jetpref.material.ui.JetPrefDropdown
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.ime.keyboard3.ImeIcons
 import org.florisboard.ime.keyboard3.touch.FnKeyAction
@@ -78,15 +78,15 @@ private const val ACTION_HEADLINE = "@fl:action/"
 
 @Composable
 fun FnKeyScreen() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val scope = rememberCoroutineScope()
 
     val imeController = LocalImeController.current
     val imeState by imeController.activeState.collectAsState()
     val model by remember { derivedStateOf { imeState.model } }
 
-    val fnKeyEnabled by prefs.keyboard.fnKeyEnabled.collectAsState()
-    val fnKeyArrangement by prefs.keyboard.fnKeyArrangement.collectAsState()
+    val fnKeyEnabled by imePrefs.keyboard.fnKeyEnabled.collectAsState()
+    val fnKeyArrangement by imePrefs.keyboard.fnKeyArrangement.collectAsState()
     val resetBtnEnabled by remember {
         val def = TouchModelOptions.Default
         derivedStateOf {
@@ -118,7 +118,7 @@ fun FnKeyScreen() {
             )
 
             SpotlightSwitchPreference(
-                prefs.keyboard.fnKeyEnabled,
+                imePrefs.keyboard.fnKeyEnabled,
                 title = stringRes(R.string.settings__fn_key__spotlight_switch_text),
             )
 
@@ -142,7 +142,7 @@ fun FnKeyScreen() {
                             val newArrangement = fnKeyArrangement.copy(
                                 simpleAction = newAction,
                             )
-                            prefs.keyboard.fnKeyArrangement.set(newArrangement)
+                            imePrefs.keyboard.fnKeyArrangement.set(newArrangement)
                             showSimpleActionEditor = false
                         }
                     },
@@ -177,7 +177,7 @@ fun FnKeyScreen() {
                                                     add(index - 1, action)
                                                 },
                                             )
-                                            prefs.keyboard.fnKeyArrangement.set(newArrangement)
+                                            imePrefs.keyboard.fnKeyArrangement.set(newArrangement)
                                         }
                                     },
                                     icon = Icons.Default.KeyboardArrowUp,
@@ -195,7 +195,7 @@ fun FnKeyScreen() {
                                                     add(index + 1, action)
                                                 },
                                             )
-                                            prefs.keyboard.fnKeyArrangement.set(newArrangement)
+                                            imePrefs.keyboard.fnKeyArrangement.set(newArrangement)
                                         }
                                     },
                                     icon = Icons.Default.KeyboardArrowDown,
@@ -227,7 +227,7 @@ fun FnKeyScreen() {
                                     add(newAction)
                                 }
                             )
-                            prefs.keyboard.fnKeyArrangement.set(newArrangement)
+                            imePrefs.keyboard.fnKeyArrangement.set(newArrangement)
                             showAddActionDialog = false
                         }
                     },
@@ -250,7 +250,7 @@ fun FnKeyScreen() {
                                     }
                                 }
                             )
-                            prefs.keyboard.fnKeyArrangement.set(newArrangement)
+                            imePrefs.keyboard.fnKeyArrangement.set(newArrangement)
                             showEditActionDialog = null
                         }
                     },
@@ -265,7 +265,7 @@ fun FnKeyScreen() {
                                     }
                                 }
                             )
-                            prefs.keyboard.fnKeyArrangement.set(newArrangement)
+                            imePrefs.keyboard.fnKeyArrangement.set(newArrangement)
                             showEditActionDialog = null
                         }
                     },
@@ -284,8 +284,8 @@ fun FnKeyScreen() {
                     ),
                     onConfirm = {
                         scope.launch {
-                            prefs.keyboard.fnKeyEnabled.reset()
-                            prefs.keyboard.fnKeyArrangement.reset()
+                            imePrefs.keyboard.fnKeyEnabled.reset()
+                            imePrefs.keyboard.fnKeyArrangement.reset()
                             resetRequested = false
                         }
                     },

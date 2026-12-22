@@ -30,11 +30,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.snygg.ui.SnyggBox
@@ -43,10 +43,10 @@ import org.florisboard.lib.snygg.ui.SnyggText
 
 @Composable
 fun QuickActionsOverflowPanel() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val imeController = LocalImeController.current
 
-    val actionArrangement by prefs.smartbar.actionArrangement.collectAsState()
+    val actionArrangement by imePrefs.smartbar.actionArrangement.collectAsState()
 
     val dynamicActions = actionArrangement.dynamicActions
     val smartbarVisibleDynamicActionsCount by imeController.activeSmartbarVisibleDynamicActionsCount.collectAsState()

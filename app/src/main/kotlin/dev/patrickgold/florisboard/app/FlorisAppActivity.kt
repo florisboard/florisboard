@@ -56,6 +56,7 @@ import dev.patrickgold.florisboard.app.components.rememberPreviewFieldController
 import dev.patrickgold.florisboard.lib.util.AppVersionUtils
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.ProvideDefaultDialogPrefStrings
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.io.LocalStorageController
@@ -88,7 +89,8 @@ val LocalNavController = staticCompositionLocalOf<NavController> {
 }
 
 class FlorisAppActivity : ComponentActivity() {
-    private val prefs by FlorisPreferenceStore
+    private val appPrefs by AppPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val noBackupPrefs by NoBackupPreferenceStore
     private val appContext = inferFlorisApplication()
     private var appTheme by mutableStateOf(AppTheme.AUTO)
@@ -104,17 +106,17 @@ class FlorisAppActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        prefs.other.settingsTheme.asFlow().collectIn(lifecycleScope) {
+        appPrefs.settings.theme.asFlow().collectIn(lifecycleScope) {
             appTheme = it
         }
-        prefs.other.settingsLanguage.asFlow().collectIn(lifecycleScope) {
+        appPrefs.settings.language.asFlow().collectIn(lifecycleScope) {
             val config = Configuration(resources.configuration)
             val locale = if (it == "auto") FlorisLocale.default() else FlorisLocale.fromTag(it)
             config.setLocale(locale.base)
             resourcesContext = createConfigurationContext(config)
         }
         if (AndroidVersion.ATMOST_API28_P) {
-            prefs.other.showAppIcon.asFlow().collectIn(lifecycleScope) {
+            appPrefs.settings.showAppIcon.asFlow().collectIn(lifecycleScope) {
                 showAppIcon = it
             }
         }
@@ -180,7 +182,7 @@ class FlorisAppActivity : ComponentActivity() {
 
     @Composable
     private fun AppContent() {
-        val interactionController = rememberAndroidInteractionController(prefs)
+        val interactionController = rememberAndroidInteractionController(imePrefs)
         val navController = rememberNavController()
         val previewFieldController = rememberPreviewFieldController()
 

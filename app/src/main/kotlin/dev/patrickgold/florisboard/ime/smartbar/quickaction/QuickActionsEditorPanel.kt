@@ -49,11 +49,11 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import kotlinx.coroutines.runBlocking
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.ime.smartbar.quickaction.QuickAction
 import org.florisboard.ime.smartbar.quickaction.QuickActionArrangement
@@ -72,11 +72,11 @@ private val DragMarkerAction = QuickAction.InsertK3Descriptor(ImeActions.NoopDra
 
 @Composable
 fun QuickActionsEditorPanel() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val imeController = LocalImeController.current
 
     // We get the current arrangement once and do not observe on purpose
-    val actionArrangement = remember { prefs.smartbar.actionArrangement.get() }
+    val actionArrangement = remember { imePrefs.smartbar.actionArrangement.get() }
     var stickyAction by remember(actionArrangement) {
         mutableStateOf(actionArrangement.stickyAction ?: NoopAction)
     }
@@ -233,7 +233,7 @@ fun QuickActionsEditorPanel() {
                 hiddenActions.filter { it != NoopAction && it != DragMarkerAction },
             )
             runBlocking {
-                prefs.smartbar.actionArrangement.set(newActionArrangement)
+                imePrefs.smartbar.actionArrangement.set(newActionArrangement)
                 imeController.updateState {
                     state = state.copy(
                         flags = state.flags

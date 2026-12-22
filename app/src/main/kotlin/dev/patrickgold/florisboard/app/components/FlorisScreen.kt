@@ -48,11 +48,11 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.jetpref.datastore.ui.PreferenceLayout
 import dev.patrickgold.jetpref.datastore.ui.PreferenceUiContent
+import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.florisVerticalScroll
 
@@ -136,7 +136,7 @@ fun FlorisScreen(builder: @Composable FlorisScreenScope.() -> Unit) {
 
 typealias FlorisScreenActions = @Composable RowScope.() -> Unit
 typealias FlorisScreenBottomBar = @Composable () -> Unit
-typealias FlorisScreenContent = PreferenceUiContent<FlorisPreferenceModel>
+typealias FlorisScreenContent = PreferenceUiContent<ImePreferenceModel>
 typealias FlorisScreenFab = @Composable () -> Unit
 typealias FlorisScreenNavigationIcon = @Composable () -> Unit
 
@@ -234,7 +234,7 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
                 Modifier
             }
             PreferenceLayout(
-                FlorisPreferenceStore,
+                ImePreferenceStore,
                 modifier = Modifier
                     .padding(innerPadding)
                     .fillMaxWidth()

@@ -47,12 +47,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.delay
+import org.florisboard.ime.ImePreferenceStore
+import org.florisboard.ime.window.ImeWindowController
 import org.florisboard.ime.window.ImeWindowResizeHandle
 import org.florisboard.ime.window.ImeWindowSpec
 import org.florisboard.lib.compose.conditional
@@ -69,7 +70,7 @@ private fun ImeWindowResizeHandle(
     alphaState: State<Float>,
 ) {
     val windowController = LocalWindowController.current
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
 
     val currentAlpha by alphaState
 
@@ -79,7 +80,7 @@ private fun ImeWindowResizeHandle(
     val thickness = windowSpec.constraints.resizeHandleDrawThickness
     val cornerRadius = windowSpec.constraints.resizeHandleDrawCornerRadius
 
-    val showWindowResizeHandleBoundaries by prefs.devtools.showWindowResizeHandleBoundaries.collectAsState()
+    val showWindowResizeHandleBoundaries by imePrefs.devtools.showWindowResizeHandleBoundaries.collectAsState()
 
     val attributes = remember(windowConfig.mode) {
         mapOf(

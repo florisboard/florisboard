@@ -26,8 +26,8 @@ import android.content.res.Configuration
 import android.os.Handler
 import android.util.Log
 import androidx.core.os.UserManagerCompat
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.app.AppPreferenceModel
+import dev.patrickgold.florisboard.app.AppPreferenceStore
 import dev.patrickgold.florisboard.app.NoBackupPreferenceModel
 import dev.patrickgold.florisboard.app.NoBackupPreferenceStore
 import dev.patrickgold.florisboard.ime.clipboard.AndroidClipboardController
@@ -45,6 +45,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.devtools.Flog
 import org.florisboard.ime.devtools.LogTopic
 import org.florisboard.ime.devtools.flogError
@@ -137,9 +139,10 @@ class FlorisApplication : Application() {
     fun init() {
         cacheDir?.deleteContentsRecursively()
         scope.launch {
-            val resultAppPrefs = FlorisPreferenceStore.initAndroid(
+            // TODO we need to duplicate the old pref file if exists to the new files here to allow migration!
+            val resultAppPrefs = AppPreferenceStore.initAndroid(
                 context = this@FlorisApplication,
-                datastoreName = FlorisPreferenceModel.NAME,
+                datastoreName = AppPreferenceModel.NAME,
             )
             Log.i("PREFS", resultAppPrefs.toString())
             val resultNoBackupPrefs = NoBackupPreferenceStore.initAndroid(
@@ -147,6 +150,11 @@ class FlorisApplication : Application() {
                 datastoreName = NoBackupPreferenceModel.NAME,
             )
             Log.i("PREFS", resultNoBackupPrefs.toString())
+            val resultImePrefs = ImePreferenceStore.initAndroid(
+                context = this@FlorisApplication,
+                datastoreName = ImePreferenceModel.NAME,
+            )
+            Log.i("PREFS", resultImePrefs.toString())
             preferenceStoreLoaded.value = true
         }
         clipboardController.initializeForContext(this)

@@ -85,8 +85,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.apptheme.SegmentedListColumnVerticalPadding
@@ -105,6 +103,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import okio.IOException
+import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.backup.BackupArchiveFilter
 import org.florisboard.ime.backup.BackupArchiveMetadata
 import org.florisboard.ime.backup.BackupDefaults
@@ -245,11 +245,11 @@ fun RestoreScreen(isSetup: Boolean) {
         if (state.filter.inclPrefs) {
             val prefRef = state.backupDirRef
                 .subRef(AndroidAppDataStorage.JETPREF_DIR_NAME)
-                .subRef("${FlorisPreferenceModel.NAME}.${AndroidAppDataStorage.JETPREF_FILE_EXT}")
+                .subRef("${ImePreferenceModel.NAME}.${AndroidAppDataStorage.JETPREF_FILE_EXT}")
             if (storage.exists(prefRef)) {
                 val (prefPath = path) = storage.resolve(prefRef)
                 val fileBasedStorage = FileBasedStorage(prefPath.toString())
-                FlorisPreferenceStore.import(state.importStrategy, fileBasedStorage).getOrThrow()
+                ImePreferenceStore.import(state.importStrategy, fileBasedStorage).getOrThrow()
             }
         }
 

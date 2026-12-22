@@ -14,15 +14,12 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
-import android.content.res.Configuration
-import android.inputmethodservice.InputMethodService
 import androidx.compose.ui.unit.height
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.width
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -32,12 +29,7 @@ import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.florisboard.ime.window.ImeInsets
-import org.florisboard.ime.window.ImeWindowConfig
-import org.florisboard.ime.window.ImeWindowConstraints
-import org.florisboard.ime.window.ImeWindowMode
-import org.florisboard.ime.window.ImeWindowProps
-import org.florisboard.ime.window.ImeWindowSpec
+import org.florisboard.ime.ImePreferenceModel
 import org.florisboard.lib.kotlin.collectIn
 
 /**
@@ -47,12 +39,12 @@ import org.florisboard.lib.kotlin.collectIn
  * This class is designed so it does not contain any references to Android framework classes, allowing it
  * and its inner classes to be unit tested on JVM desktop.
  *
- * @property prefs The preference data store from which the window config is read from / where the window
+ * @property imePrefs The preference data store from which the window config is read from / where the window
  *  config is written to.
  * @property scope The coroutine scope in which suspending operations and flow collection should run in.
  */
 class ImeWindowController(
-    private val prefs: FlorisPreferenceModel,
+    private val imePrefs: ImePreferenceModel,
     val scope: CoroutineScope,
 ) {
     /**
@@ -112,7 +104,7 @@ class ImeWindowController(
     init {
         combine(
             activeRootInsets,
-            prefs.keyboard.windowConfig.asFlow(),
+            imePrefs.keyboard.windowConfig.asFlow(),
         ) { rootInsets, windowConfigByType ->
             val typeGuess = rootInsets.formFactor.typeGuess
             windowConfigByType[typeGuess] ?: ImeWindowConfig.Default
@@ -122,10 +114,10 @@ class ImeWindowController(
 
         val userPreferredOptions = combine(
             activeRootInsets,
-            prefs.keyboard.keySpacingHorizontal.asFlow(),
-            prefs.keyboard.keySpacingVertical.asFlow(),
-            prefs.keyboard.fontSizeMultiplierPortrait.asFlow(),
-            prefs.keyboard.fontSizeMultiplierLandscape.asFlow(),
+            imePrefs.keyboard.keySpacingHorizontal.asFlow(),
+            imePrefs.keyboard.keySpacingVertical.asFlow(),
+            imePrefs.keyboard.fontSizeMultiplierPortrait.asFlow(),
+            imePrefs.keyboard.fontSizeMultiplierLandscape.asFlow(),
         ) { rootInsets, keySpacingFactorH, keySpacingFactorV, multiplierP, multiplierL ->
             // TODO: this should adhere to form factor
             // TODO: font scale needs a rework anyways, change this in font scale rework PR!
@@ -183,75 +175,10 @@ class ImeWindowController(
             // not bullet-proof sync, but good enough considering this is only triggered by tap actions
             updateConfigMutex.withLock {
                 val newWindowConfig = activeWindowConfig.updateAndGet(function)
-                val byType = prefs.keyboard.windowConfig.get()
-                prefs.keyboard.windowConfig.set(byType.plus(typeGuess to newWindowConfig))
+                val byType = imePrefs.keyboard.windowConfig.get()
+                imePrefs.keyboard.windowConfig.set(byType.plus(typeGuess to newWindowConfig))
             }
         }
-    }
-
-    /**
-     * Called by the accompanying IME service class to request the current window insets.
-     *
-     * The window controller will honor the request for computation only if it knows where the window is
-     * located within the root window. If unknown, no response will be given.
-     *
-     * The response's touchable insets mode will always be [InputMethodService.Insets.TOUCHABLE_INSETS_REGION],
-     * even if the touchable area needs to be fullscreen, or matches the visible/content top. This is due to a
-     * bug that affects other modes, where no touch input is propagated to the root window in some cases.
-     *
-     * If the current window spec is of floating mode, the reported visible/content bounds will be empty. This
-     * causes the underlying application to not resize at all when the floating window is shown.
-     *
-     * @param outInsets The out insets to write the response into.
-     * @param isFullscreenInputRequired Flag indicating if, despite the current window config not requiring
-     *  it, a fullscreen touch area should be reported back. This can be used e.g. for bottom sheets that
-     *  cover a good portion of the screen, or other overlays requiring touch interaction.
-     */
-    fun onComputeInsets(
-        outInsets: InputMethodService.Insets,
-        isFullscreenInputRequired: Boolean,
-    ) {
-        val rootInsets = activeRootInsets.value
-        val windowInsets = activeWindowInsets.value ?: return
-        val rootBounds = rootInsets.boundsPx
-        val windowBounds = windowInsets.boundsPx
-        val windowSpec = activeWindowSpec.value
-        val editorState = editor.state.value
-
-        when (windowSpec) {
-            is ImeWindowSpec.Fixed -> {
-                outInsets.contentTopInsets = windowBounds.top
-                outInsets.visibleTopInsets = windowBounds.top
-            }
-            is ImeWindowSpec.Floating -> {
-                outInsets.contentTopInsets = rootBounds.bottom
-                outInsets.visibleTopInsets = rootBounds.bottom
-            }
-        }
-        when {
-            isFullscreenInputRequired || editorState.isEnabled -> {
-                outInsets.touchableRegion.set(
-                    rootBounds.left,
-                    rootBounds.top,
-                    rootBounds.right,
-                    rootBounds.bottom,
-                )
-            }
-            else -> {
-                outInsets.touchableRegion.set(
-                    windowBounds.left,
-                    windowBounds.top,
-                    windowBounds.right,
-                    windowBounds.bottom,
-                )
-            }
-        }
-        outInsets.touchableInsets = InputMethodService.Insets.TOUCHABLE_INSETS_REGION
-    }
-
-    fun onConfigurationChanged(@Suppress("UNUSED_PARAMETER") newConfig: Configuration) {
-        // As of writing newConfig is unused, but kept for forward-compatibility.
-        editor.disable()
     }
 
     fun onWindowShown(): Boolean {

@@ -32,7 +32,7 @@ fun LanguagePackManagerScreen(action: LanguagePackManagerScreenAction?) {} /*= F
         else -> error("LanguagePack manager screen action must not be null")
     })
 
-    val prefs by FlorisPreferenceStore
+    val prefs by ImePreferenceStore
     val navController = LocalNavController.current
     val context = LocalContext.current
     val extensionManager by context.extensionManager()

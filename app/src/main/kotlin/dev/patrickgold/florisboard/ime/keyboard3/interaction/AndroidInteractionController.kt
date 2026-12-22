@@ -28,7 +28,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +37,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
+import org.florisboard.ime.ImePreferenceModel
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.ime.keyboard3.interaction.InteractionController
 import org.florisboard.ime.keyboard3.interaction.InteractionFeedbackOptions
@@ -55,17 +55,17 @@ private class AndroidInteractionController(
     val composeView: WeakReference<View>,
     val audioManager: WeakReference<AudioManager>,
     scope: CoroutineScope,
-    prefs: FlorisPreferenceModel,
+    imePrefs: ImePreferenceModel,
     systemTimingOptionsFlow: StateFlow<InteractionTimingOptions>,
 ) : InteractionController {
     override val activeSystemTimingOptions: StateFlow<InteractionTimingOptions> = systemTimingOptionsFlow
 
     override val activeTimingOptions = combine(
         activeSystemTimingOptions,
-        prefs.keyboard.longPressTimeoutUseSystem.asFlow(),
-        prefs.keyboard.longPressTimeout.asFlow(),
-        prefs.keyboard.multiTapTimeoutUseSystem.asFlow(),
-        prefs.keyboard.multiTapTimeout.asFlow(),
+        imePrefs.keyboard.longPressTimeoutUseSystem.asFlow(),
+        imePrefs.keyboard.longPressTimeout.asFlow(),
+        imePrefs.keyboard.multiTapTimeoutUseSystem.asFlow(),
+        imePrefs.keyboard.multiTapTimeout.asFlow(),
     ) { system, longPressTimeoutUseSystem, longPressTimeout, multiTapTimeOutUseSystem, multiTapTimeout ->
         InteractionTimingOptions(
             keyRepeatTimeout = system.keyRepeatTimeout,
@@ -85,22 +85,22 @@ private class AndroidInteractionController(
 
     override val activeFeedbackOptions = combine<Any, InteractionFeedbackOptions>(
         // Audio
-        prefs.inputFeedback.audioEnabled.asFlow(),
-        prefs.inputFeedback.audioVolume.asFlow(),
-        prefs.inputFeedback.audioFeatKeyPress.asFlow(),
-        prefs.inputFeedback.audioFeatKeyPress.asFlow(), // TODO should be release
-        prefs.inputFeedback.audioFeatKeyRepeatedAction.asFlow(),
-        prefs.inputFeedback.audioFeatKeyLongPress.asFlow(),
-        prefs.inputFeedback.audioFeatGestureSwipe.asFlow(),
-        prefs.inputFeedback.audioFeatGestureMovingSwipe.asFlow(),
+        imePrefs.inputFeedback.audioEnabled.asFlow(),
+        imePrefs.inputFeedback.audioVolume.asFlow(),
+        imePrefs.inputFeedback.audioFeatKeyPress.asFlow(),
+        imePrefs.inputFeedback.audioFeatKeyPress.asFlow(), // TODO should be release
+        imePrefs.inputFeedback.audioFeatKeyRepeatedAction.asFlow(),
+        imePrefs.inputFeedback.audioFeatKeyLongPress.asFlow(),
+        imePrefs.inputFeedback.audioFeatGestureSwipe.asFlow(),
+        imePrefs.inputFeedback.audioFeatGestureMovingSwipe.asFlow(),
         // Haptic
-        prefs.inputFeedback.hapticEnabled.asFlow(),
-        prefs.inputFeedback.hapticFeatKeyPress.asFlow(),
-        prefs.inputFeedback.hapticFeatKeyPress.asFlow(), // TODO should be release
-        prefs.inputFeedback.hapticFeatKeyRepeatedAction.asFlow(),
-        prefs.inputFeedback.hapticFeatKeyLongPress.asFlow(),
-        prefs.inputFeedback.hapticFeatGestureSwipe.asFlow(),
-        prefs.inputFeedback.hapticFeatGestureMovingSwipe.asFlow(),
+        imePrefs.inputFeedback.hapticEnabled.asFlow(),
+        imePrefs.inputFeedback.hapticFeatKeyPress.asFlow(),
+        imePrefs.inputFeedback.hapticFeatKeyPress.asFlow(), // TODO should be release
+        imePrefs.inputFeedback.hapticFeatKeyRepeatedAction.asFlow(),
+        imePrefs.inputFeedback.hapticFeatKeyLongPress.asFlow(),
+        imePrefs.inputFeedback.hapticFeatGestureSwipe.asFlow(),
+        imePrefs.inputFeedback.hapticFeatGestureMovingSwipe.asFlow(),
     ) { values ->
         val audioEnabled = values[0] as Boolean
         val audioVolume = values[1] as Int
@@ -227,7 +227,7 @@ private class AndroidInteractionController(
 
 @Composable
 fun rememberAndroidInteractionController(
-    prefs: FlorisPreferenceModel,
+    imePrefs: ImePreferenceModel,
 ): InteractionController {
     val composeView = LocalView.current
     val context = LocalContext.current
@@ -246,7 +246,7 @@ fun rememberAndroidInteractionController(
             WeakReference(composeView),
             WeakReference(audioManager),
             scope,
-            prefs,
+            imePrefs,
             systemTimingOptionsFlow.asStateFlow(),
         )
     }

@@ -33,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyButton
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiData
@@ -41,6 +40,7 @@ import dev.patrickgold.florisboard.ime.media.emoji.EmojiPaletteView
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSearchLayout
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.lib.snygg.ui.SnyggButton
 import org.florisboard.lib.snygg.ui.SnyggColumn
@@ -53,7 +53,7 @@ import org.florisboard.lib.snygg.ui.SnyggText
 fun MediaInputLayout(
     modifier: Modifier = Modifier,
 ) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val context = LocalContext.current
 
     var emojiLayoutDataMap by remember { mutableStateOf(EmojiData.Fallback) }
@@ -88,7 +88,7 @@ fun MediaInputLayout(
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 // TODO no feature gate once emoji search PR is implemented!
-                val experimentalEmojiSearch by prefs.emoji.experimentalEmojiSearchEnabled.collectAsState()
+                val experimentalEmojiSearch by imePrefs.emoji.experimentalEmojiSearchEnabled.collectAsState()
                 if (experimentalEmojiSearch) {
                     SnyggButton(
                         modifier = Modifier

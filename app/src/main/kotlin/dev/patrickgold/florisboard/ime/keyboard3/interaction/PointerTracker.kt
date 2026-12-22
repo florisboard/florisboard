@@ -36,7 +36,6 @@ import androidx.compose.ui.util.fastCoerceAtLeast
 import androidx.compose.ui.util.fastCoerceIn
 import androidx.compose.ui.util.fastFold
 import androidx.compose.ui.util.fastForEach
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.ImeController
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.jetpref.datastore.model.collectAsState
@@ -55,6 +54,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.interaction.InteractionController
 import org.florisboard.ime.keyboard3.interaction.InteractionKind
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
@@ -443,12 +443,12 @@ class PointerTracker(
 fun rememberPointerTracker(
     touchKeyboard: TouchKeyboard,
 ): PointerTracker {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val density = LocalDensity.current
     val imeController = LocalImeController.current
     val interactionController = LocalInteractionController.current
 
-    val showSimplePopups by prefs.keyboard.popupEnabled.collectAsState()
+    val showSimplePopups by imePrefs.keyboard.popupEnabled.collectAsState()
     // TODO make configurable
     val peekDistanceSqMin = with(density) { 30.dp.toPx().pow(2) }
 

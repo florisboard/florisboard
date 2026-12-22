@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyboardBox
 import dev.patrickgold.florisboard.ime.smartbar.InlineSuggestionsStyleCache
@@ -37,6 +36,7 @@ import dev.patrickgold.florisboard.ime.smartbar.Smartbar
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionsOverflowPanel
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.smartbar.IncognitoDisplayMode
 import org.florisboard.lib.snygg.ui.SnyggIcon
 
@@ -44,7 +44,7 @@ import org.florisboard.lib.snygg.ui.SnyggIcon
 fun TextInputLayout(
     modifier: Modifier = Modifier,
 ) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val imeController = LocalImeController.current
 
     val imeState by imeController.activeState.collectAsState()
@@ -67,7 +67,7 @@ fun TextInputLayout(
             QuickActionsOverflowPanel()
         } else {
             Box {
-                val incognitoDisplayMode by prefs.keyboard.incognitoDisplayMode.collectAsState()
+                val incognitoDisplayMode by imePrefs.keyboard.incognitoDisplayMode.collectAsState()
                 val showIncognitoIcon = isIncognitoMode &&
                     incognitoDisplayMode == IncognitoDisplayMode.DISPLAY_BEHIND_KEYBOARD
                 if (showIncognitoIcon) {

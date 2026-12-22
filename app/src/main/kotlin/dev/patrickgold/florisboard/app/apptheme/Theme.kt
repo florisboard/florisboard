@@ -28,8 +28,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamiccolor.ColorSpec
+import dev.patrickgold.florisboard.app.AppPreferenceStore
 import dev.patrickgold.florisboard.app.AppTheme
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import org.florisboard.lib.snygg.color.neutralDynamicColorScheme
 import org.florisboard.lib.snygg.color.systemAccentOrDefault
@@ -38,8 +38,8 @@ import org.florisboard.lib.snygg.color.systemAccentOrDefault
 fun getColorScheme(
     theme: AppTheme,
 ): ColorScheme {
-    val prefs by FlorisPreferenceStore
-    val accentColor by prefs.other.accentColor.collectAsState()
+    val appPrefs by AppPreferenceStore
+    val accentColor by appPrefs.settings.accentColor.collectAsState()
     val seedColor = systemAccentOrDefault(accentColor)
     val isDark = theme.isDark || theme.isAuto && isSystemInDarkTheme()
     val isAmoled = theme.isAmoled && isDark

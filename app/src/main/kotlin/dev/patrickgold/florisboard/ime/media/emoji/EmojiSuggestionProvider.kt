@@ -17,13 +17,14 @@
 package dev.patrickgold.florisboard.ime.media.emoji
 
 import android.content.Context
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.nlp.EmojiSuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.SuggestionProvider
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import io.github.reactivecircus.cache4k.Cache
+import org.florisboard.ime.ImePreferenceStore
+import org.florisboard.ime.media.emoji.EmojiHistoryHelper
 import org.k3lp.runtime.K3Content
 
 /**
@@ -38,7 +39,7 @@ import org.k3lp.runtime.K3Content
 class EmojiSuggestionProvider(private val context: Context) : SuggestionProvider {
     override val providerId = "org.florisboard.nlp.providers.emoji"
 
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val lettersRegex = "^[A-Za-z]*$".toRegex()
 
     private val cachedEmojiMappings = Cache.Builder<FlorisLocale, EmojiDataBySkinTone>().build()
@@ -61,8 +62,8 @@ class EmojiSuggestionProvider(private val context: Context) : SuggestionProvider
         allowPossiblyOffensive: Boolean,
         isPrivateSession: Boolean
     ): List<SuggestionCandidate> {
-        val preferredSkinTone = prefs.emoji.preferredSkinTone.get()
-        val showName = prefs.emoji.suggestionCandidateShowName.get()
+        val preferredSkinTone = imePrefs.emoji.preferredSkinTone.get()
+        val showName = imePrefs.emoji.suggestionCandidateShowName.get()
         val query = content.compositionText?.let { validateInputQuery(it) } ?: return emptyList()
         val emojis = cachedEmojiMappings.get(subtype.primaryLocale)?.get(preferredSkinTone) ?: emptyList()
         return emojis.searchByInput(
@@ -79,11 +80,11 @@ class EmojiSuggestionProvider(private val context: Context) : SuggestionProvider
     }
 
     override suspend fun notifySuggestionAccepted(subtype: Subtype, candidate: SuggestionCandidate) {
-        val updateHistory = prefs.emoji.suggestionUpdateHistory.get()
+        val updateHistory = imePrefs.emoji.suggestionUpdateHistory.get()
         if (!updateHistory || candidate !is EmojiSuggestionCandidate) {
             return
         }
-        EmojiHistoryHelper.markEmojiUsed(prefs, candidate.emoji)
+        EmojiHistoryHelper.markEmojiUsed(imePrefs, candidate.emoji)
     }
 
     override suspend fun notifySuggestionReverted(subtype: Subtype, candidate: SuggestionCandidate) {
@@ -104,8 +105,8 @@ class EmojiSuggestionProvider(private val context: Context) : SuggestionProvider
      * Validates the user input query for emoji suggestions.
      */
     private fun validateInputQuery(composingText: CharSequence): String? {
-        val prefix = prefs.emoji.suggestionType.get().prefix
-        val queryMinLength = prefs.emoji.suggestionQueryMinLength.get() + prefix.length
+        val prefix = imePrefs.emoji.suggestionType.get().prefix
+        val queryMinLength = imePrefs.emoji.suggestionQueryMinLength.get() + prefix.length
         if (prefix.isNotEmpty() && !composingText.startsWith(prefix)) {
             return null
         }

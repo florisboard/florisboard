@@ -43,7 +43,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
@@ -62,6 +61,7 @@ import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialogDefaults
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.hint.FlickKeyHintPlacement
 import org.florisboard.ime.keyboard3.hint.LongPressKeyHintPlacement
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
@@ -76,7 +76,7 @@ import kotlin.time.Duration
 @OptIn(ExperimentalJetPrefDatastoreUi::class)
 @Composable
 fun KeyboardScreen() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val interactionController = LocalInteractionController.current
     val navController = LocalNavController.current
 
@@ -90,7 +90,7 @@ fun KeyboardScreen() {
             SegmentedListColumn {
                 val count = 7
                 SwitchPreference(
-                    prefs.keyboard.numberRow,
+                    imePrefs.keyboard.numberRow,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = stringRes(R.string.pref__keyboard__number_row__label),
                     summary = stringRes(R.string.pref__keyboard__number_row__summary),
@@ -102,14 +102,14 @@ fun KeyboardScreen() {
                     onClick = { navController.navigate(Routes.Settings.Keyboard.FnKey) },
                 )
                 ListPreference(
-                    prefs.keyboard.spaceBarMode,
+                    imePrefs.keyboard.spaceBarMode,
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     title = stringRes(R.string.pref__keyboard__space_bar_mode__label),
                     entries = enumDisplayEntriesOf(SpaceBarMode::class),
                 )
                 DialogSliderPreference(
-                    primaryPref = prefs.keyboard.fontSizeMultiplierPortrait,
-                    secondaryPref = prefs.keyboard.fontSizeMultiplierLandscape,
+                    primaryPref = imePrefs.keyboard.fontSizeMultiplierPortrait,
+                    secondaryPref = imePrefs.keyboard.fontSizeMultiplierLandscape,
                     shapes = ListItemDefaults.segmentedShapes(3, count),
                     title = stringRes(R.string.pref__keyboard__font_size_multiplier__label),
                     primaryLabel = stringRes(R.string.screen_orientation__portrait),
@@ -120,8 +120,8 @@ fun KeyboardScreen() {
                     stepIncrement = 5,
                 )
                 DialogSliderPreference(
-                    primaryPref = prefs.keyboard.keySpacingVertical,
-                    secondaryPref = prefs.keyboard.keySpacingHorizontal,
+                    primaryPref = imePrefs.keyboard.keySpacingVertical,
+                    secondaryPref = imePrefs.keyboard.keySpacingHorizontal,
                     shapes = ListItemDefaults.segmentedShapes(4, count),
                     title = stringRes(R.string.pref__keyboard__key_spacing__label),
                     primaryLabel = stringRes(R.string.screen_orientation__vertical),
@@ -132,13 +132,13 @@ fun KeyboardScreen() {
                     stepIncrement = 5,
                 )
                 ListPreference(
-                    prefs.keyboard.landscapeInputUiMode,
+                    imePrefs.keyboard.landscapeInputUiMode,
                     shapes = ListItemDefaults.segmentedShapes(5, count),
                     title = stringRes(R.string.pref__keyboard__landscape_input_ui_mode__label),
                     entries = enumDisplayEntriesOf(LandscapeInputUiMode::class),
                 )
                 ListPreference(
-                    prefs.keyboard.incognitoDisplayMode,
+                    imePrefs.keyboard.incognitoDisplayMode,
                     shapes = ListItemDefaults.segmentedShapes(6, count),
                     title = stringRes(R.string.pref__keyboard__incognito_indicator__label),
                     entries = enumDisplayEntriesOf(IncognitoDisplayMode::class),
@@ -153,13 +153,13 @@ fun KeyboardScreen() {
                     onClick = { navController.navigate(Routes.Settings.Keyboard.InputFeedback) },
                 )
                 SwitchPreference(
-                    prefs.keyboard.popupEnabled,
+                    imePrefs.keyboard.popupEnabled,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.pref__keyboard__popup_enabled__label),
                     summary = stringRes(R.string.pref__keyboard__popup_enabled__summary),
                 )
                 SwitchPreference(
-                    prefs.keyboard.spaceBarSwitchesToCharacters,
+                    imePrefs.keyboard.spaceBarSwitchesToCharacters,
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     title = stringRes(R.string.pref__keyboard__space_bar_switches_to_characters__label),
                     summary = stringRes(R.string.pref__keyboard__space_bar_switches_to_characters__summary),
@@ -169,8 +169,8 @@ fun KeyboardScreen() {
             SegmentedListColumn(title = stringRes(R.string.pref__keyboard__group_long_press__label)) {
                 val count = 3
                 TimeoutPreference(
-                    prefs.keyboard.longPressTimeoutUseSystem,
-                    prefs.keyboard.longPressTimeout,
+                    imePrefs.keyboard.longPressTimeoutUseSystem,
+                    imePrefs.keyboard.longPressTimeout,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = stringRes(R.string.pref__keyboard__long_press_timeout__label),
                     min = 100,
@@ -179,25 +179,25 @@ fun KeyboardScreen() {
                     systemTimeout = systemTimingOptions.longPressTimeout,
                 )
                 SwitchPreference(
-                    prefs.keyboard.longPressKeyHintEnabled,
+                    imePrefs.keyboard.longPressKeyHintEnabled,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.pref__keyboard__long_press_key_hint_enabled__label),
                     summary = stringRes(R.string.pref__keyboard__long_press_key_hint_enabled__summary),
                 )
                 ListPreference(
-                    prefs.keyboard.longPressKeyHintPlacement,
+                    imePrefs.keyboard.longPressKeyHintPlacement,
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     title = stringRes(R.string.pref__keyboard__long_press_key_hint_placement__label),
                     entries = enumDisplayEntriesOf(LongPressKeyHintPlacement::class),
-                    enabledIf = { prefs.keyboard.longPressKeyHintEnabled isEqualTo true },
+                    enabledIf = { imePrefs.keyboard.longPressKeyHintEnabled isEqualTo true },
                 )
             }
 
             SegmentedListColumn(title = stringRes(R.string.pref__keyboard__group_multi_tap__label)) {
                 val count = 2
                 TimeoutPreference(
-                    prefs.keyboard.multiTapTimeoutUseSystem,
-                    prefs.keyboard.multiTapTimeout,
+                    imePrefs.keyboard.multiTapTimeoutUseSystem,
+                    imePrefs.keyboard.multiTapTimeout,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = stringRes(R.string.pref__keyboard__multi_tap_timeout__label),
                     min = 300,
@@ -206,7 +206,7 @@ fun KeyboardScreen() {
                     systemTimeout = systemTimingOptions.multiTapTimeout,
                 )
                 SwitchPreference(
-                    prefs.keyboard.multiTapHighlightEnabled,
+                    imePrefs.keyboard.multiTapHighlightEnabled,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.pref__keyboard__multi_tap_key_hint_enabled__label),
                     summary = stringRes(R.string.pref__keyboard__multi_tap_key_hint_enabled__summary),
@@ -216,17 +216,17 @@ fun KeyboardScreen() {
             SegmentedListColumn(title = stringRes(R.string.pref__keyboard__group_flicks__label)) {
                 val count = 2
                 SwitchPreference(
-                    prefs.keyboard.flickKeyHintEnabled,
+                    imePrefs.keyboard.flickKeyHintEnabled,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = "Show flick hints",
                     summary = "Displays the flick key as a hint",
                 )
                 ListPreference(
-                    prefs.keyboard.flickKeyHintPlacement,
+                    imePrefs.keyboard.flickKeyHintPlacement,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = "Flick hint placement",
                     entries = enumDisplayEntriesOf(FlickKeyHintPlacement::class),
-                    enabledIf = { prefs.keyboard.flickKeyHintEnabled isEqualTo true },
+                    enabledIf = { imePrefs.keyboard.flickKeyHintEnabled isEqualTo true },
                 )
             }
         }

@@ -84,8 +84,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyButton
@@ -100,6 +98,8 @@ import dev.patrickgold.jetpref.datastore.model.PreferenceData
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.clipboard.ClipboardHistory
 import org.florisboard.ime.clipboard.ClipboardItem
@@ -138,7 +138,7 @@ private val DialogWidth = 240.dp
 fun ClipboardInputLayout(
     modifier: Modifier = Modifier,
 ) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val clipboardController = LocalClipboardController.current
@@ -147,8 +147,8 @@ fun ClipboardInputLayout(
     val androidKeyguardManager = remember { context.systemService(AndroidKeyguardManager::class) }
 
     val deviceLocked = androidKeyguardManager.let { it.isDeviceLocked || it.isKeyguardLocked }
-    val historyEnabled by prefs.clipboard.historyEnabled.collectAsState()
-    val historyShowSensitiveEnabled by prefs.clipboard.historyShowSensitiveEnabled.collectAsState()
+    val historyEnabled by imePrefs.clipboard.historyEnabled.collectAsState()
+    val historyShowSensitiveEnabled by imePrefs.clipboard.historyShowSensitiveEnabled.collectAsState()
 
     var isFilterRowShown by remember { mutableStateOf(false) }
     var isSensitiveRevealed by remember { mutableStateOf(false) }
@@ -222,7 +222,7 @@ fun ClipboardInputLayout(
             )
             SnyggIconButton(
                 elementName = FlorisImeUi.ClipboardHeaderButton.elementName,
-                onClick = { scope.launch { prefs.clipboard.historyEnabled.set(!historyEnabled) } },
+                onClick = { scope.launch { imePrefs.clipboard.historyEnabled.set(!historyEnabled) } },
                 modifier = sizeModifier.autoMirrorForRtl(),
                 enabled = !deviceLocked && !isPopupSurfaceActive(),
             ) {
@@ -375,7 +375,7 @@ fun ClipboardInputLayout(
             modifier = Modifier.fillMaxSize(),
         ) {
             val historyAlpha by animateFloatAsState(targetValue = if (isPopupSurfaceActive()) 0.12f else 1f)
-            val staggeredGridCells by prefs.clipboard.historyNumGridColumns()
+            val staggeredGridCells by imePrefs.clipboard.historyNumGridColumns()
                 .observeAsTransformingState { numGridColumns ->
                     if (numGridColumns == ClipboardHistory.NUM_GRID_COLUMNS_AUTO) {
                         StaggeredGridCells.Adaptive(160.dp)
@@ -659,7 +659,7 @@ fun ClipboardInputLayout(
                 text = stringRes(R.string.clipboard__disabled__message),
             )
             SnyggButton(FlorisImeUi.ClipboardHistoryDisabledButton.elementName,
-                onClick = { scope.launch { prefs.clipboard.historyEnabled.set(true) } },
+                onClick = { scope.launch { imePrefs.clipboard.historyEnabled.set(true) } },
                 modifier = Modifier.align(Alignment.End),
             ) {
                 SnyggText(
@@ -786,7 +786,7 @@ private fun PopupAction(
 }
 
 @Composable
-private fun FlorisPreferenceModel.Clipboard.historyNumGridColumns(): PreferenceData<Int> {
+private fun ImePreferenceModel.Clipboard.historyNumGridColumns(): PreferenceData<Int> {
     val configuration = LocalConfiguration.current
     return if (configuration.isOrientationPortrait()) {
         historyNumGridColumnsPortrait

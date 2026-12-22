@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastRoundToInt
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LongPress
@@ -55,6 +54,7 @@ import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.ImeIcons
 import org.florisboard.ime.keyboard3.ImeLayerIds
 import org.florisboard.ime.keyboard3.touch.InputShiftState
@@ -75,7 +75,7 @@ import org.k3lp.lib.text.asK3String
 fun ImeKeyboardBox(
     modifier: Modifier = Modifier,
 ) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val density = LocalDensity.current
     val imeController = LocalImeController.current
     val windowController = LocalWindowController.current
@@ -103,8 +103,8 @@ fun ImeKeyboardBox(
         }
     }
 
-    val spaceBarMode by prefs.keyboard.spaceBarMode.collectAsState()
-    val displayLanguageNamesIn by prefs.localization.displayLanguageNamesIn.collectAsState()
+    val spaceBarMode by imePrefs.keyboard.spaceBarMode.collectAsState()
+    val displayLanguageNamesIn by imePrefs.localization.displayLanguageNamesIn.collectAsState()
     val spaceBarDisplayOverride = remember(model, spaceBarMode, displayLanguageNamesIn) {
         when (spaceBarMode) {
             SpaceBarMode.NOTHING -> K3String.Empty
@@ -120,8 +120,8 @@ fun ImeKeyboardBox(
         }
     }
 
-    val devtoolsEnabled by prefs.devtools.enabled.collectAsState()
-    val debugShowTouchBoundaries by prefs.devtools.showKeyTouchBoundaries.collectAsState()
+    val devtoolsEnabled by imePrefs.devtools.enabled.collectAsState()
+    val debugShowTouchBoundaries by imePrefs.devtools.showKeyTouchBoundaries.collectAsState()
 
     BoxWithConstraints {
         val deviceWidthMm = remember(constraints.maxWidth) {

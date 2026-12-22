@@ -43,12 +43,12 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.app.components.FlorisScreen
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.material.ui.JetPrefListItem
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.language.DisplayLanguageNamesIn
 import org.florisboard.lib.compose.florisScrollbar
 import org.florisboard.lib.compose.stringRes
@@ -60,10 +60,10 @@ fun SelectLocaleScreen() = FlorisScreen {
     title = stringRes(R.string.settings__localization__subtype_select_locale)
     scrollable = false
 
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val navController = LocalNavController.current
 
-    val displayLanguageNamesIn by prefs.localization.displayLanguageNamesIn.collectAsState()
+    val displayLanguageNamesIn by imePrefs.localization.displayLanguageNamesIn.collectAsState()
     var searchTermValue by remember { mutableStateOf(TextFieldValue()) }
     val systemLocales =
         FlorisLocale.extendedAvailableLocales().sortedBy { locale ->

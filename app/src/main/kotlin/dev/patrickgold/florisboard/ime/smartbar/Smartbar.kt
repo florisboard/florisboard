@@ -56,7 +56,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
@@ -67,6 +66,7 @@ import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.smartbar.ExtendedActionsPlacement
 import org.florisboard.ime.smartbar.IncognitoDisplayMode
 import org.florisboard.ime.smartbar.SmartbarLayout
@@ -96,9 +96,9 @@ private val NoAnimationTween = tween<Float>(0)
 
 @Composable
 fun Smartbar() {
-    val prefs by FlorisPreferenceStore
-    val smartbarEnabled by prefs.smartbar.enabled.collectAsState()
-    val extendedActionsPlacement by prefs.smartbar.extendedActionsPlacement.collectAsState()
+    val imePrefs by ImePreferenceStore
+    val smartbarEnabled by imePrefs.smartbar.enabled.collectAsState()
+    val extendedActionsPlacement by imePrefs.smartbar.extendedActionsPlacement.collectAsState()
 
     AnimatedVisibility(
         visible = smartbarEnabled,
@@ -145,7 +145,7 @@ fun Smartbar() {
 
 @Composable
 private fun SmartbarMainRow(modifier: Modifier = Modifier) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val context = LocalContext.current
     val imeController = LocalImeController.current
     val nlpManager by context.nlpManager()
@@ -158,12 +158,12 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
     }
     val shouldShowInlineSuggestionsUi = AndroidVersion.ATLEAST_API30_R && inlineSuggestions.isNotEmpty()
 
-    val smartbarLayout by prefs.smartbar.layout.collectAsState()
-    val flipToggles by prefs.smartbar.flipToggles.collectAsState()
-    val sharedActionsExpanded by prefs.smartbar.sharedActionsExpanded.collectAsState()
-    val extendedActionsExpanded by prefs.smartbar.extendedActionsExpanded.collectAsState()
+    val smartbarLayout by imePrefs.smartbar.layout.collectAsState()
+    val flipToggles by imePrefs.smartbar.flipToggles.collectAsState()
+    val sharedActionsExpanded by imePrefs.smartbar.sharedActionsExpanded.collectAsState()
+    val extendedActionsExpanded by imePrefs.smartbar.extendedActionsExpanded.collectAsState()
 
-    val shouldAnimate by prefs.smartbar.sharedActionsExpandWithAnimation.collectAsState()
+    val shouldAnimate by imePrefs.smartbar.sharedActionsExpandWithAnimation.collectAsState()
 
     @Composable
     fun SharedActionsToggle() {
@@ -179,7 +179,7 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                     }
                 }
                 scope.launch {
-                    prefs.smartbar.sharedActionsExpanded.set(!sharedActionsExpanded)
+                    imePrefs.smartbar.sharedActionsExpanded.set(!sharedActionsExpanded)
                 }
             },
             modifier = Modifier.sizeIn(maxHeight = FlorisImeSizing.smartbarHeight).aspectRatio(1f)
@@ -199,7 +199,7 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                 Icons.AutoMirrored.Default.KeyboardArrowRight
             }
             val incognitoIcon = ImageVector.vectorResource(id = R.drawable.ic_incognito)
-            val incognitoDisplayMode = prefs.keyboard.incognitoDisplayMode.collectAsState()
+            val incognitoDisplayMode = imePrefs.keyboard.incognitoDisplayMode.collectAsState()
             val isIncognitoMode = imeState.flags.isIncognitoMode
             val icon = if (isIncognitoMode) {
                 when (incognitoDisplayMode.value) {
@@ -264,7 +264,7 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                     }
                 }
                 scope.launch {
-                    prefs.smartbar.extendedActionsExpanded.set(!extendedActionsExpanded)
+                    imePrefs.smartbar.extendedActionsExpanded.set(!extendedActionsExpanded)
                 }
             },
             modifier = Modifier.sizeIn(maxHeight = FlorisImeSizing.smartbarHeight).aspectRatio(1f)
@@ -293,7 +293,7 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
 
     @Composable
     fun StickyAction() {
-        val actionArrangement by prefs.smartbar.actionArrangement.collectAsState()
+        val actionArrangement by imePrefs.smartbar.actionArrangement.collectAsState()
 
         val action = when {
             actionArrangement.stickyAction != null -> {
@@ -324,7 +324,7 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
     SideEffect {
         if (!shouldAnimate) {
             scope.launch {
-                prefs.smartbar.sharedActionsExpandWithAnimation.set(true)
+                imePrefs.smartbar.sharedActionsExpandWithAnimation.set(true)
             }
         }
     }
@@ -380,12 +380,12 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
 
 @Composable
 private fun SmartbarSecondaryRow(modifier: Modifier = Modifier) {
-    val prefs by FlorisPreferenceStore
-    val smartbarLayout by prefs.smartbar.layout.collectAsState()
+    val imePrefs by ImePreferenceStore
+    val smartbarLayout by imePrefs.smartbar.layout.collectAsState()
     val secondaryRowStyle = rememberSnyggThemeQuery(FlorisImeUi.SmartbarExtendedActionsRow.elementName)
     val windowStyle = rememberSnyggThemeQuery(FlorisImeUi.Window.elementName)
-    val extendedActionsExpanded by prefs.smartbar.extendedActionsExpanded.collectAsState()
-    val extendedActionsPlacement by prefs.smartbar.extendedActionsPlacement.collectAsState()
+    val extendedActionsExpanded by imePrefs.smartbar.extendedActionsExpanded.collectAsState()
+    val extendedActionsPlacement by imePrefs.smartbar.extendedActionsPlacement.collectAsState()
     val background = secondaryRowStyle.background().let { color ->
         if (extendedActionsPlacement == ExtendedActionsPlacement.OVERLAY_APP_UI) {
             if (color.isUnspecified || color.alpha == 0f) {

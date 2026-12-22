@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
@@ -43,6 +42,7 @@ import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.editor.IncognitoMode
 import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import org.florisboard.ime.language.SpellingLanguageMode
@@ -52,7 +52,7 @@ import org.florisboard.lib.compose.stringRes
 
 @Composable
 fun TypingScreen() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val navController = LocalNavController.current
 
     FlorisScreenNg(
@@ -63,19 +63,19 @@ fun TypingScreen() {
             SegmentedListColumn(title = stringRes(R.string.pref__typing_caps_group__title)) {
                 val count = 3
                 SwitchPreference(
-                    prefs.typing.autoCapitalization,
+                    imePrefs.typing.autoCapitalization,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = stringRes(R.string.pref__correction__auto_capitalization__label),
                     summary = stringRes(R.string.pref__correction__auto_capitalization__summary),
                 )
                 SwitchPreference(
-                    prefs.typing.rememberCapsLockState,
+                    imePrefs.typing.rememberCapsLockState,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.pref__correction__remember_caps_lock_state__label),
                     summary = stringRes(R.string.pref__correction__remember_caps_lock_state__summary),
                 )
                 ListPreference(
-                    prefs.typing.shiftKeyBehavior,
+                    imePrefs.typing.shiftKeyBehavior,
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     title = stringRes(R.string.pref__typing__shift_key_behavior__label),
                     entries = enumDisplayEntriesOf(ShiftKeyBehavior::class),
@@ -94,28 +94,28 @@ fun TypingScreen() {
                 val countOffset = if (AndroidVersion.ATLEAST_API30_R) 1 else 0
                 val count = 3 + countOffset
                 SwitchPreference(
-                    prefs.suggestion.enabled,
+                    imePrefs.suggestion.enabled,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = stringRes(R.string.pref__suggestion__enabled__label),
                     summary = stringRes(R.string.pref__suggestion__enabled__summary),
                 )
                 SwitchPreference(
-                    prefs.suggestion.blockPossiblyOffensive,
+                    imePrefs.suggestion.blockPossiblyOffensive,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.pref__suggestion__block_possibly_offensive__label),
                     summary = stringRes(R.string.pref__suggestion__block_possibly_offensive__summary),
-                    enabledIf = { prefs.suggestion.enabled isEqualTo true },
+                    enabledIf = { imePrefs.suggestion.enabled isEqualTo true },
                 )
                 if (AndroidVersion.ATLEAST_API30_R) {
                     SwitchPreference(
-                        prefs.suggestion.api30InlineSuggestionsEnabled,
+                        imePrefs.suggestion.api30InlineSuggestionsEnabled,
                         shapes = ListItemDefaults.segmentedShapes(2, count),
                         title = stringRes(R.string.pref__suggestion__api30_inline_suggestions_enabled__label),
                         summary = stringRes(R.string.pref__suggestion__api30_inline_suggestions_enabled__summary),
                     )
                 }
                 ListPreference(
-                    prefs.suggestion.incognitoMode,
+                    imePrefs.suggestion.incognitoMode,
                     shapes = ListItemDefaults.segmentedShapes(2 + countOffset, count),
                     icon = ImageVector.vectorResource(id = R.drawable.ic_incognito),
                     title = stringRes(R.string.pref__suggestion__incognito_mode__label),
@@ -125,9 +125,9 @@ fun TypingScreen() {
 
             SegmentedListColumn(title = stringRes(R.string.pref__correction__title)) {
                 val count = 2
-                val isAutoSpacePunctuationEnabled by prefs.correction.autoSpacePunctuation.collectAsState()
+                val isAutoSpacePunctuationEnabled by imePrefs.correction.autoSpacePunctuation.collectAsState()
                 SwitchPreference(
-                    prefs.correction.autoSpacePunctuation,
+                    imePrefs.correction.autoSpacePunctuation,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     icon = Icons.Default.SpaceBar,
                     title = stringRes(R.string.pref__correction__auto_space_punctuation__label),
@@ -151,7 +151,7 @@ fun TypingScreen() {
                     }
                 }
                 SwitchPreference(
-                    prefs.correction.doubleSpacePeriod,
+                    imePrefs.correction.doubleSpacePeriod,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.pref__correction__double_space_period__label),
                     summary = stringRes(R.string.pref__correction__double_space_period__summary),
@@ -163,7 +163,7 @@ fun TypingScreen() {
                 val florisSpellCheckerEnabled = remember { mutableStateOf(false) }
                 SpellCheckerServiceSelector(florisSpellCheckerEnabled)
                 ListPreference(
-                    prefs.spelling.languageMode,
+                    imePrefs.spelling.languageMode,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     icon = Icons.Default.Language,
                     title = stringRes(R.string.pref__spelling__language_mode__label),

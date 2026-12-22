@@ -18,7 +18,6 @@ package dev.patrickgold.florisboard.ime.clipboard
 
 import android.content.ClipData
 import android.content.Context
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -32,6 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.clipboard.ClipboardController
 import org.florisboard.ime.clipboard.ClipboardHistory
 import org.florisboard.ime.clipboard.ClipboardHistoryDao
@@ -52,7 +52,7 @@ import kotlin.time.Duration.Companion.seconds
 class AndroidClipboardController(
     val context: Context,
 ) : ClipboardController, AndroidClipboardManager_OnPrimaryClipChangedListener {
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val systemClipboardManager = context.systemService(AndroidClipboardManager::class)
 
     private val ioScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -98,7 +98,7 @@ class AndroidClipboardController(
 
     override fun clearPrimaryClip() {
         val prevPrimaryClip = updatePrimaryClipWithoutAffectingHistory(null)
-        val affectsHistory = prefs.clipboard.clearPrimaryClipAffectsHistoryIfUnpinned.get()
+        val affectsHistory = imePrefs.clipboard.clearPrimaryClipAffectsHistoryIfUnpinned.get()
         if (affectsHistory && prevPrimaryClip?.isPinned == false) {
             deleteClip(prevPrimaryClip)
         }
@@ -117,8 +117,8 @@ class AndroidClipboardController(
     @Suppress("UsePropertyAccessSyntax")
     private fun updatePrimaryClipWithoutAffectingHistory(item: ClipboardItem?): ClipboardItem? {
         val prevPrimaryClip = activePrimaryClip.getAndUpdate { item }
-        if (prefs.clipboard.useInternalClipboard.get()) {
-            val syncBehavior = prefs.clipboard.syncToSystem.get()
+        if (imePrefs.clipboard.useInternalClipboard.get()) {
+            val syncBehavior = imePrefs.clipboard.syncToSystem.get()
             val clipData = item?.toClipData(context)
             if (clipData != null && syncBehavior.shouldSyncSet) {
                 systemClipboardManager.setPrimaryClip(clipData)
@@ -135,8 +135,8 @@ class AndroidClipboardController(
      * Called by system clipboard when the system primary clip has changed.
      */
     override fun onPrimaryClipChanged() {
-        val syncBehavior = prefs.clipboard.syncToFloris.get()
-        if (!prefs.clipboard.useInternalClipboard.get() || syncBehavior != ClipboardSyncBehavior.NO_EVENTS) {
+        val syncBehavior = imePrefs.clipboard.syncToFloris.get()
+        if (!imePrefs.clipboard.useInternalClipboard.get() || syncBehavior != ClipboardSyncBehavior.NO_EVENTS) {
             val systemPrimaryClip = systemClipboardManager.primaryClip
             ioScope.launch {
                 val isDuplicate: Boolean
@@ -186,7 +186,7 @@ class AndroidClipboardController(
      * Adds a new item to the clipboard history (if enabled).
      */
     private fun insertOrMoveBeginning(newItem: ClipboardItem) {
-        if (prefs.clipboard.historyEnabled.get()) {
+        if (imePrefs.clipboard.historyEnabled.get()) {
             val historyElement = activeHistory.value.all.firstOrNull { item ->
                 item.type == ClipboardItemType.TEXT && item.text == newItem.text && item.isSensitive == newItem.isSensitive
             }
@@ -206,9 +206,9 @@ class AndroidClipboardController(
     }
 
     private fun enforceHistoryLimit(clipHistory: ClipboardHistory) {
-        if (prefs.clipboard.historySizeLimitEnabled.get()) {
+        if (imePrefs.clipboard.historySizeLimitEnabled.get()) {
             val nonPinnedItems = clipHistory.recent + clipHistory.other
-            val nToRemove = nonPinnedItems.size - prefs.clipboard.historySizeLimit.get()
+            val nToRemove = nonPinnedItems.size - imePrefs.clipboard.historySizeLimit.get()
             if (nToRemove > 0) {
                 val itemsToRemove = nonPinnedItems.asReversed().filterIndexed { n, _ -> n < nToRemove }
                 ioScope.launch {
@@ -220,14 +220,14 @@ class AndroidClipboardController(
 
     private fun enforceExpiryDate(clipHistory: ClipboardHistory) {
         val itemsToRemove = mutableSetOf<ClipboardItem>()
-        if (prefs.clipboard.historyAutoCleanOldEnabled.get()) {
+        if (imePrefs.clipboard.historyAutoCleanOldEnabled.get()) {
             val nonPinnedItems = clipHistory.recent + clipHistory.other
-            val expiryTime = System.currentTimeMillis() - (prefs.clipboard.historyAutoCleanOldAfter.get() * 60 * 1000)
+            val expiryTime = System.currentTimeMillis() - (imePrefs.clipboard.historyAutoCleanOldAfter.get() * 60 * 1000)
             itemsToRemove.addAll(nonPinnedItems.filter { it.creationTimestampMs < expiryTime })
         }
-        if (prefs.clipboard.historyAutoCleanSensitiveEnabled.get()) {
+        if (imePrefs.clipboard.historyAutoCleanSensitiveEnabled.get()) {
             val sensitiveData = clipHistory.all.filter { it.isSensitive }
-            val expiryTime = System.currentTimeMillis() - (prefs.clipboard.historyAutoCleanSensitiveAfter.get() * 1000)
+            val expiryTime = System.currentTimeMillis() - (imePrefs.clipboard.historyAutoCleanSensitiveAfter.get() * 1000)
             itemsToRemove.addAll(sensitiveData.filter { it.creationTimestampMs < expiryTime })
         }
         if (itemsToRemove.isNotEmpty()) {

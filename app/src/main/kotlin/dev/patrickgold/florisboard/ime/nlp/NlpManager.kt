@@ -19,7 +19,6 @@ package dev.patrickgold.florisboard.ime.nlp
 import android.content.Context
 import android.os.SystemClock
 import android.util.LruCache
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionProvider
 import dev.patrickgold.florisboard.ime.nlp.latin.LatinLanguageProvider
@@ -36,6 +35,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.ClipboardItemType
 import org.florisboard.lib.kotlin.guardedByLock
@@ -50,7 +50,7 @@ private const val BLANK_STR_PATTERN = "^\\s*$"
 class NlpManager(context: Context) {
     private val blankStrRegex = Regex(BLANK_STR_PATTERN)
 
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     val appContext = context.inferFlorisApplication()
     val clipboardController = appContext.clipboardController
     val imeController = appContext.imeController
@@ -88,13 +88,13 @@ class NlpManager(context: Context) {
         clipboardController.activePrimaryClip.collectLatestIn(scope) {
             assembleCandidates()
         }
-        prefs.suggestion.enabled.asFlow().collectLatestIn(scope) {
+        imePrefs.suggestion.enabled.asFlow().collectLatestIn(scope) {
             assembleCandidates()
         }
-        prefs.clipboard.suggestionEnabled.asFlow().collectLatestIn(scope) {
+        imePrefs.clipboard.suggestionEnabled.asFlow().collectLatestIn(scope) {
             assembleCandidates()
         }
-        prefs.emoji.suggestionEnabled.asFlow().collectLatestIn(scope) {
+        imePrefs.emoji.suggestionEnabled.asFlow().collectLatestIn(scope) {
             assembleCandidates()
         }
         subtypeManager.activeSubtypeFlow.collectLatestIn(scope) { subtype ->
@@ -163,7 +163,7 @@ class NlpManager(context: Context) {
             precedingWords = precedingWords,
             followingWords = followingWords,
             maxSuggestionCount = maxSuggestionCount,
-            allowPossiblyOffensive = !prefs.suggestion.blockPossiblyOffensive.get(),
+            allowPossiblyOffensive = !imePrefs.suggestion.blockPossiblyOffensive.get(),
             isPrivateSession = false// TODO keyboardManager.activeState.isIncognitoMode,
         )
     }
@@ -186,27 +186,27 @@ class NlpManager(context: Context) {
     }
 
     fun isSuggestionOn(): Boolean =
-        prefs.suggestion.enabled.get()
-            || prefs.emoji.suggestionEnabled.get()
+        imePrefs.suggestion.enabled.get()
+            || imePrefs.emoji.suggestionEnabled.get()
             || providerForcesSuggestionOn(subtypeManager.activeSubtype)
 
     fun suggest(subtype: Subtype, content: K3Content) {
         val reqTime = SystemClock.uptimeMillis()
         scope.launch {
             val emojiSuggestions = when {
-                prefs.emoji.suggestionEnabled.get() -> {
+                imePrefs.emoji.suggestionEnabled.get() -> {
                     emojiSuggestionProvider.suggest(
                         subtype = subtype,
                         content = content,
-                        maxCandidateCount = prefs.emoji.suggestionCandidateMaxCount.get(),
-                        allowPossiblyOffensive = !prefs.suggestion.blockPossiblyOffensive.get(),
+                        maxCandidateCount = imePrefs.emoji.suggestionCandidateMaxCount.get(),
+                        allowPossiblyOffensive = !imePrefs.suggestion.blockPossiblyOffensive.get(),
                         isPrivateSession = false // TODO keyboardManager.activeState.isIncognitoMode,
                     )
                 }
                 else -> emptyList()
             }
             val suggestions = when {
-                emojiSuggestions.isNotEmpty() && prefs.emoji.suggestionType.get().prefix.isNotEmpty() -> {
+                emojiSuggestions.isNotEmpty() && imePrefs.emoji.suggestionType.get().prefix.isNotEmpty() -> {
                     emptyList()
                 }
                 else -> {
@@ -214,7 +214,7 @@ class NlpManager(context: Context) {
                         subtype = subtype,
                         content = content,
                         maxCandidateCount = 8,
-                        allowPossiblyOffensive = !prefs.suggestion.blockPossiblyOffensive.get(),
+                        allowPossiblyOffensive = !imePrefs.suggestion.blockPossiblyOffensive.get(),
                         isPrivateSession = false // TODO keyboardManager.activeState.isIncognitoMode,
                     )
                 }
@@ -279,7 +279,7 @@ class NlpManager(context: Context) {
                         subtype = Subtype.DEFAULT,
                         content = imeController.snapshotState().content,
                         maxCandidateCount = 8,
-                        allowPossiblyOffensive = !prefs.suggestion.blockPossiblyOffensive.get(),
+                        allowPossiblyOffensive = !imePrefs.suggestion.blockPossiblyOffensive.get(),
                         isPrivateSession = false // TODO keyboardManager.activeState.isIncognitoMode,
                     ).ifEmpty {
                         buildList {
@@ -297,7 +297,7 @@ class NlpManager(context: Context) {
     }
 
     fun autoExpandCollapseSmartbarActions(list1: List<*>?, list2: List<*>?) {
-        if (!prefs.smartbar.enabled.get()) {// || !prefs.smartbar.sharedActionsAutoExpandCollapse.get()) {
+        if (!imePrefs.smartbar.enabled.get()) {// || !prefs.smartbar.sharedActionsAutoExpandCollapse.get()) {
             return
         }
         // TODO: this is a mess and needs to be cleaned up in v0.5 with the NLP development
@@ -312,8 +312,8 @@ class NlpManager(context: Context) {
         val isSelection = imeController.snapshotState().content.selection.isNotCollapsed()
         val isExpanded = list1.isNullOrEmpty() && list2.isNullOrEmpty() || isSelection
         scope.launch {
-            prefs.smartbar.sharedActionsExpandWithAnimation.set(false)
-            prefs.smartbar.sharedActionsExpanded.set(isExpanded)
+            imePrefs.smartbar.sharedActionsExpandWithAnimation.set(false)
+            imePrefs.smartbar.sharedActionsExpanded.set(isExpanded)
         }
     }
 
@@ -364,7 +364,7 @@ class NlpManager(context: Context) {
             isPrivateSession: Boolean,
         ): List<SuggestionCandidate> {
             // Check if enabled
-            if (!prefs.clipboard.suggestionEnabled.get()) return emptyList()
+            if (!imePrefs.clipboard.suggestionEnabled.get()) return emptyList()
 
             val text = buildString {
                 // TODO hack
@@ -377,13 +377,13 @@ class NlpManager(context: Context) {
 
             return buildList {
                 val now = System.currentTimeMillis()
-                if ((now - currentItem.creationTimestampMs) < prefs.clipboard.suggestionTimeout.get() * 1000) {
+                if ((now - currentItem.creationTimestampMs) < imePrefs.clipboard.suggestionTimeout.get() * 1000) {
                     add(
                         ClipboardSuggestionCandidate(
                             currentItem,
                             sourceProvider = this@ClipboardSuggestionProvider,
                             context = context,
-                            showSensitive = prefs.clipboard.historyShowSensitiveEnabled.get(),
+                            showSensitive = imePrefs.clipboard.historyShowSensitiveEnabled.get(),
                         )
                     )
                     if (currentItem.isSensitive) {

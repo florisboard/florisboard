@@ -24,14 +24,15 @@ import androidx.compose.ui.platform.AbstractComposeView
 import androidx.compose.ui.unit.LayoutDirection
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.rememberAndroidInteractionController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeTheme
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.window.ImeWindowController
 import org.florisboard.lib.compose.ProvideLocalizedResources
 
 /**
@@ -63,8 +64,8 @@ class ImeRootView(val ims: FlorisImeService) : AbstractComposeView(ims) {
 
     @Composable
     override fun Content() {
-        val prefs by FlorisPreferenceStore
-        val interactionController = rememberAndroidInteractionController(prefs)
+        val imePrefs by ImePreferenceStore
+        val interactionController = rememberAndroidInteractionController(imePrefs)
 
         CompositionLocalProvider(
             LocalClipboardController provides ims.clipboardController,

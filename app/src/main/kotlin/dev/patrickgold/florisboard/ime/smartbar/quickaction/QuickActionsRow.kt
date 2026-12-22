@@ -27,9 +27,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.ime.smartbar.SmartbarLayout
 import org.florisboard.ime.smartbar.quickaction.QuickAction
@@ -43,13 +43,13 @@ fun QuickActionsRow(
     elementName: String,
     modifier: Modifier = Modifier,
 ) = with(LocalDensity.current) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val imeController = LocalImeController.current
 
-    val flipToggles by prefs.smartbar.flipToggles.collectAsState()
-    val smartbarLayout by prefs.smartbar.layout.collectAsState()
-    val actionArrangement by prefs.smartbar.actionArrangement.collectAsState()
-    val sharedActionsExpanded by prefs.smartbar.sharedActionsExpanded.collectAsState()
+    val flipToggles by imePrefs.smartbar.flipToggles.collectAsState()
+    val smartbarLayout by imePrefs.smartbar.layout.collectAsState()
+    val actionArrangement by imePrefs.smartbar.actionArrangement.collectAsState()
+    val sharedActionsExpanded by imePrefs.smartbar.sharedActionsExpanded.collectAsState()
 
     val dynamicActions = remember(smartbarLayout, actionArrangement) {
         if (smartbarLayout == SmartbarLayout.ACTIONS_ONLY && actionArrangement.stickyAction != null) {

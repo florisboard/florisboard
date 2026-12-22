@@ -39,12 +39,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.florisboard.lib.devtools.Devtools
 import kotlinx.coroutines.launch
 import org.florisboard.lib.compose.FlorisButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBar
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
@@ -56,7 +56,7 @@ import org.florisboard.lib.compose.stringRes
 // TODO: This screen is just a quick thrown-together thing and needs further enhancing in the UI
 @Composable
 fun ExportDebugLogScreen() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val context = LocalContext.current
     val clipboardController = LocalClipboardController.current
     val interactionController = LocalInteractionController.current
@@ -66,8 +66,8 @@ fun ExportDebugLogScreen() {
     var formattedDebugLog by remember { mutableStateOf<List<String>?>(null) }
 
     LaunchedEffect(Unit) {
-        debugLog = Devtools.generateDebugLog(context, prefs, includeLogcat = true).lines()
-        formattedDebugLog = Devtools.generateDebugLogForGithub(context, prefs, includeLogcat = true).lines()
+        debugLog = Devtools.generateDebugLog(context, imePrefs, includeLogcat = true).lines()
+        formattedDebugLog = Devtools.generateDebugLogForGithub(context, imePrefs, includeLogcat = true).lines()
     }
 
     FlorisScreenNg(

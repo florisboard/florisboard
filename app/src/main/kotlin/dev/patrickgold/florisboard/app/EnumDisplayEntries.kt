@@ -18,7 +18,8 @@ package dev.patrickgold.florisboard.app
 
 import androidx.compose.runtime.Composable
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.ime.media.emoji.EmojiHistory
+import dev.patrickgold.florisboard.app.settings.theme.ThemeEditorDisplayKbdAfterDialog
+import dev.patrickgold.florisboard.app.settings.theme.ThemeEditorLevel
 import dev.patrickgold.jetpref.datastore.ui.ListPreferenceEntry
 import dev.patrickgold.jetpref.datastore.ui.listPrefEntries
 import dev.patrickgold.jetpref.material.ui.ColorRepresentation
@@ -33,6 +34,7 @@ import org.florisboard.ime.keyboard3.touch.SpaceBarMode
 import org.florisboard.ime.landscapeinput.LandscapeInputUiMode
 import org.florisboard.ime.language.DisplayLanguageNamesIn
 import org.florisboard.ime.language.SpellingLanguageMode
+import org.florisboard.ime.media.emoji.EmojiHistory
 import org.florisboard.ime.media.emoji.EmojiSkinTone
 import org.florisboard.ime.media.emoji.EmojiSuggestionType
 import org.florisboard.ime.smartbar.CandidatesDisplayMode
@@ -40,8 +42,6 @@ import org.florisboard.ime.smartbar.ExtendedActionsPlacement
 import org.florisboard.ime.smartbar.IncognitoDisplayMode
 import org.florisboard.ime.smartbar.SmartbarLayout
 import org.florisboard.ime.theme.PreferredThemeMode
-import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
-import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.ime.window.ImeWindowMode
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.curlyFormat

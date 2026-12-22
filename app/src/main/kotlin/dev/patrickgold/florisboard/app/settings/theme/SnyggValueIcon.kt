@@ -51,13 +51,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.materialkolor.dynamicColorScheme
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.app.AppPreferenceStore
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.material.ui.checkeredBackground
 import org.florisboard.lib.snygg.color.getColor
@@ -121,9 +120,8 @@ internal fun SnyggValueIcon(
     modifier: Modifier = Modifier,
     spec: SnyggValueIcon.Spec = SnyggValueIcon.Normal,
 ) {
-    val prefs by FlorisPreferenceStore
-    val context = LocalContext.current
-    val accentColor by prefs.theme.accentColor.collectAsState()
+    val appPrefs by AppPreferenceStore
+    val accentColor by appPrefs.settings.accentColor.collectAsState()
 
     when (value) {
         is SnyggStaticColorValue -> {

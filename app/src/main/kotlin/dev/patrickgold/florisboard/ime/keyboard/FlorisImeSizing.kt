@@ -29,12 +29,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.ime.smartbar.InlineSuggestionsChipMargin
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.smartbar.ExtendedActionsPlacement
 import org.florisboard.ime.smartbar.SmartbarLayout
 
@@ -67,11 +67,11 @@ object FlorisImeSizing {
 
     @Composable
     fun smartbarRowCountAsState(): State<Int> {
-        val prefs by FlorisPreferenceStore
-        val smartbarEnabled by prefs.smartbar.enabled.collectAsState()
-        val smartbarLayout by prefs.smartbar.layout.collectAsState()
-        val extendedActionsExpanded by prefs.smartbar.extendedActionsExpanded.collectAsState()
-        val extendedActionsPlacement by prefs.smartbar.extendedActionsPlacement.collectAsState()
+        val imePrefs by ImePreferenceStore
+        val smartbarEnabled by imePrefs.smartbar.enabled.collectAsState()
+        val smartbarLayout by imePrefs.smartbar.layout.collectAsState()
+        val extendedActionsExpanded by imePrefs.smartbar.extendedActionsExpanded.collectAsState()
+        val extendedActionsPlacement by imePrefs.smartbar.extendedActionsPlacement.collectAsState()
         return remember {
             derivedStateOf {
                 if (smartbarEnabled) {

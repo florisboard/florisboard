@@ -21,7 +21,6 @@ import android.icu.text.BreakIterator
 import android.view.KeyEvent
 import androidx.compose.runtime.staticCompositionLocalOf
 import dev.patrickgold.florisboard.FlorisImeService
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.extension.loadFoundationKeyboard
 import dev.patrickgold.florisboard.ime.nlp.BreakIterators
 import dev.patrickgold.florisboard.ime.nlp.ClipboardSuggestionCandidate
@@ -36,6 +35,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.clipboard.ClipboardController
 import org.florisboard.ime.clipboard.ClipboardItem
@@ -86,21 +86,21 @@ class ImeController(
 ) : K3InputMethod<ImeState, ImeEditor, ImeController.UpdateImeStateScope>(
     initialState = initialState,
 ) {
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
     private val breakIterators = BreakIterators()
     private val expectedContentQueue = ExpectedContentQueue()
     private var emitInterceptor = AtomicReference<EmitInterceptor?>(null)
 
     val activeTouchModelOptions = combine<Any, TouchModelOptions>(
-        prefs.keyboard.numberRow.asFlow(),
-        prefs.keyboard.fnKeyEnabled.asFlow(),
-        prefs.keyboard.fnKeyArrangement.asFlow(),
-        prefs.keyboard.longPressKeyHintEnabled.asFlow(),
-        prefs.keyboard.longPressKeyHintPlacement.asFlow(),
-        prefs.keyboard.multiTapHighlightEnabled.asFlow(),
-        prefs.keyboard.flickKeyHintEnabled.asFlow(),
-        prefs.keyboard.flickKeyHintPlacement.asFlow(),
+        imePrefs.keyboard.numberRow.asFlow(),
+        imePrefs.keyboard.fnKeyEnabled.asFlow(),
+        imePrefs.keyboard.fnKeyArrangement.asFlow(),
+        imePrefs.keyboard.longPressKeyHintEnabled.asFlow(),
+        imePrefs.keyboard.longPressKeyHintPlacement.asFlow(),
+        imePrefs.keyboard.multiTapHighlightEnabled.asFlow(),
+        imePrefs.keyboard.flickKeyHintEnabled.asFlow(),
+        imePrefs.keyboard.flickKeyHintPlacement.asFlow(),
     ) { values ->
         TouchModelOptions(
             showNumberRow = values[0] as Boolean,
@@ -119,8 +119,8 @@ class ImeController(
 
     init {
         combine(
-            prefs.devtools.enabled.asFlow(),
-            prefs.devtools.showDragAndDropHelpers.asFlow(),
+            imePrefs.devtools.enabled.asFlow(),
+            imePrefs.devtools.showDragAndDropHelpers.asFlow(),
         ) { devtoolsEnabled, showDragAndDropHelpers ->
             devtoolsEnabled && showDragAndDropHelpers
         }.collectIn(scope) { showDragAndDropHelpers ->
@@ -204,7 +204,7 @@ class ImeController(
             val initialSelection = editor.info.initialSelection
             val initialSurrounding = editor.info.initialSurroundingText
 
-            val rememberCapsLockState = prefs.typing.rememberCapsLockState.get() &&
+            val rememberCapsLockState = imePrefs.typing.rememberCapsLockState.get() &&
                 state.flags.inputShiftState == InputShiftState.CAPS_LOCK
 
             state = state.copy(
@@ -215,7 +215,7 @@ class ImeController(
                 },
                 flags = state.flags
                     .withImeUiMode(
-                        if (state.flags.imeUiMode != ImeUiMode.CLIPBOARD || prefs.clipboard.historyHideOnNextTextField.get()) {
+                        if (state.flags.imeUiMode != ImeUiMode.CLIPBOARD || imePrefs.clipboard.historyHideOnNextTextField.get()) {
                             ImeUiMode.TEXT
                         } else {
                             state.flags.imeUiMode
@@ -236,12 +236,12 @@ class ImeController(
                         type is EditorType.Text && !type.isPassword && !type.isWeb && type.shouldAutoCorrect
                     )
                     .withIncognitoMode(
-                        when (prefs.suggestion.incognitoMode.get()) {
+                        when (imePrefs.suggestion.incognitoMode.get()) {
                             IncognitoMode.FORCE_OFF -> false
                             IncognitoMode.FORCE_ON -> true
                             IncognitoMode.DYNAMIC_ON_OFF -> {
                                 editor.info.noPersonalizedLearning ||
-                                    prefs.suggestion.forceIncognitoModeFromDynamic.get()
+                                    imePrefs.suggestion.forceIncognitoModeFromDynamic.get()
                             }
                         }
                     )
@@ -490,7 +490,7 @@ class ImeController(
                     state.editor.performClipboardPasteMedia(item)
                 }
             }.also {
-                if (prefs.clipboard.historyHideOnPaste.get()) {
+                if (imePrefs.clipboard.historyHideOnPaste.get()) {
                     state = state.copy(
                         flags = state.flags.withImeUiMode(ImeUiMode.TEXT)
                     )
@@ -529,7 +529,7 @@ class ImeController(
         }
 
         fun cycleInputShiftState(isDoubleTap: Boolean) {
-            val shiftKeyBehavior = prefs.typing.shiftKeyBehavior.get()
+            val shiftKeyBehavior = imePrefs.typing.shiftKeyBehavior.get()
             val oldInputShiftState = state.flags.inputShiftState
             val newInputShiftState = when (shiftKeyBehavior) {
                 ShiftKeyBehavior.CAPSLOCK_BY_DOUBLE_TAP -> when {
@@ -564,7 +564,7 @@ class ImeController(
             val isPeekOngoing = false // TODO
             if (state.flags.inputShiftState == InputShiftState.CAPS_LOCK || isPeekOngoing) return
             val capsMode = state.editor.getEffectiveCapsMode(state.content)
-            val shift = prefs.typing.autoCapitalization.get() && capsMode != EditorCapsMode.NONE
+            val shift = imePrefs.typing.autoCapitalization.get() && capsMode != EditorCapsMode.NONE
                 // && subtypeManager.activeSubtype.primaryLocale.supportsCapitalization
             val inputShiftState = when {
                 shift -> InputShiftState.SHIFTED_AUTOMATIC

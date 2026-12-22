@@ -32,10 +32,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.showLongToast
 import org.florisboard.ime.keyboard3.interaction.showShortToast
@@ -48,7 +48,7 @@ import java.util.*
 
 @Composable
 fun AndroidLocalesScreen() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val context = LocalContext.current
     val interactionController = LocalInteractionController.current
     val scope = rememberCoroutineScope()
@@ -89,7 +89,7 @@ fun AndroidLocalesScreen() {
             )
         },
     ) { contentPadding ->
-        val displayLanguageNamesIn by prefs.localization.displayLanguageNamesIn.collectAsState()
+        val displayLanguageNamesIn by imePrefs.localization.displayLanguageNamesIn.collectAsState()
 
         SelectionContainer(modifier = Modifier.fillMaxWidth()) {
             LazyColumn(

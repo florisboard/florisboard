@@ -32,8 +32,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.vectorResource
 import dev.patrickgold.florisboard.R
+import dev.patrickgold.florisboard.app.AppPreferenceStore
 import dev.patrickgold.florisboard.app.AppTheme
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
@@ -48,6 +48,7 @@ import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import dev.patrickgold.jetpref.datastore.ui.isMaterialYou
 import dev.patrickgold.jetpref.datastore.ui.listPrefEntries
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.language.DisplayLanguageNamesIn
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.stringRes
@@ -55,7 +56,8 @@ import org.florisboard.lib.snygg.color.ColorMappings
 
 @Composable
 fun OtherScreen() {
-    val prefs by FlorisPreferenceStore
+    val appPrefs by AppPreferenceStore
+    val imePrefs by ImePreferenceStore
     val navController = LocalNavController.current
     val context = LocalContext.current
 
@@ -67,14 +69,14 @@ fun OtherScreen() {
             SegmentedListColumn {
                 val count = 6
                 ListPreference(
-                    prefs.other.settingsTheme,
+                    appPrefs.settings.theme,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     icon = Icons.Default.Palette,
                     title = stringRes(R.string.pref__other__settings_theme__label),
                     entries = enumDisplayEntriesOf(AppTheme::class),
                 )
                 ColorPickerPreference(
-                    pref = prefs.other.accentColor,
+                    pref = appPrefs.settings.accentColor,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.pref__other__settings_accent_color__label),
                     defaultValueLabel = stringRes(R.string.action__default),
@@ -91,7 +93,7 @@ fun OtherScreen() {
                     },
                 )
                 ListPreference(
-                    prefs.other.settingsLanguage,
+                    appPrefs.settings.language,
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     icon = Icons.Default.Language,
                     title = stringRes(R.string.pref__other__settings_language__label),
@@ -145,7 +147,7 @@ fun OtherScreen() {
                                     label = stringRes(R.string.settings__system_default),
                                 )
                             } else {
-                                val displayLanguageNamesIn by prefs.localization.displayLanguageNamesIn.collectAsState()
+                                val displayLanguageNamesIn by imePrefs.localization.displayLanguageNamesIn.collectAsState()
                                 val locale = FlorisLocale.fromTag(languageTag)
                                 entry(
                                     locale.languageTag(), when (displayLanguageNamesIn) {
@@ -158,7 +160,7 @@ fun OtherScreen() {
                     },
                 )
                 SwitchPreference(
-                    prefs.other.showAppIcon,
+                    appPrefs.settings.showAppIcon,
                     shapes = ListItemDefaults.segmentedShapes(3, count),
                     icon = Icons.Default.Preview,
                     title = stringRes(R.string.pref__other__show_app_icon__label),

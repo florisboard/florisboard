@@ -38,8 +38,6 @@ import androidx.core.app.ShareCompat
 import androidx.core.content.FileProvider
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.components.FlorisBottomBar
 import dev.patrickgold.florisboard.app.components.FlorisBottomBarPrimaryButton
@@ -52,6 +50,8 @@ import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.runtime.AndroidAppDataStorage
 import dev.patrickgold.jetpref.datastore.runtime.FileBasedStorage
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.backup.BackupArchiveFilter
 import org.florisboard.ime.backup.BackupArchiveMetadata
 import org.florisboard.ime.backup.BackupDefaults
@@ -131,9 +131,9 @@ fun BackupScreen() {
         if (filter.inclPrefs) {
             val prefRef = backupDirRef
                 .subRef(AndroidAppDataStorage.JETPREF_DIR_NAME)
-                .subRef("${FlorisPreferenceModel.NAME}.${AndroidAppDataStorage.JETPREF_FILE_EXT}")
+                .subRef("${ImePreferenceModel.NAME}.${AndroidAppDataStorage.JETPREF_FILE_EXT}")
             val (prefPath = path) = storage.resolve(prefRef)
-            FlorisPreferenceStore.export(FileBasedStorage(prefPath.toString())).getOrThrow()
+            ImePreferenceStore.export(FileBasedStorage(prefPath.toString())).getOrThrow()
         }
         if (filter.includesAnyExtension()) {
             extensionController.backup(

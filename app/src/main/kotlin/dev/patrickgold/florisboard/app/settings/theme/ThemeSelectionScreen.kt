@@ -40,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.resetColors
@@ -48,6 +47,7 @@ import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.extension.ExtensionComponentName
 import org.florisboard.lib.compose.stringRes
 
@@ -58,7 +58,7 @@ enum class ThemeSelectionScreenAction(val id: String) {
 
 @Composable
 fun ThemeSelectionScreen(action: ThemeSelectionScreenAction?) {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val themeController = LocalThemeController.current
     val scope = rememberCoroutineScope()
 
@@ -72,8 +72,8 @@ fun ThemeSelectionScreen(action: ThemeSelectionScreenAction?) {
     val themeIndex by themeController.effectiveThemeIndex.collectAsState()
     val themeIdPref = remember(action) {
         when (action) {
-            ThemeSelectionScreenAction.SELECT_DAY -> prefs.theme.dayThemeId
-            ThemeSelectionScreenAction.SELECT_NIGHT -> prefs.theme.nightThemeId
+            ThemeSelectionScreenAction.SELECT_DAY -> imePrefs.theme.dayThemeId
+            ThemeSelectionScreenAction.SELECT_NIGHT -> imePrefs.theme.nightThemeId
         }
     }
 

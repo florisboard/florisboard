@@ -21,7 +21,6 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.lib.UnicodeCtrlChar
 import dev.patrickgold.jetpref.material.ui.ColorRepresentation
-import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.kotlin.simpleNameOrEnclosing
 import org.florisboard.lib.snygg.Snygg
 import org.florisboard.lib.snygg.SnyggElementRule

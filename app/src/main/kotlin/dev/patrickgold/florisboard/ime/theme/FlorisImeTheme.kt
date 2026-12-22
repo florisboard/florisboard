@@ -25,10 +25,10 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.text.TextStyle
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.lib.snygg.ui.ProvideSnyggTheme
 import org.florisboard.lib.snygg.ui.rememberSnyggTheme
 
@@ -38,8 +38,8 @@ fun FlorisImeTheme(content: @Composable () -> Unit) {
     val themeController = LocalThemeController.current
     val windowController = LocalWindowController.current
 
-    val prefs by FlorisPreferenceStore
-    val accentColor by prefs.theme.accentColor.collectAsState()
+    val imePrefs by ImePreferenceStore
+    val accentColor by imePrefs.theme.accentColor.collectAsState()
 
     val activeTheme by themeController.effectiveTheme.collectAsState()
 

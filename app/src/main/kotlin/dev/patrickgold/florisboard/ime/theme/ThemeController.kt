@@ -17,7 +17,6 @@
 package dev.patrickgold.florisboard.ime.theme
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.lib.util.TimeUtils.javaLocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +29,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.extension.ExtensionComponentName
 import org.florisboard.ime.extension.ExtensionController
 import org.florisboard.ime.extension.ThemeExtension
@@ -63,7 +63,7 @@ class ThemeController(
     extensionController: ExtensionController,
     initialSystemThemeMode: SystemThemeMode = SystemThemeMode.UNKNOWN,
 ) {
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
 
     val activeSystemThemeMode = MutableStateFlow(initialSystemThemeMode)
@@ -90,10 +90,10 @@ class ThemeController(
     }
 
     private val effectiveThemeMode = combine(
-        prefs.theme.mode.asFlow(),
+        imePrefs.theme.mode.asFlow(),
         activeSystemThemeMode,
-        prefs.theme.sunriseTime.asFlow(),
-        prefs.theme.sunsetTime.asFlow(),
+        imePrefs.theme.sunriseTime.asFlow(),
+        imePrefs.theme.sunsetTime.asFlow(),
         effectiveLocalTime,
     ) { themeMode, systemThemeMode, sunriseTime, sunsetTime, localTime ->
         when (themeMode) {
@@ -117,8 +117,8 @@ class ThemeController(
 
     private val effectiveThemeName = combine(
         effectiveThemeMode,
-        prefs.theme.dayThemeId.asFlow(),
-        prefs.theme.nightThemeId.asFlow(),
+        imePrefs.theme.dayThemeId.asFlow(),
+        imePrefs.theme.nightThemeId.asFlow(),
         activePreviewThemeId,
     ) { themeMode, dayThemeId, nightThemeId, previewThemeId ->
         previewThemeId ?: when (themeMode) {

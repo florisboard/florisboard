@@ -86,7 +86,6 @@ import dev.patrickgold.jetpref.material.ui.JetPrefTextField
 import dev.patrickgold.jetpref.material.ui.rememberJetPrefColorPickerState
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
-import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.compose.DpSizeSaver
 import org.florisboard.lib.compose.FlorisChip
 import org.florisboard.lib.compose.FlorisIconButton

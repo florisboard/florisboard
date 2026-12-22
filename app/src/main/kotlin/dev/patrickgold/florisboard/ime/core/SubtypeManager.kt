@@ -17,13 +17,13 @@
 package dev.patrickgold.florisboard.ime.core
 
 import android.content.Context
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.devtools.flogDebug
 import org.florisboard.lib.kotlin.collectLatestIn
 
@@ -38,7 +38,7 @@ val SubtypeJsonConfig = Json {
  * helper methods for the in-keyboard language switch process.
  */
 class SubtypeManager(context: Context) {
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val scope = CoroutineScope(Dispatchers.Default)
 
     val subtypesFlow: StateFlow<List<Subtype>>
@@ -54,7 +54,7 @@ class SubtypeManager(context: Context) {
         private set(v) { activeSubtypeFlow.value = v }
 
     init {
-        prefs.localization.subtypes.asFlow().collectLatestIn(scope) { listRaw ->
+        imePrefs.localization.subtypes.asFlow().collectLatestIn(scope) { listRaw ->
             flogDebug { listRaw }
             val list = if (listRaw.isNotBlank()) {
                 SubtypeJsonConfig.decodeFromString<List<Subtype>>(listRaw)
@@ -68,7 +68,7 @@ class SubtypeManager(context: Context) {
 
     private fun persistNewSubtypeList(list: List<Subtype>) = scope.launch {
         val listRaw = SubtypeJsonConfig.encodeToString(list)
-        prefs.localization.subtypes.set(listRaw)
+        imePrefs.localization.subtypes.set(listRaw)
     }
 
     /**
@@ -79,10 +79,10 @@ class SubtypeManager(context: Context) {
      *  could be determined.
      */
     private fun evaluateActiveSubtype(list: List<Subtype>) = scope.launch {
-        val activeSubtypeId = prefs.localization.activeSubtypeId.get()
+        val activeSubtypeId = imePrefs.localization.activeSubtypeId.get()
         val subtype = list.find { it.id == activeSubtypeId } ?: list.firstOrNull() ?: Subtype.DEFAULT
         if (subtype.id != activeSubtypeId) {
-            prefs.localization.activeSubtypeId.set(subtype.id)
+            imePrefs.localization.activeSubtypeId.set(subtype.id)
         }
         activeSubtype = subtype
     }
@@ -178,7 +178,7 @@ class SubtypeManager(context: Context) {
         if (triggerNextSubtype) {
             newActiveSubtype = subtypeList.last()
         }
-        prefs.localization.activeSubtypeId.set(newActiveSubtype.id)
+        imePrefs.localization.activeSubtypeId.set(newActiveSubtype.id)
         activeSubtype = newActiveSubtype
     }
 
@@ -201,14 +201,14 @@ class SubtypeManager(context: Context) {
         if (triggerNextSubtype) {
             newActiveSubtype = subtypeList.first()
         }
-        prefs.localization.activeSubtypeId.set(newActiveSubtype.id)
+        imePrefs.localization.activeSubtypeId.set(newActiveSubtype.id)
         activeSubtype = newActiveSubtype
     }
 
     fun switchToSubtypeById(id: Long) = scope.launch {
         if (subtypes.any { it.id == id }) {
             activeSubtype = getSubtypeById(id)!!
-            prefs.localization.activeSubtypeId.set(id)
+            imePrefs.localization.activeSubtypeId.set(id)
         }
     }
 }

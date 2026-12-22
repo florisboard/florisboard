@@ -18,10 +18,10 @@ package dev.patrickgold.florisboard.ime.dictionary
 
 import android.content.Context
 import androidx.room3.Room
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
 import dev.patrickgold.florisboard.lib.FlorisLocale
+import org.florisboard.ime.ImePreferenceStore
 import java.lang.ref.WeakReference
 
 /**
@@ -29,7 +29,7 @@ import java.lang.ref.WeakReference
  */
 class DictionaryManager private constructor(context: Context) {
     private val applicationContext: WeakReference<Context> = WeakReference(context.applicationContext ?: context)
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
 
     private var florisUserDictionaryDatabase: FlorisUserDictionaryDatabase? = null
     private var systemUserDictionaryDatabase: SystemUserDictionaryDatabase? = null
@@ -62,7 +62,7 @@ class DictionaryManager private constructor(context: Context) {
             return emptyList()
         }
         return buildList {
-            if (prefs.dictionary.enableFlorisUserDictionary.get()) {
+            if (imePrefs.dictionary.enableFlorisUserDictionary.get()) {
                 florisDao?.query(word, locale)?.let {
                     for (entry in it) {
                         add(WordSuggestionCandidate(entry.word, confidence = entry.freq / 255.0))
@@ -74,7 +74,7 @@ class DictionaryManager private constructor(context: Context) {
                     }
                 }
             }
-            if (prefs.dictionary.enableSystemUserDictionary.get()) {
+            if (imePrefs.dictionary.enableSystemUserDictionary.get()) {
                 systemDao?.query(word, locale)?.let {
                     for (entry in it) {
                         add(WordSuggestionCandidate(entry.word, confidence = entry.freq / 255.0))
@@ -97,11 +97,11 @@ class DictionaryManager private constructor(context: Context) {
             return false
         }
         var ret = false
-        if (prefs.dictionary.enableFlorisUserDictionary.get()) {
+        if (imePrefs.dictionary.enableFlorisUserDictionary.get()) {
             ret = ret || florisDao?.queryExactFuzzyLocale(word, locale)?.isNotEmpty() ?: false
             ret = ret || florisDao?.queryShortcut(word, locale)?.isNotEmpty() ?: false
         }
-        if (prefs.dictionary.enableSystemUserDictionary.get()) {
+        if (imePrefs.dictionary.enableSystemUserDictionary.get()) {
             ret = ret || systemDao?.queryExactFuzzyLocale(word, locale)?.isNotEmpty() ?: false
             ret = ret || systemDao?.queryShortcut(word, locale)?.isNotEmpty() ?: false
         }
@@ -110,7 +110,7 @@ class DictionaryManager private constructor(context: Context) {
 
     @Synchronized
     fun florisUserDictionaryDao(): UserDictionaryDao? {
-        return if (prefs.dictionary.enableFlorisUserDictionary.get()) {
+        return if (imePrefs.dictionary.enableFlorisUserDictionary.get()) {
             florisUserDictionaryDatabase?.userDictionaryDao()
         } else {
             null
@@ -119,7 +119,7 @@ class DictionaryManager private constructor(context: Context) {
 
     @Synchronized
     fun florisUserDictionaryDatabase(): FlorisUserDictionaryDatabase? {
-        return if (prefs.dictionary.enableFlorisUserDictionary.get()) {
+        return if (imePrefs.dictionary.enableFlorisUserDictionary.get()) {
             florisUserDictionaryDatabase
         } else {
             null
@@ -128,7 +128,7 @@ class DictionaryManager private constructor(context: Context) {
 
     @Synchronized
     fun systemUserDictionaryDao(): UserDictionaryDao? {
-        return if (prefs.dictionary.enableSystemUserDictionary.get()) {
+        return if (imePrefs.dictionary.enableSystemUserDictionary.get()) {
             systemUserDictionaryDatabase?.userDictionaryDao()
         } else {
             null
@@ -137,7 +137,7 @@ class DictionaryManager private constructor(context: Context) {
 
     @Synchronized
     fun systemUserDictionaryDatabase(): SystemUserDictionaryDatabase? {
-        return if (prefs.dictionary.enableSystemUserDictionary.get()) {
+        return if (imePrefs.dictionary.enableSystemUserDictionary.get()) {
             systemUserDictionaryDatabase
         } else {
             null
@@ -148,14 +148,14 @@ class DictionaryManager private constructor(context: Context) {
     fun loadUserDictionariesIfNecessary() {
         val context = applicationContext.get() ?: return
 
-        if (florisUserDictionaryDatabase == null && prefs.dictionary.enableFlorisUserDictionary.get()) {
+        if (florisUserDictionaryDatabase == null && imePrefs.dictionary.enableFlorisUserDictionary.get()) {
             florisUserDictionaryDatabase = Room.databaseBuilder(
                 context,
                 FlorisUserDictionaryDatabase::class.java,
                 FlorisUserDictionaryDatabase.DB_FILE_NAME
             ).allowMainThreadQueries().build()
         }
-        if (systemUserDictionaryDatabase == null && prefs.dictionary.enableSystemUserDictionary.get()) {
+        if (systemUserDictionaryDatabase == null && imePrefs.dictionary.enableSystemUserDictionary.get()) {
             systemUserDictionaryDatabase = SystemUserDictionaryDatabase(context)
         }
     }

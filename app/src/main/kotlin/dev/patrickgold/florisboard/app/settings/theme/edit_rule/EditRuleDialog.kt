@@ -42,7 +42,7 @@ import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import dev.patrickgold.jetpref.material.ui.JetPrefDropdown
 import dev.patrickgold.jetpref.material.ui.JetPrefTextField
-import org.florisboard.ime.theme.editor.ThemeEditorLevel
+import dev.patrickgold.florisboard.app.settings.theme.ThemeEditorLevel
 import org.florisboard.lib.compose.FlorisChip
 import org.florisboard.lib.compose.florisHorizontalScroll
 import org.florisboard.lib.compose.stringRes

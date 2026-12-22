@@ -23,7 +23,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.NoBackupPreferenceStore
 import dev.patrickgold.florisboard.app.Routes
@@ -39,6 +38,7 @@ import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import kotlinx.coroutines.launch
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.showLongToast
 import org.florisboard.ime.smartbar.quickaction.QuickActionArrangement
@@ -52,7 +52,7 @@ class DebugOnPurposeCrashException : Exception(
 
 @Composable
 fun DevtoolsScreen() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val noBackupPrefs by NoBackupPreferenceStore
     val interactionController = LocalInteractionController.current
     val navController = LocalNavController.current
@@ -70,128 +70,128 @@ fun DevtoolsScreen() {
             )
 
             SpotlightSwitchPreference(
-                prefs.devtools.enabled,
+                imePrefs.devtools.enabled,
                 title = stringRes(R.string.devtools__enabled__label),
             )
 
             SegmentedListColumn(title = stringRes(R.string.devtools__title)) {
                 val count = 13
                 SwitchPreference(
-                    prefs.devtools.showPrimaryClip,
+                    imePrefs.devtools.showPrimaryClip,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = stringRes(R.string.devtools__show_primary_clip__label),
                     summary = stringRes(R.string.devtools__show_primary_clip__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 SwitchPreference(
-                    prefs.devtools.showInputStateOverlay,
+                    imePrefs.devtools.showInputStateOverlay,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.devtools__show_input_state_overlay__label),
                     summary = stringRes(R.string.devtools__show_input_state_overlay__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 SwitchPreference(
-                    prefs.devtools.showSpellingOverlay,
+                    imePrefs.devtools.showSpellingOverlay,
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     title = stringRes(R.string.devtools__show_spelling_overlay__label),
                     summary = stringRes(R.string.devtools__show_spelling_overlay__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 SwitchPreference(
-                    prefs.devtools.showInlineAutofillOverlay,
+                    imePrefs.devtools.showInlineAutofillOverlay,
                     shapes = ListItemDefaults.segmentedShapes(3, count),
                     title = stringRes(R.string.devtools__show_inline_autofill_overlay__label),
                     summary = stringRes(R.string.devtools__show_inline_autofill_overlay__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                     visibleIf = { AndroidVersion.ATLEAST_API30_R },
                 )
                 SwitchPreference(
-                    prefs.devtools.showKeyTouchBoundaries,
+                    imePrefs.devtools.showKeyTouchBoundaries,
                     shapes = ListItemDefaults.segmentedShapes(4, count),
                     title = stringRes(R.string.devtools__show_key_touch_boundaries__label),
                     summary = stringRes(R.string.devtools__show_key_touch_boundaries__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 SwitchPreference(
-                    prefs.devtools.showDragAndDropHelpers,
+                    imePrefs.devtools.showDragAndDropHelpers,
                     shapes = ListItemDefaults.segmentedShapes(5, count),
                     title = stringRes(R.string.devtools__show_drag_and_drop_helpers__label),
                     summary = stringRes(R.string.devtools__show_drag_and_drop_helpers__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 Preference(
                     onClick = { setShowDialog(true) },
                     shapes = ListItemDefaults.segmentedShapes(6, count),
                     title = stringRes(R.string.devtools__clear_udm_internal_database__label),
                     summary = stringRes(R.string.devtools__clear_udm_internal_database__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 val successMsg = stringRes(R.string.devtools__reset_quick_actions_to_default__toast_success)
                 Preference(
                     onClick = {
                         scope.launch {
-                            prefs.smartbar.actionArrangement.set(QuickActionArrangement.Default)
+                            imePrefs.smartbar.actionArrangement.set(QuickActionArrangement.Default)
                             interactionController.showLongToast(successMsg)
                         }
                     },
                     shapes = ListItemDefaults.segmentedShapes(7, count),
                     title = stringRes(R.string.devtools__reset_quick_actions_to_default__label),
                     summary = stringRes(R.string.devtools__reset_quick_actions_to_default__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 Preference(
                     onClick = { scope.launch { noBackupPrefs.isImeSetUp.set(false) } },
                     shapes = ListItemDefaults.segmentedShapes(8, count),
                     title = stringRes(R.string.devtools__reset_flag__label, "flag_name" to "isImeSetUp"),
                     summary = stringRes(R.string.devtools__reset_flag_is_ime_set_up__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 Preference(
                     onClick = { throw DebugOnPurposeCrashException() },
                     shapes = ListItemDefaults.segmentedShapes(9, count),
                     title = stringRes(R.string.devtools__test_crash_report__label),
                     summary = stringRes(R.string.devtools__test_crash_report__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 Preference(
                     onClick = { navController.navigate(Routes.Devtools.ExportDebugLog) },
                     shapes = ListItemDefaults.segmentedShapes(10, count),
                     title = "Debug log",
                     summary = "View and export the debug log",
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 SwitchPreference(
-                    prefs.glide.enabled,
+                    imePrefs.glide.enabled,
                     shapes = ListItemDefaults.segmentedShapes(11, count),
                     title = "prefs.glide.enabled (debug)",
                     summaryOn = "This impacts your performance and may trigger the all keys invisible bug!",
                     summaryOff = "Recommended to keep this off!",
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 SwitchPreference(
-                    prefs.emoji.experimentalEmojiSearchEnabled,
+                    imePrefs.emoji.experimentalEmojiSearchEnabled,
                     shapes = ListItemDefaults.segmentedShapes(12, count),
                     title = "prefs.emoji.experimentalEmojiSearchEnabled",
                     summary = "Enables the technical PoC UI of emoji search. No proper UX yet!",
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
             }
 
             SegmentedListColumn(title = stringRes(R.string.devtools__group_ime_window_tools__title)) {
                 val count = 2
                 SwitchPreference(
-                    prefs.devtools.showWindowResizeHandleBoundaries,
+                    imePrefs.devtools.showWindowResizeHandleBoundaries,
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     title = stringRes(R.string.devtools__show_window_resize_handle_boundaries__label),
                     summary = stringRes(R.string.devtools__show_window_resize_handle_boundaries__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 val successMsg = stringRes(R.string.devtools__reset_window_config__toast_success)
                 val failureMsg = stringRes(R.string.devtools__reset_window_config__toast_failure)
                 Preference(
                     onClick = {
                         scope.launch {
-                            prefs.keyboard.windowConfig.reset().fold(
+                            imePrefs.keyboard.windowConfig.reset().fold(
                                 onSuccess = {
                                     interactionController.showLongToast(successMsg)
                                 },
@@ -207,7 +207,7 @@ fun DevtoolsScreen() {
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.devtools__reset_window_config__label),
                     summary = stringRes(R.string.devtools__reset_window_config__summary),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
             }
 
@@ -221,7 +221,7 @@ fun DevtoolsScreen() {
                             Routes.Devtools.AndroidSettings(AndroidSettings.Global.groupId)
                         )
                     },
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 Preference(
                     onClick = {
@@ -231,7 +231,7 @@ fun DevtoolsScreen() {
                     },
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.devtools__android_settings_secure__title),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 Preference(
                     onClick = {
@@ -241,13 +241,13 @@ fun DevtoolsScreen() {
                     },
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     title = stringRes(R.string.devtools__android_settings_system__title),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
                 Preference(
                     onClick = { navController.navigate(Routes.Devtools.AndroidLocales) },
                     shapes = ListItemDefaults.segmentedShapes(3, count),
                     title = stringRes(R.string.devtools__android_locales__title),
-                    enabledIf = { prefs.devtools.enabled isEqualTo true },
+                    enabledIf = { imePrefs.devtools.enabled isEqualTo true },
                 )
             }
 

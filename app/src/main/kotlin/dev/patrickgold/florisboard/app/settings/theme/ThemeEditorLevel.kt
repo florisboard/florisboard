@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.florisboard.ime.theme.editor
+package dev.patrickgold.florisboard.app.settings.theme
 
 /**
  * ThemeEditorLevel indicates if a rule property is intended to be edited by all users (BASIC) or only by advanced users

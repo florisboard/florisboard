@@ -14,16 +14,15 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.media.emoji
+package org.florisboard.ime.media.emoji
 
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.florisboard.ime.ImePreferenceModel
 import org.florisboard.ime.devtools.flogError
-import org.florisboard.ime.media.emoji.Emoji
 
 @Serializable
 data class EmojiHistory(
@@ -76,18 +75,18 @@ data class EmojiHistory(
 object EmojiHistoryHelper {
     private var emojiGuard = Mutex(locked = false)
 
-    suspend fun markEmojiUsed(prefs: FlorisPreferenceModel, emoji: Emoji): Unit = emojiGuard.withLock {
-        if (!prefs.emoji.historyEnabled.get()) {
+    suspend fun markEmojiUsed(imePrefs: ImePreferenceModel, emoji: Emoji): Unit = emojiGuard.withLock {
+        if (!imePrefs.emoji.historyEnabled.get()) {
             return
         }
 
-        val dataMut = prefs.emoji.historyData.get().edit()
-        val pinnedUS = prefs.emoji.historyPinnedUpdateStrategy.get()
-        val recentUS = prefs.emoji.historyRecentUpdateStrategy.get()
-        val pinnedMaxSize = prefs.emoji.historyPinnedMaxSize.get().let { maxSize ->
+        val dataMut = imePrefs.emoji.historyData.get().edit()
+        val pinnedUS = imePrefs.emoji.historyPinnedUpdateStrategy.get()
+        val recentUS = imePrefs.emoji.historyRecentUpdateStrategy.get()
+        val pinnedMaxSize = imePrefs.emoji.historyPinnedMaxSize.get().let { maxSize ->
             if (maxSize == EmojiHistory.MaxSizeUnlimited) Int.MAX_VALUE else maxSize
         }
-        val recentMaxSize = prefs.emoji.historyRecentMaxSize.get().let { maxSize ->
+        val recentMaxSize = imePrefs.emoji.historyRecentMaxSize.get().let { maxSize ->
             if (maxSize == EmojiHistory.MaxSizeUnlimited) Int.MAX_VALUE else maxSize
         }
 
@@ -113,7 +112,7 @@ object EmojiHistoryHelper {
             }
         }
 
-        prefs.emoji.historyData.set(
+        imePrefs.emoji.historyData.set(
             EmojiHistory(
                 pinned = dataMut.pinned.takeWithStrategy(pinnedUS, pinnedMaxSize),
                 recent = dataMut.recent.takeWithStrategy(recentUS, recentMaxSize),
@@ -121,13 +120,13 @@ object EmojiHistoryHelper {
         )
     }
 
-    suspend fun pinEmoji(prefs: FlorisPreferenceModel, emoji: Emoji): Unit = emojiGuard.withLock {
-        if (!prefs.emoji.historyEnabled.get()) {
+    suspend fun pinEmoji(imePrefs: ImePreferenceModel, emoji: Emoji): Unit = emojiGuard.withLock {
+        if (!imePrefs.emoji.historyEnabled.get()) {
             return
         }
 
-        val dataMut = prefs.emoji.historyData.get().edit()
-        val pinnedUS = prefs.emoji.historyPinnedUpdateStrategy.get()
+        val dataMut = imePrefs.emoji.historyData.get().edit()
+        val pinnedUS = imePrefs.emoji.historyPinnedUpdateStrategy.get()
 
         val recentIndex = dataMut.recent.indexOf(emoji)
         if (recentIndex != -1) {
@@ -135,16 +134,16 @@ object EmojiHistoryHelper {
             dataMut.pinned.addWithStrategy(pinnedUS, emoji)
         }
 
-        prefs.emoji.historyData.set(dataMut.build())
+        imePrefs.emoji.historyData.set(dataMut.build())
     }
 
-    suspend fun unpinEmoji(prefs: FlorisPreferenceModel, emoji: Emoji): Unit = emojiGuard.withLock {
-        if (!prefs.emoji.historyEnabled.get()) {
+    suspend fun unpinEmoji(imePrefs: ImePreferenceModel, emoji: Emoji): Unit = emojiGuard.withLock {
+        if (!imePrefs.emoji.historyEnabled.get()) {
             return
         }
 
-        val dataMut = prefs.emoji.historyData.get().edit()
-        val recentUS = prefs.emoji.historyRecentUpdateStrategy.get()
+        val dataMut = imePrefs.emoji.historyData.get().edit()
+        val recentUS = imePrefs.emoji.historyRecentUpdateStrategy.get()
 
         val pinnedIndex = dataMut.pinned.indexOf(emoji)
         if (pinnedIndex != -1) {
@@ -152,15 +151,15 @@ object EmojiHistoryHelper {
             dataMut.recent.addWithStrategy(recentUS, emoji)
         }
 
-        prefs.emoji.historyData.set(dataMut.build())
+        imePrefs.emoji.historyData.set(dataMut.build())
     }
 
-    suspend fun moveEmoji(prefs: FlorisPreferenceModel, emoji: Emoji, offset: Int): Unit = emojiGuard.withLock {
-        if (!prefs.emoji.historyEnabled.get() || offset == 0) {
+    suspend fun moveEmoji(imePrefs: ImePreferenceModel, emoji: Emoji, offset: Int): Unit = emojiGuard.withLock {
+        if (!imePrefs.emoji.historyEnabled.get() || offset == 0) {
             return
         }
 
-        val dataMut = prefs.emoji.historyData.get().edit()
+        val dataMut = imePrefs.emoji.historyData.get().edit()
 
         val pinnedIndex = dataMut.pinned.indexOf(emoji)
         if (pinnedIndex != -1) {
@@ -172,15 +171,15 @@ object EmojiHistoryHelper {
             }
         }
 
-        prefs.emoji.historyData.set(dataMut.build())
+        imePrefs.emoji.historyData.set(dataMut.build())
     }
 
-    suspend fun removeEmoji(prefs: FlorisPreferenceModel, emoji: Emoji): Unit = emojiGuard.withLock {
-        if (!prefs.emoji.historyEnabled.get()) {
+    suspend fun removeEmoji(imePrefs: ImePreferenceModel, emoji: Emoji): Unit = emojiGuard.withLock {
+        if (!imePrefs.emoji.historyEnabled.get()) {
             return
         }
 
-        val dataMut = prefs.emoji.historyData.get().edit()
+        val dataMut = imePrefs.emoji.historyData.get().edit()
 
         val pinnedIndex = dataMut.pinned.indexOf(emoji)
         if (pinnedIndex != -1) {
@@ -192,23 +191,23 @@ object EmojiHistoryHelper {
             }
         }
 
-        prefs.emoji.historyData.set(dataMut.build())
+        imePrefs.emoji.historyData.set(dataMut.build())
     }
 
-    suspend fun deleteHistory(prefs: FlorisPreferenceModel): Unit = emojiGuard.withLock {
-        if (!prefs.emoji.historyEnabled.get()) {
+    suspend fun deleteHistory(imePrefs: ImePreferenceModel): Unit = emojiGuard.withLock {
+        if (!imePrefs.emoji.historyEnabled.get()) {
             return
         }
-        val dataMut = prefs.emoji.historyData.get().edit()
-        prefs.emoji.historyData.set(EmojiHistory(pinned = dataMut.pinned, listOf()))
+        val dataMut = imePrefs.emoji.historyData.get().edit()
+        imePrefs.emoji.historyData.set(EmojiHistory(pinned = dataMut.pinned, listOf()))
     }
 
-    suspend fun deletePinned(prefs: FlorisPreferenceModel): Unit = emojiGuard.withLock {
-        if (!prefs.emoji.historyEnabled.get()) {
+    suspend fun deletePinned(imePrefs: ImePreferenceModel): Unit = emojiGuard.withLock {
+        if (!imePrefs.emoji.historyEnabled.get()) {
             return
         }
-        val dataMut = prefs.emoji.historyData.get().edit()
-        prefs.emoji.historyData.set(EmojiHistory(pinned = listOf(), dataMut.recent))
+        val dataMut = imePrefs.emoji.historyData.get().edit()
+        imePrefs.emoji.historyData.set(EmojiHistory(pinned = listOf(), dataMut.recent))
     }
 
     private fun MutableList<Emoji>.addWithStrategy(strategy: EmojiHistory.UpdateStrategy, emoji: Emoji) {

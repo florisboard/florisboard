@@ -42,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import dev.patrickgold.florisboard.app.FlorisAppActivity
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.isFullscreenInputRequired
 import dev.patrickgold.florisboard.ime.keyboard3.ImeEditor
 import dev.patrickgold.florisboard.ime.landscapeinput.ExtractedInputRootView
@@ -50,12 +49,12 @@ import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.ime.smartbar.createInlineSuggestionUiStyleBundle
 import dev.patrickgold.florisboard.ime.theme.WallpaperChangeReceiver
 import dev.patrickgold.florisboard.ime.window.ImeRootView
-import dev.patrickgold.florisboard.ime.window.ImeWindowController
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
 import dev.patrickgold.florisboard.lib.util.debugSummarize
 import dev.patrickgold.florisboard.lib.util.launchActivity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.devtools.LogTopic
 import org.florisboard.ime.devtools.flogDebug
@@ -65,6 +64,9 @@ import org.florisboard.ime.devtools.flogWarning
 import org.florisboard.ime.editor.toFlorisEditorInfo
 import org.florisboard.ime.landscapeinput.LandscapeInputUiMode
 import org.florisboard.ime.lifecycle.LifecycleInputMethodService
+import org.florisboard.ime.window.ImeWindowController
+import org.florisboard.ime.window.onComputeInsets
+import org.florisboard.ime.window.onConfigurationChanged
 import org.florisboard.lib.android.AndroidInternalR
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.systemServiceOrNull
@@ -248,7 +250,7 @@ class FlorisImeService : LifecycleInputMethodService() {
         return false
     }
 
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val appContext = inferFlorisApplication()
     val storageController = appContext.storageController
     val clipboardController = appContext.clipboardController
@@ -257,7 +259,7 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     private val subtypeManager by subtypeManager()
 
-    val windowController = ImeWindowController(prefs, lifecycleScope)
+    val windowController = ImeWindowController(imePrefs, lifecycleScope)
 
     private val systemLocalesFlow = MutableStateFlow(LocaleList())
     var resourcesContext by mutableStateOf(this as Context)
@@ -283,7 +285,7 @@ class FlorisImeService : LifecycleInputMethodService() {
         combine(
             systemLocalesFlow,
             subtypeManager.activeSubtypeFlow,
-            prefs.localization.displayKeyboardLabelsInSubtypeLanguage.asFlow(),
+            imePrefs.localization.displayKeyboardLabelsInSubtypeLanguage.asFlow(),
         ) { systemLocales, subtype, shouldUseSubtypeLanguage ->
             systemLocales to (if (shouldUseSubtypeLanguage) subtype.primaryLocale else null)
         }.collectIn(lifecycleScope) { [systemLocales, subtypeLocale] ->
@@ -298,7 +300,7 @@ class FlorisImeService : LifecycleInputMethodService() {
             resourcesContext = createConfigurationContext(config)
         }
 
-        prefs.physicalKeyboard.showOnScreenKeyboard.asFlow().collectIn(lifecycleScope) {
+        imePrefs.physicalKeyboard.showOnScreenKeyboard.asFlow().collectIn(lifecycleScope) {
             updateInputViewShown()
         }
 
@@ -373,7 +375,7 @@ class FlorisImeService : LifecycleInputMethodService() {
         val config = resources.configuration
         return super.onEvaluateInputViewShown()
             || config.keyboard == Configuration.KEYBOARD_NOKEYS
-            || prefs.physicalKeyboard.showOnScreenKeyboard.get()
+            || imePrefs.physicalKeyboard.showOnScreenKeyboard.get()
     }
 
     override fun onUpdateCursorAnchorInfo(cursorAnchorInfo: CursorAnchorInfo?) {
@@ -438,7 +440,7 @@ class FlorisImeService : LifecycleInputMethodService() {
         if (config.orientation != Configuration.ORIENTATION_LANDSCAPE) {
             return false
         }
-        return when (prefs.keyboard.landscapeInputUiMode.get()) {
+        return when (imePrefs.keyboard.landscapeInputUiMode.get()) {
             LandscapeInputUiMode.DYNAMICALLY_SHOW -> super.onEvaluateFullscreenMode()
             LandscapeInputUiMode.NEVER_SHOW -> false
             LandscapeInputUiMode.ALWAYS_SHOW -> true
@@ -453,7 +455,7 @@ class FlorisImeService : LifecycleInputMethodService() {
                 handleStartInputView(editor)
             }
         }
-        when (prefs.keyboard.landscapeInputUiMode.get()) {
+        when (imePrefs.keyboard.landscapeInputUiMode.get()) {
             LandscapeInputUiMode.DYNAMICALLY_SHOW -> super.onUpdateExtractingVisibility(info)
             LandscapeInputUiMode.NEVER_SHOW -> isExtractViewShown = false
             LandscapeInputUiMode.ALWAYS_SHOW -> isExtractViewShown = true
@@ -462,7 +464,7 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreateInlineSuggestionsRequest(uiExtras: Bundle): InlineSuggestionsRequest? {
-        if (!prefs.smartbar.enabled.get() || !prefs.suggestion.api30InlineSuggestionsEnabled.get()) {
+        if (!imePrefs.smartbar.enabled.get() || !imePrefs.suggestion.api30InlineSuggestionsEnabled.get()) {
             flogInfo(LogTopic.IMS_EVENTS) {
                 "Ignoring inline suggestions request because Smartbar and/or inline suggestions are disabled."
             }

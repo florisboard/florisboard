@@ -20,20 +20,20 @@ import android.service.textservice.SpellCheckerService
 import android.view.textservice.SentenceSuggestionsInfo
 import android.view.textservice.SuggestionsInfo
 import android.view.textservice.TextInfo
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.dictionary.DictionaryManager
 import dev.patrickgold.florisboard.ime.nlp.SpellingResult
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.devtools.LogTopic
 import org.florisboard.ime.devtools.flogInfo
 import org.florisboard.ime.language.SpellingLanguageMode
 import org.florisboard.lib.kotlin.map
 
 class FlorisSpellCheckerService : SpellCheckerService() {
-    private val prefs by FlorisPreferenceStore
+    private val imePrefs by ImePreferenceStore
     private val dictionaryManager get() = DictionaryManager.default()
     private val nlpManager by nlpManager()
     private val subtypeManager by subtypeManager()
@@ -67,7 +67,7 @@ class FlorisSpellCheckerService : SpellCheckerService() {
         }
 
         private fun setupSpellingIfNecessary() {
-            val evaluatedSubtype = when (prefs.spelling.languageMode.get()) {
+            val evaluatedSubtype = when (imePrefs.spelling.languageMode.get()) {
                 SpellingLanguageMode.USE_KEYBOARD_SUBTYPES -> {
                     subtypeManager.activeSubtype
                 }
@@ -146,7 +146,7 @@ class FlorisSpellCheckerService : SpellCheckerService() {
             flogInfo(LogTopic.SPELL_EVENTS)
 
             super.onCancel()
-            if (prefs.devtools.showSpellingOverlay.get()) {
+            if (imePrefs.devtools.showSpellingOverlay.get()) {
                 nlpManager.clearDebugOverlay()
             }
         }
@@ -155,7 +155,7 @@ class FlorisSpellCheckerService : SpellCheckerService() {
             flogInfo(LogTopic.SPELL_EVENTS)
 
             super.onClose()
-            if (prefs.devtools.showSpellingOverlay.get()) {
+            if (imePrefs.devtools.showSpellingOverlay.get()) {
                 nlpManager.clearDebugOverlay()
             }
         }
@@ -163,7 +163,7 @@ class FlorisSpellCheckerService : SpellCheckerService() {
         fun SpellingResult.sendToDebugOverlayIfEnabled(
             textInfo: TextInfo,
         ): SpellingResult {
-            if (prefs.devtools.showSpellingOverlay.get()) {
+            if (imePrefs.devtools.showSpellingOverlay.get()) {
                 nlpManager.addToDebugOverlay(textInfo.text, this)
             }
             return this
@@ -172,7 +172,7 @@ class FlorisSpellCheckerService : SpellCheckerService() {
         fun Array<SpellingResult>.sendToDebugOverlayIfEnabled(
             textInfos: Array<out TextInfo>,
         ): Array<SpellingResult> {
-            if (prefs.devtools.showSpellingOverlay.get()) {
+            if (imePrefs.devtools.showSpellingOverlay.get()) {
                 for ([n, info] in this.withIndex()) {
                     nlpManager.addToDebugOverlay(textInfos[n].text, info)
                 }

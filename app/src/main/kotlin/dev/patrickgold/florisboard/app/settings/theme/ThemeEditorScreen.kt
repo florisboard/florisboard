@@ -78,7 +78,7 @@ import com.materialkolor.Contrast
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamiccolor.ColorSpec
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.app.AppPreferenceStore
 import dev.patrickgold.florisboard.app.apptheme.ScreenHorizontalPadding
 import dev.patrickgold.florisboard.app.apptheme.Shapes
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
@@ -108,8 +108,6 @@ import org.florisboard.ime.io.readText
 import org.florisboard.ime.io.writeText
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.showLongToast
-import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
-import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.florisVerticalScroll
 import org.florisboard.lib.compose.rippleClickable
@@ -158,7 +156,7 @@ fun ThemeEditorScreen(
     onUpdate: (ThemeExtension.ThemeComponent) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val prefs by FlorisPreferenceStore
+    val appPrefs by AppPreferenceStore
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val themeController = LocalThemeController.current
@@ -218,9 +216,9 @@ fun ThemeEditorScreen(
         }
     }
 
-    val themeEditorLevel by prefs.theme.editorLevel.collectAsState()
-    val colorRepresentation by prefs.theme.editorColorRepresentation.collectAsState()
-    val displayKbdAfterDialogs by prefs.theme.editorDisplayKbdAfterDialogs.collectAsState()
+    val themeEditorLevel by appPrefs.themeEditor.level.collectAsState()
+    val colorRepresentation by appPrefs.themeEditor.colorRepresentation.collectAsState()
+    val displayKbdAfterDialogs by appPrefs.themeEditor.displayKbdAfterDialogs.collectAsState()
     var oldFocusState by remember { mutableStateOf(false) }
     var snyggRuleToEdit by rememberSaveable(stateSaver = SnyggRule.Saver) { mutableStateOf(null) }
     var snyggPropertyToEdit by remember { mutableStateOf<PropertyInfo?>(null) }

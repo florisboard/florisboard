@@ -28,17 +28,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
+import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.lib.compose.stringRes
 
 @Composable
 fun PhysicalKeyboardScreen() {
-    val prefs by FlorisPreferenceStore
+    val imePrefs by ImePreferenceStore
     val configuration = LocalConfiguration.current
     val physicalKeyboardAttached by remember(configuration) {
         mutableStateOf(configuration.keyboard != Configuration.KEYBOARD_NOKEYS)
@@ -73,7 +73,7 @@ fun PhysicalKeyboardScreen() {
                     )
                 }
                 SwitchPreference(
-                    pref = prefs.physicalKeyboard.showOnScreenKeyboard,
+                    pref = imePrefs.physicalKeyboard.showOnScreenKeyboard,
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     title = stringRes(R.string.physical_keyboard__show_on_screen_keyboard__title),
                     summary = stringRes(R.string.physical_keyboard__show_on_screen_keyboard__summary),
