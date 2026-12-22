@@ -16,6 +16,9 @@
 
 package dev.patrickgold.florisboard.ime.keyboard3.ui
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -35,6 +38,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
@@ -208,6 +212,16 @@ fun ImeKeyboardBox(
                         trackedMultiTapSeq?.takeIf { it.touchKey == touchKey }?.multiTapIndex ?: -1
                     }
                 }
+                // iOS-style key press: quick springy scale-down on touch, bouncy release
+                val pressScale by animateFloatAsState(
+                    targetValue = if (isPressed) 0.93f else 1f,
+                    animationSpec = if (isPressed) {
+                        spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessHigh)
+                    } else {
+                        spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)
+                    },
+                    label = "ImeKeyPressScale",
+                )
                 ImeKeyboardKeyBox(
                     touchKey = touchKey,
                     displayOverride = when {
@@ -229,6 +243,10 @@ fun ImeKeyboardBox(
                                 y = (constraints.maxHeight * touchKey.bounds.topLeft.y + keyMarginVPx).fastRoundToInt(),
                             )
                             layout(placeable.width, placeable.height) { placeable.place(offset) }
+                        }
+                        .graphicsLayer {
+                            scaleX = pressScale
+                            scaleY = pressScale
                         },
                     inputShiftState = inputShiftState,
                 )

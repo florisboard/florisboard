@@ -16,6 +16,10 @@
 
 package dev.patrickgold.florisboard.ime.smartbar
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -26,6 +30,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
@@ -152,6 +158,26 @@ private fun CandidateItem(
 ) {
     var isPressed by remember { mutableStateOf(false) }
 
+    // iOS-style suggestion animation: fade + slight rise when a new word appears, soft scale on press
+    val candidateKey = candidate.text.toString()
+    var appeared by remember(candidateKey) { mutableStateOf(false) }
+    LaunchedEffect(candidateKey) { appeared = true }
+    val appearAlpha by animateFloatAsState(
+        targetValue = if (appeared) 1f else 0f,
+        animationSpec = tween(durationMillis = 180),
+        label = "CandidateAlpha",
+    )
+    val appearOffset by animateFloatAsState(
+        targetValue = if (appeared) 0f else 8f,
+        animationSpec = tween(durationMillis = 220),
+        label = "CandidateOffset",
+    )
+    val pressScale by animateFloatAsState(
+        targetValue = if (isPressed) 0.94f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "CandidatePressScale",
+    )
+
     val elementName = if (candidate is ClipboardSuggestionCandidate) {
         FlorisImeUi.SmartbarCandidateClip
     } else {
@@ -165,6 +191,12 @@ private fun CandidateItem(
         attributes = attributes,
         selector = selector,
         modifier = modifier
+            .graphicsLayer {
+                alpha = appearAlpha
+                translationY = appearOffset * density
+                scaleX = pressScale
+                scaleY = pressScale
+            }
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
