@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.interaction
+package org.florisboard.ime.keyboard3.interaction
 
 import android.content.Context
 import android.media.AudioManager
@@ -31,19 +31,11 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import org.florisboard.ime.ImePreferenceModel
 import org.florisboard.ime.keyboard3.ImeActions
-import org.florisboard.ime.keyboard3.interaction.InteractionController
-import org.florisboard.ime.keyboard3.interaction.InteractionFeedbackOptions
-import org.florisboard.ime.keyboard3.interaction.InteractionKind
-import org.florisboard.ime.keyboard3.interaction.InteractionTimingOptions
-import org.florisboard.ime.keyboard3.interaction.buildInteractionFeedbackOptions
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.systemServiceOrNull
 import org.k3lp.lib.text.K3StringOrDescriptor
@@ -54,91 +46,10 @@ private class AndroidInteractionController(
     val context: WeakReference<Context>,
     val composeView: WeakReference<View>,
     val audioManager: WeakReference<AudioManager>,
-    scope: CoroutineScope,
     imePrefs: ImePreferenceModel,
     systemTimingOptionsFlow: StateFlow<InteractionTimingOptions>,
-) : InteractionController {
-    override val activeSystemTimingOptions: StateFlow<InteractionTimingOptions> = systemTimingOptionsFlow
-
-    override val activeTimingOptions = combine(
-        activeSystemTimingOptions,
-        imePrefs.keyboard.longPressTimeoutUseSystem.asFlow(),
-        imePrefs.keyboard.longPressTimeout.asFlow(),
-        imePrefs.keyboard.multiTapTimeoutUseSystem.asFlow(),
-        imePrefs.keyboard.multiTapTimeout.asFlow(),
-    ) { system, longPressTimeoutUseSystem, longPressTimeout, multiTapTimeOutUseSystem, multiTapTimeout ->
-        InteractionTimingOptions(
-            keyRepeatTimeout = system.keyRepeatTimeout,
-            keyRepeatDelay = system.keyRepeatDelay,
-            longPressTimeout = when {
-                longPressTimeoutUseSystem -> system.longPressTimeout
-                else -> longPressTimeout.milliseconds
-            },
-            multiTapTimeout = when {
-                multiTapTimeOutUseSystem -> system.multiTapTimeout
-                else -> multiTapTimeout.milliseconds
-            },
-            multiPressTimeout = system.multiPressTimeout,
-            doubleTapTimeout = system.doubleTapTimeout,
-        )
-    }.stateIn(scope, SharingStarted.Eagerly, InteractionTimingOptions.Default)
-
-    override val activeFeedbackOptions = combine<Any, InteractionFeedbackOptions>(
-        // Audio
-        imePrefs.inputFeedback.audioEnabled.asFlow(),
-        imePrefs.inputFeedback.audioVolume.asFlow(),
-        imePrefs.inputFeedback.audioFeatKeyPress.asFlow(),
-        imePrefs.inputFeedback.audioFeatKeyPress.asFlow(), // TODO should be release
-        imePrefs.inputFeedback.audioFeatKeyRepeatedAction.asFlow(),
-        imePrefs.inputFeedback.audioFeatKeyLongPress.asFlow(),
-        imePrefs.inputFeedback.audioFeatGestureSwipe.asFlow(),
-        imePrefs.inputFeedback.audioFeatGestureMovingSwipe.asFlow(),
-        // Haptic
-        imePrefs.inputFeedback.hapticEnabled.asFlow(),
-        imePrefs.inputFeedback.hapticFeatKeyPress.asFlow(),
-        imePrefs.inputFeedback.hapticFeatKeyPress.asFlow(), // TODO should be release
-        imePrefs.inputFeedback.hapticFeatKeyRepeatedAction.asFlow(),
-        imePrefs.inputFeedback.hapticFeatKeyLongPress.asFlow(),
-        imePrefs.inputFeedback.hapticFeatGestureSwipe.asFlow(),
-        imePrefs.inputFeedback.hapticFeatGestureMovingSwipe.asFlow(),
-    ) { values ->
-        val audioEnabled = values[0] as Boolean
-        val audioVolume = values[1] as Int
-        val audioKeyPress = values[2] as Boolean
-        val audioKeyRelease = values[3] as Boolean
-        val audioKeyRepeat = values[4] as Boolean
-        val audioLongPress = values[5] as Boolean
-        val audioGestureSwipe = values[6] as Boolean
-        val audioTextHandleMove = values[7] as Boolean
-        val hapticEnabled = values[8] as Boolean
-        val hapticKeyPress = values[9] as Boolean
-        val hapticKeyRelease = values[10] as Boolean
-        val hapticKeyRepeat = values[11] as Boolean
-        val hapticLongPress = values[12] as Boolean
-        val hapticGestureSwipe = values[13] as Boolean
-        val hapticTextHandleMove = values[14] as Boolean
-
-        buildInteractionFeedbackOptions {
-            if (audioEnabled) {
-                setAudioVolume(audioVolume)
-                if (audioKeyPress) enableAudioFeedback(InteractionKind.KeyPress)
-                if (audioKeyRelease) enableAudioFeedback(InteractionKind.KeyRelease)
-                if (audioKeyRepeat) enableAudioFeedback(InteractionKind.KeyRepeat)
-                if (audioLongPress) enableAudioFeedback(InteractionKind.LongPress)
-                if (audioGestureSwipe) enableAudioFeedback(InteractionKind.GestureSwipe)
-                if (audioTextHandleMove) enableAudioFeedback(InteractionKind.TextHandleMove)
-            }
-            if (hapticEnabled) {
-                if (hapticKeyPress) enableHapticFeedback(InteractionKind.KeyPress)
-                if (hapticKeyRelease) enableHapticFeedback(InteractionKind.KeyRelease)
-                if (hapticKeyRepeat) enableHapticFeedback(InteractionKind.KeyRepeat)
-                if (hapticLongPress) enableHapticFeedback(InteractionKind.LongPress)
-                if (hapticGestureSwipe) enableHapticFeedback(InteractionKind.GestureSwipe)
-                if (hapticTextHandleMove) enableHapticFeedback(InteractionKind.TextHandleMove)
-            }
-        }
-    }.stateIn(scope, SharingStarted.Eagerly, InteractionFeedbackOptions.Fallback)
-
+    scope: CoroutineScope,
+) : InteractionController(imePrefs, systemTimingOptionsFlow, scope) {
     override fun performAudioFeedback(kind: InteractionKind, output: K3StringOrDescriptor?) {
         val feedbackOptions = activeFeedbackOptions.value
         val composeView = composeView.get() ?: return
@@ -180,12 +91,12 @@ private class AndroidInteractionController(
 
     override suspend fun showToast(
         text: String,
-        type: InteractionController.ToastType,
-    ): InteractionController.ToastHandle {
+        type: ToastType,
+    ): ToastHandle {
         val context = context.get() ?: return ToastHandleImpl.NoToast
         val duration = when (type) {
-            InteractionController.ToastType.SHORT -> Toast.LENGTH_SHORT
-            InteractionController.ToastType.LONG -> Toast.LENGTH_LONG
+            ToastType.SHORT -> Toast.LENGTH_SHORT
+            ToastType.LONG -> Toast.LENGTH_LONG
         }
         return withContext(Dispatchers.Main.immediate) {
             val toast = Toast.makeText(context, text, duration)
@@ -214,7 +125,7 @@ private class AndroidInteractionController(
         }
     }
 
-    private class ToastHandleImpl(val toast: Toast?) : InteractionController.ToastHandle {
+    private class ToastHandleImpl(val toast: Toast?) : ToastHandle {
         override suspend fun hide() {
             toast?.cancel()
         }
@@ -245,9 +156,9 @@ fun rememberAndroidInteractionController(
             WeakReference(context),
             WeakReference(composeView),
             WeakReference(audioManager),
-            scope,
             imePrefs,
             systemTimingOptionsFlow.asStateFlow(),
+            scope,
         )
     }
 }

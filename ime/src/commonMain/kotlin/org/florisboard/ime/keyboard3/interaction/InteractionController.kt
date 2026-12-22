@@ -17,21 +17,106 @@
 package org.florisboard.ime.keyboard3.interaction
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import org.florisboard.ime.ImePreferenceModel
 import org.florisboard.lib.kotlin.CurlyArg
 import org.florisboard.lib.kotlin.curlyFormat
 import org.k3lp.lib.text.K3StringOrDescriptor
+import kotlin.time.Duration.Companion.milliseconds
 
 val LocalInteractionController = staticCompositionLocalOf<InteractionController> {
     error("no touch feedback handler provided")
 }
 
-interface InteractionController {
-    val activeSystemTimingOptions: StateFlow<InteractionTimingOptions>
+abstract class InteractionController(
+    imePrefs: ImePreferenceModel,
+    systemTimingOptionsFlow: StateFlow<InteractionTimingOptions>,
+    scope: CoroutineScope,
+) {
+    val activeSystemTimingOptions: StateFlow<InteractionTimingOptions> = systemTimingOptionsFlow
 
-    val activeTimingOptions: StateFlow<InteractionTimingOptions>
+    val activeTimingOptions = combine(
+        activeSystemTimingOptions,
+        imePrefs.keyboard.longPressTimeoutUseSystem.asFlow(),
+        imePrefs.keyboard.longPressTimeout.asFlow(),
+        imePrefs.keyboard.multiTapTimeoutUseSystem.asFlow(),
+        imePrefs.keyboard.multiTapTimeout.asFlow(),
+    ) { system, longPressTimeoutUseSystem, longPressTimeout, multiTapTimeOutUseSystem, multiTapTimeout ->
+        InteractionTimingOptions(
+            keyRepeatTimeout = system.keyRepeatTimeout,
+            keyRepeatDelay = system.keyRepeatDelay,
+            longPressTimeout = when {
+                longPressTimeoutUseSystem -> system.longPressTimeout
+                else -> longPressTimeout.milliseconds
+            },
+            multiTapTimeout = when {
+                multiTapTimeOutUseSystem -> system.multiTapTimeout
+                else -> multiTapTimeout.milliseconds
+            },
+            multiPressTimeout = system.multiPressTimeout,
+            doubleTapTimeout = system.doubleTapTimeout,
+        )
+    }.stateIn(scope, SharingStarted.Eagerly, InteractionTimingOptions.Default)
 
-    val activeFeedbackOptions: StateFlow<InteractionFeedbackOptions>
+    val activeFeedbackOptions = combine<Any, InteractionFeedbackOptions>(
+        // Audio
+        imePrefs.inputFeedback.audioEnabled.asFlow(),
+        imePrefs.inputFeedback.audioVolume.asFlow(),
+        imePrefs.inputFeedback.audioFeatKeyPress.asFlow(),
+        imePrefs.inputFeedback.audioFeatKeyPress.asFlow(), // TODO should be release
+        imePrefs.inputFeedback.audioFeatKeyRepeatedAction.asFlow(),
+        imePrefs.inputFeedback.audioFeatKeyLongPress.asFlow(),
+        imePrefs.inputFeedback.audioFeatGestureSwipe.asFlow(),
+        imePrefs.inputFeedback.audioFeatGestureMovingSwipe.asFlow(),
+        // Haptic
+        imePrefs.inputFeedback.hapticEnabled.asFlow(),
+        imePrefs.inputFeedback.hapticFeatKeyPress.asFlow(),
+        imePrefs.inputFeedback.hapticFeatKeyPress.asFlow(), // TODO should be release
+        imePrefs.inputFeedback.hapticFeatKeyRepeatedAction.asFlow(),
+        imePrefs.inputFeedback.hapticFeatKeyLongPress.asFlow(),
+        imePrefs.inputFeedback.hapticFeatGestureSwipe.asFlow(),
+        imePrefs.inputFeedback.hapticFeatGestureMovingSwipe.asFlow(),
+    ) { values ->
+        val audioEnabled = values[0] as Boolean
+        val audioVolume = values[1] as Int
+        val audioKeyPress = values[2] as Boolean
+        val audioKeyRelease = values[3] as Boolean
+        val audioKeyRepeat = values[4] as Boolean
+        val audioLongPress = values[5] as Boolean
+        val audioGestureSwipe = values[6] as Boolean
+        val audioTextHandleMove = values[7] as Boolean
+        val hapticEnabled = values[8] as Boolean
+        val hapticKeyPress = values[9] as Boolean
+        val hapticKeyRelease = values[10] as Boolean
+        val hapticKeyRepeat = values[11] as Boolean
+        val hapticLongPress = values[12] as Boolean
+        val hapticGestureSwipe = values[13] as Boolean
+        val hapticTextHandleMove = values[14] as Boolean
+
+        buildInteractionFeedbackOptions {
+            if (audioEnabled) {
+                setAudioVolume(audioVolume)
+                if (audioKeyPress) enableAudioFeedback(InteractionKind.KeyPress)
+                if (audioKeyRelease) enableAudioFeedback(InteractionKind.KeyRelease)
+                if (audioKeyRepeat) enableAudioFeedback(InteractionKind.KeyRepeat)
+                if (audioLongPress) enableAudioFeedback(InteractionKind.LongPress)
+                if (audioGestureSwipe) enableAudioFeedback(InteractionKind.GestureSwipe)
+                if (audioTextHandleMove) enableAudioFeedback(InteractionKind.TextHandleMove)
+            }
+            if (hapticEnabled) {
+                if (hapticKeyPress) enableHapticFeedback(InteractionKind.KeyPress)
+                if (hapticKeyRelease) enableHapticFeedback(InteractionKind.KeyRelease)
+                if (hapticKeyRepeat) enableHapticFeedback(InteractionKind.KeyRepeat)
+                if (hapticLongPress) enableHapticFeedback(InteractionKind.LongPress)
+                if (hapticGestureSwipe) enableHapticFeedback(InteractionKind.GestureSwipe)
+                if (hapticTextHandleMove) enableHapticFeedback(InteractionKind.TextHandleMove)
+            }
+        }
+    }.stateIn(scope, SharingStarted.Eagerly, InteractionFeedbackOptions.Fallback)
 
     fun performFeedback(
         kind: InteractionKind,
@@ -46,17 +131,17 @@ interface InteractionController {
         }
     }
 
-    fun performAudioFeedback(
+    abstract fun performAudioFeedback(
         kind: InteractionKind,
         output: K3StringOrDescriptor? = null,
     )
 
-    fun performHapticFeedback(
+    abstract fun performHapticFeedback(
         kind: InteractionKind,
         output: K3StringOrDescriptor? = null,
     )
 
-    suspend fun showToast(text: String, type: ToastType): ToastHandle
+    abstract suspend fun showToast(text: String, type: ToastType): ToastHandle
 
     enum class ToastType {
         SHORT,
