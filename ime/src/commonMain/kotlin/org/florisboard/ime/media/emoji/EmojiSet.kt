@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.media.emoji
+package org.florisboard.ime.media.emoji
 
 @JvmInline
 value class EmojiSet(val emojis: List<Emoji>) {

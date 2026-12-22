@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.text.gestures
+package org.florisboard.ime.gestures
 
 /**
  * Enum for declaring the possible actions for swipe gestures.

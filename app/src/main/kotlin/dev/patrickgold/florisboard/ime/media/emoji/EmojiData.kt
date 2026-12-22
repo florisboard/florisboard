@@ -20,6 +20,10 @@ import android.content.Context
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import org.florisboard.lib.android.bufferedReader
 import io.github.reactivecircus.cache4k.Cache
+import org.florisboard.ime.media.emoji.Emoji
+import org.florisboard.ime.media.emoji.EmojiCategory
+import org.florisboard.ime.media.emoji.EmojiSet
+import org.florisboard.ime.media.emoji.EmojiSkinTone
 import java.util.*
 
 private typealias EmojiDataByCategoryImpl = EnumMap<EmojiCategory, MutableList<EmojiSet>>

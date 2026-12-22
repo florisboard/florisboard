@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastRoundToInt
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.ime.core.DisplayLanguageNamesIn
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.LongPress
@@ -63,6 +62,7 @@ import org.florisboard.ime.keyboard3.touch.SpaceBarMode
 import org.florisboard.ime.keyboard3.touch.TouchKey
 import org.florisboard.ime.keyboard3.touch.TouchLayer
 import org.florisboard.ime.keyboard3.touch.TouchModel
+import org.florisboard.ime.language.DisplayLanguageNamesIn
 import org.florisboard.lib.compose.toMm
 import org.florisboard.lib.snygg.SnyggQueryAttributes
 import org.florisboard.lib.snygg.SnyggSelector

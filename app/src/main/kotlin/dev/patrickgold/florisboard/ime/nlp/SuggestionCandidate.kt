@@ -25,10 +25,10 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.ui.graphics.vector.ImageVector
-import dev.patrickgold.florisboard.ime.media.emoji.Emoji
 import dev.patrickgold.florisboard.lib.util.NetworkUtils
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.ClipboardItemType
+import org.florisboard.ime.media.emoji.Emoji
 
 /**
  * Interface for a candidate item, which is returned by a suggestion provider and used by the UI logic to render

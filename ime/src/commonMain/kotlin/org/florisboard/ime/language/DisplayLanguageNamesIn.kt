@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020-2025 The FlorisBoard Contributors
+ * Copyright (C) 2022-2025 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,10 +14,14 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.landscapeinput
+package org.florisboard.ime.language
 
-enum class LandscapeInputUiMode {
-    NEVER_SHOW,
-    ALWAYS_SHOW,
-    DYNAMICALLY_SHOW;
+/**
+ * DisplayLocalesIn indicates how language names should be visually presented to the user.
+ */
+enum class DisplayLanguageNamesIn {
+    /** Language names are displayed in the locale which is set for the whole device. */
+    SYSTEM_LOCALE,
+    /** Language names are displayed in the locale referred by itself. */
+    NATIVE_LOCALE;
 }

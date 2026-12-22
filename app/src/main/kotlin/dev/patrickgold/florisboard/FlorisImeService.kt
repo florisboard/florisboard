@@ -46,7 +46,6 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.isFullscreenInputRequired
 import dev.patrickgold.florisboard.ime.keyboard3.ImeEditor
 import dev.patrickgold.florisboard.ime.landscapeinput.ExtractedInputRootView
-import dev.patrickgold.florisboard.ime.landscapeinput.LandscapeInputUiMode
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.ime.smartbar.createInlineSuggestionUiStyleBundle
 import dev.patrickgold.florisboard.ime.theme.WallpaperChangeReceiver
@@ -64,6 +63,7 @@ import org.florisboard.ime.devtools.flogError
 import org.florisboard.ime.devtools.flogInfo
 import org.florisboard.ime.devtools.flogWarning
 import org.florisboard.ime.editor.toFlorisEditorInfo
+import org.florisboard.ime.landscapeinput.LandscapeInputUiMode
 import org.florisboard.ime.lifecycle.LifecycleInputMethodService
 import org.florisboard.lib.android.AndroidInternalR
 import org.florisboard.lib.android.AndroidVersion

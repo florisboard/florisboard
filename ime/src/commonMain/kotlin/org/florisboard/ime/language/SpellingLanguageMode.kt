@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024-2025 The FlorisBoard Contributors
+ * Copyright (C) 2020-2025 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,9 +14,12 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.media.emoji
+package org.florisboard.ime.language
 
-enum class EmojiSuggestionType(val prefix: String) {
-    LEADING_COLON(":"),
-    INLINE_TEXT(""),
+/**
+ * Enum for the spelling language modes.
+ */
+enum class SpellingLanguageMode {
+    USE_SYSTEM_LANGUAGES,
+    USE_KEYBOARD_SUBTYPES;
 }

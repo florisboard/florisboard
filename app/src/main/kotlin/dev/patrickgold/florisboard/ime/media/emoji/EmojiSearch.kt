@@ -18,6 +18,7 @@ package dev.patrickgold.florisboard.ime.media.emoji
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.florisboard.ime.media.emoji.Emoji
 import java.util.stream.Collectors
 
 suspend fun List<Emoji>.searchByInput(

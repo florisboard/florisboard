@@ -14,12 +14,10 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.nlp
+package org.florisboard.ime.landscapeinput
 
-/**
- * Enum for the spelling language modes.
- */
-enum class SpellingLanguageMode {
-    USE_SYSTEM_LANGUAGES,
-    USE_KEYBOARD_SUBTYPES;
+enum class LandscapeInputUiMode {
+    NEVER_SHOW,
+    ALWAYS_SHOW,
+    DYNAMICALLY_SHOW;
 }

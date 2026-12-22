@@ -23,6 +23,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.florisboard.ime.devtools.flogError
+import org.florisboard.ime.media.emoji.Emoji
 
 @Serializable
 data class EmojiHistory(

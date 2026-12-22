@@ -17,15 +17,7 @@
 package dev.patrickgold.florisboard.app
 
 import androidx.compose.ui.graphics.Color
-import dev.patrickgold.florisboard.ime.core.DisplayLanguageNamesIn
-import dev.patrickgold.florisboard.ime.core.Subtype
-import dev.patrickgold.florisboard.ime.landscapeinput.LandscapeInputUiMode
-import dev.patrickgold.florisboard.ime.media.emoji.EmojiHairStyle
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiHistory
-import dev.patrickgold.florisboard.ime.media.emoji.EmojiSkinTone
-import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionType
-import dev.patrickgold.florisboard.ime.nlp.SpellingLanguageMode
-import dev.patrickgold.florisboard.ime.text.gestures.SwipeAction
 import dev.patrickgold.florisboard.ime.window.ImeWindowConfig
 import dev.patrickgold.jetpref.datastore.annotations.Preferences
 import dev.patrickgold.jetpref.datastore.jetprefDataStoreOf
@@ -40,6 +32,7 @@ import org.florisboard.ime.clipboard.ClipboardSyncBehavior
 import org.florisboard.ime.editor.IncognitoMode
 import org.florisboard.ime.extension.ExtensionComponentName
 import org.florisboard.ime.extension.extCoreTheme
+import org.florisboard.ime.gestures.SwipeAction
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.ime.keyboard3.interaction.InteractionTimingOptions
 import org.florisboard.ime.keyboard3.touch.FnKeyAction
@@ -47,6 +40,12 @@ import org.florisboard.ime.keyboard3.touch.FnKeyArrangement
 import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import org.florisboard.ime.keyboard3.touch.SpaceBarMode
 import org.florisboard.ime.keyboard3.touch.TouchModelOptions
+import org.florisboard.ime.landscapeinput.LandscapeInputUiMode
+import org.florisboard.ime.language.DisplayLanguageNamesIn
+import org.florisboard.ime.language.SpellingLanguageMode
+import org.florisboard.ime.media.emoji.EmojiHairStyle
+import org.florisboard.ime.media.emoji.EmojiSkinTone
+import org.florisboard.ime.media.emoji.EmojiSuggestionType
 import org.florisboard.ime.smartbar.CandidatesDisplayMode
 import org.florisboard.ime.smartbar.ExtendedActionsPlacement
 import org.florisboard.ime.smartbar.IncognitoDisplayMode
@@ -515,7 +514,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val activeSubtypeId = long(
             key = "localization__active_subtype_id",
-            default = Subtype.DEFAULT.id,
+            default = -1,
         )
         val subtypes = string(
             key = "localization__subtypes",
@@ -706,7 +705,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             "media__emoji_recently_used" -> {
                 val emojiValues = entry.rawValue.split(";")
                 val recent = emojiValues.map {
-                    dev.patrickgold.florisboard.ime.media.emoji.Emoji(it, "", emptyList())
+                    org.florisboard.ime.media.emoji.Emoji(it, "", emptyList())
                 }
                 val data = EmojiHistory(emptyList(), recent)
                 entry.transform(key = "emoji__history_data", rawValue = Json.encodeToString(data))

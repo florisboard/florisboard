@@ -94,6 +94,10 @@ import org.florisboard.ime.editor.emojiCompatReplaceAll
 import org.florisboard.ime.keyboard3.interaction.InteractionKind
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.showShortToast
+import org.florisboard.ime.media.emoji.Emoji
+import org.florisboard.ime.media.emoji.EmojiCategory
+import org.florisboard.ime.media.emoji.EmojiSet
+import org.florisboard.ime.media.emoji.EmojiSkinTone
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.systemService
 import org.florisboard.lib.compose.florisScrollbar

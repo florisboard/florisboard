@@ -54,6 +54,7 @@ import kotlinx.coroutines.launch
 import org.florisboard.ime.editor.FlorisEditorInfo
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.media.emoji.Emoji
 import org.florisboard.lib.snygg.ui.SnyggButton
 import org.florisboard.lib.snygg.ui.SnyggColumn
 import org.florisboard.lib.snygg.ui.SnyggText
