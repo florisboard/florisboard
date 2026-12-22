@@ -29,6 +29,7 @@ kotlin {
 
         withHostTestBuilder {}.configure {}
     }
+
     compilerOptions {
         freeCompilerArgs.set(listOf(
             "-Xconsistent-data-class-copy-visibility",
@@ -41,8 +42,8 @@ kotlin {
 
             api(libs.material.kolor)
 
-            implementation(libs.compose.multiplatform.runtime)
             implementation(libs.compose.multiplatform.foundation)
+            implementation(libs.compose.multiplatform.runtime)
             implementation(libs.compose.multiplatform.material3)
             // TODO: remove and replace with imageVector or XML asset.
             //  This is only used in SnygIcon preview.
