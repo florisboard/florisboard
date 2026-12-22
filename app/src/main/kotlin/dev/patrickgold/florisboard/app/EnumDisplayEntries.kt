@@ -18,8 +18,6 @@ package dev.patrickgold.florisboard.app
 
 import androidx.compose.runtime.Composable
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.app.settings.theme.DisplayKbdAfterDialogs
-import dev.patrickgold.florisboard.app.settings.theme.SnyggLevel
 import dev.patrickgold.florisboard.ime.core.DisplayLanguageNamesIn
 import dev.patrickgold.florisboard.ime.landscapeinput.LandscapeInputUiMode
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiHistory
@@ -31,7 +29,6 @@ import dev.patrickgold.florisboard.ime.smartbar.ExtendedActionsPlacement
 import dev.patrickgold.florisboard.ime.smartbar.IncognitoDisplayMode
 import dev.patrickgold.florisboard.ime.smartbar.SmartbarLayout
 import dev.patrickgold.florisboard.ime.text.gestures.SwipeAction
-import dev.patrickgold.florisboard.ime.theme.PreferredThemeMode
 import dev.patrickgold.florisboard.ime.window.ImeWindowMode
 import dev.patrickgold.jetpref.datastore.ui.ListPreferenceEntry
 import dev.patrickgold.jetpref.datastore.ui.listPrefEntries
@@ -43,6 +40,9 @@ import org.florisboard.ime.keyboard3.hint.LongPressKeyHintPlacement
 import org.florisboard.ime.keyboard3.touch.InputShiftState
 import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import org.florisboard.ime.keyboard3.touch.SpaceBarMode
+import org.florisboard.ime.theme.PreferredThemeMode
+import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
+import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.curlyFormat
 import kotlin.reflect.KClass
@@ -148,22 +148,22 @@ private val ENUM_DISPLAY_ENTRIES = mapOf<Pair<KClass<*>, String>, @Composable ()
             )
         }
     },
-    DisplayKbdAfterDialogs::class to DEFAULT to {
+    ThemeEditorDisplayKbdAfterDialog::class to DEFAULT to {
         listPrefEntries {
             entry(
-                key = DisplayKbdAfterDialogs.ALWAYS,
+                key = ThemeEditorDisplayKbdAfterDialog.ALWAYS,
                 label = stringRes(R.string.enum__display_kbd_after_dialogs__always),
                 description = stringRes(R.string.enum__display_kbd_after_dialogs__always__description),
                 showDescriptionOnlyIfSelected = true,
             )
             entry(
-                key = DisplayKbdAfterDialogs.NEVER,
+                key = ThemeEditorDisplayKbdAfterDialog.NEVER,
                 label = stringRes(R.string.enum__display_kbd_after_dialogs__never),
                 description = stringRes(R.string.enum__display_kbd_after_dialogs__never__description),
                 showDescriptionOnlyIfSelected = true,
             )
             entry(
-                key = DisplayKbdAfterDialogs.REMEMBER,
+                key = ThemeEditorDisplayKbdAfterDialog.REMEMBER,
                 label = stringRes(R.string.enum__display_kbd_after_dialogs__remember),
                 description = stringRes(R.string.enum__display_kbd_after_dialogs__remember__description),
                 showDescriptionOnlyIfSelected = true,
@@ -442,22 +442,22 @@ private val ENUM_DISPLAY_ENTRIES = mapOf<Pair<KClass<*>, String>, @Composable ()
             )
         }
     },
-    SnyggLevel::class to DEFAULT to {
+    ThemeEditorLevel::class to DEFAULT to {
         listPrefEntries {
             entry(
-                key = SnyggLevel.BASIC,
+                key = ThemeEditorLevel.BASIC,
                 label = stringRes(R.string.enum__snygg_level__basic),
                 description = stringRes(R.string.enum__snygg_level__basic__description),
                 showDescriptionOnlyIfSelected = true,
             )
             entry(
-                key = SnyggLevel.ADVANCED,
+                key = ThemeEditorLevel.ADVANCED,
                 label = stringRes(R.string.enum__snygg_level__advanced),
                 description = stringRes(R.string.enum__snygg_level__advanced__description),
                 showDescriptionOnlyIfSelected = true,
             )
             entry(
-                key = SnyggLevel.DEVELOPER,
+                key = ThemeEditorLevel.DEVELOPER,
                 label = stringRes(R.string.enum__snygg_level__developer),
                 description = stringRes(R.string.enum__snygg_level__developer__description),
                 showDescriptionOnlyIfSelected = true,

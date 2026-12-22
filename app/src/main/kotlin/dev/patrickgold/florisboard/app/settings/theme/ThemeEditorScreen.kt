@@ -108,6 +108,8 @@ import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
 import org.florisboard.ime.io.readText
 import org.florisboard.ime.io.writeText
+import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
+import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.florisVerticalScroll
 import org.florisboard.lib.compose.rippleClickable
@@ -216,7 +218,7 @@ fun ThemeEditorScreen(
         }
     }
 
-    val snyggLevel by prefs.theme.editorLevel.collectAsState()
+    val themeEditorLevel by prefs.theme.editorLevel.collectAsState()
     val colorRepresentation by prefs.theme.editorColorRepresentation.collectAsState()
     val displayKbdAfterDialogs by prefs.theme.editorDisplayKbdAfterDialogs.collectAsState()
     var oldFocusState by remember { mutableStateOf(false) }
@@ -311,13 +313,13 @@ fun ThemeEditorScreen(
             } else {
                 delay(250.milliseconds)
                 when (displayKbdAfterDialogs) {
-                    DisplayKbdAfterDialogs.ALWAYS -> {
+                    ThemeEditorDisplayKbdAfterDialog.ALWAYS -> {
                         previewFieldController.focusRequester.requestFocus()
                     }
-                    DisplayKbdAfterDialogs.NEVER -> {
+                    ThemeEditorDisplayKbdAfterDialog.NEVER -> {
                         // Do nothing
                     }
-                    DisplayKbdAfterDialogs.REMEMBER -> {
+                    ThemeEditorDisplayKbdAfterDialog.REMEMBER -> {
                         if (oldFocusState) {
                             previewFieldController.focusRequester.requestFocus()
                         }
@@ -366,7 +368,7 @@ fun ThemeEditorScreen(
                     }
                     SnyggRuleRow(
                         rule = rule,
-                        level = snyggLevel,
+                        level = themeEditorLevel,
                         shapes = ListItemDefaults.segmentedShapes(0, count),
                         showEditBtn = !isVariablesRule,
                         onEditRuleBtnClick = {
@@ -449,10 +451,10 @@ fun ThemeEditorScreen(
                                         contentColor = MaterialTheme.colorScheme.onSurface,
                                     )
                                 },
-                                content = { Text(context.translatePropertyName(propertyName, snyggLevel)) },
+                                content = { Text(context.translatePropertyName(propertyName, themeEditorLevel)) },
                                 supportingContent = {
                                     Text(
-                                        text = context.translatePropertyValue(propertyValue, snyggLevel, colorRepresentation),
+                                        text = context.translatePropertyValue(propertyValue, themeEditorLevel, colorRepresentation),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
@@ -576,7 +578,7 @@ fun ThemeEditorScreen(
         if (ruleToEdit != null) {
             EditRuleDialog(
                 initRule = ruleToEdit,
-                level = snyggLevel,
+                level = themeEditorLevel,
                 onConfirmRule = { oldRule, newRule ->
                     val rules = stylesheetEditor.rules
                     when {
@@ -634,7 +636,7 @@ fun ThemeEditorScreen(
         if (propertyToEdit != null) {
             EditPropertyDialog(
                 initProperty = propertyToEdit,
-                level = snyggLevel,
+                level = themeEditorLevel,
                 colorRepresentation = colorRepresentation,
                 definedVariables = definedVariables,
                 fontNames = fontNames,
@@ -822,7 +824,7 @@ private fun ComponentMetaEditorDialog(
 @Composable
 private fun SnyggRuleRow(
     rule: SnyggRule,
-    level: SnyggLevel,
+    level: ThemeEditorLevel,
     shapes: ListItemShapes,
     showEditBtn: Boolean,
     onEditRuleBtnClick: () -> Unit,
@@ -879,7 +881,7 @@ private fun SnyggRuleRow(
                     if (rule.selector == SnyggSelector.PRESSED) {
                         Selector(
                             text = when (level) {
-                                SnyggLevel.DEVELOPER -> SnyggSelector.PRESSED.id
+                                ThemeEditorLevel.DEVELOPER -> SnyggSelector.PRESSED.id
                                 else -> stringRes(R.string.snygg__rule_selector__pressed)
                             }
                         )
@@ -887,7 +889,7 @@ private fun SnyggRuleRow(
                     if (rule.selector == SnyggSelector.FOCUS) {
                         Selector(
                             text = when (level) {
-                                SnyggLevel.DEVELOPER -> SnyggSelector.FOCUS.id
+                                ThemeEditorLevel.DEVELOPER -> SnyggSelector.FOCUS.id
                                 else -> stringRes(R.string.snygg__rule_selector__focus)
                             }
                         )
@@ -895,7 +897,7 @@ private fun SnyggRuleRow(
                     if (rule.selector == SnyggSelector.HOVER) {
                         Selector(
                             text = when (level) {
-                                SnyggLevel.DEVELOPER -> SnyggSelector.HOVER.id
+                                ThemeEditorLevel.DEVELOPER -> SnyggSelector.HOVER.id
                                 else -> stringRes(R.string.snygg__rule_selector__hover)
                             }
                         )
@@ -903,7 +905,7 @@ private fun SnyggRuleRow(
                     if (rule.selector == SnyggSelector.DISABLED) {
                         Selector(
                             text = when (level) {
-                                SnyggLevel.DEVELOPER -> SnyggSelector.DISABLED.id
+                                ThemeEditorLevel.DEVELOPER -> SnyggSelector.DISABLED.id
                                 else -> stringRes(R.string.snygg__rule_selector__disabled)
                             }
                         )

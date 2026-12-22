@@ -51,7 +51,6 @@ import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
 import dev.patrickgold.florisboard.app.ext.ExtensionImportScreenType
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
-import dev.patrickgold.florisboard.ime.theme.PreferredThemeMode
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.ColorPickerPreference
@@ -61,6 +60,7 @@ import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.datastore.ui.isMaterialYou
 import org.florisboard.ime.extension.ExtensionComponentName
 import org.florisboard.ime.extension.ExtensionType
+import org.florisboard.ime.theme.PreferredThemeMode
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.snygg.color.ColorMappings
 

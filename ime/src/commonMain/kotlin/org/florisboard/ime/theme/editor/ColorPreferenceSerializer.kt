@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 The FlorisBoard Contributors
+ * Copyright (C) 2025-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,10 +14,15 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.theme
+package org.florisboard.ime.theme.editor
 
-enum class SystemThemeMode {
-    UNKNOWN,
-    DAY,
-    NIGHT,
+import androidx.compose.ui.graphics.Color
+import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
+
+object ColorPreferenceSerializer : PreferenceSerializer<Color> {
+    override fun deserialize(value: String): Color {
+        return Color(value.hexToULong())
+    }
+
+    override fun serialize(value: Color): String = value.value.toHexString()
 }

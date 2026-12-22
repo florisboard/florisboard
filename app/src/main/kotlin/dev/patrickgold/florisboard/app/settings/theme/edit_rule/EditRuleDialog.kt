@@ -36,13 +36,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.settings.theme.DialogProperty
-import dev.patrickgold.florisboard.app.settings.theme.SnyggLevel
 import dev.patrickgold.florisboard.app.settings.theme.translateElementName
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import dev.patrickgold.jetpref.material.ui.JetPrefDropdown
 import dev.patrickgold.jetpref.material.ui.JetPrefTextField
+import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.compose.FlorisChip
 import org.florisboard.lib.compose.florisHorizontalScroll
 import org.florisboard.lib.compose.stringRes
@@ -58,7 +58,7 @@ val SnyggEmptyRuleForAdding = SnyggElementRule(elementName = "--select--")
 @Composable
 fun EditRuleDialog(
     initRule: SnyggRule,
-    level: SnyggLevel,
+    level: ThemeEditorLevel,
     onConfirmRule: (oldRule: SnyggRule, newRule: SnyggRule) -> Boolean,
     onDeleteRule: (rule: SnyggRule) -> Unit,
     onDismiss: () -> Unit,
@@ -193,7 +193,7 @@ fun EditRuleDialog(
                         FlorisChip(
                             onClick = { updateCurrentRule(SnyggSelector.PRESSED) },
                             text = when (level) {
-                                SnyggLevel.DEVELOPER -> SnyggSelector.PRESSED.id
+                                ThemeEditorLevel.DEVELOPER -> SnyggSelector.PRESSED.id
                                 else -> stringRes(R.string.snygg__rule_selector__pressed)
                             },
                             selected = selector == SnyggSelector.PRESSED,
@@ -201,7 +201,7 @@ fun EditRuleDialog(
                         FlorisChip(
                             onClick = { updateCurrentRule(SnyggSelector.FOCUS) },
                             text = when (level) {
-                                SnyggLevel.DEVELOPER -> SnyggSelector.FOCUS.id
+                                ThemeEditorLevel.DEVELOPER -> SnyggSelector.FOCUS.id
                                 else -> stringRes(R.string.snygg__rule_selector__focus)
                             },
                             selected = selector == SnyggSelector.FOCUS,
@@ -209,7 +209,7 @@ fun EditRuleDialog(
                         FlorisChip(
                             onClick = { updateCurrentRule(SnyggSelector.HOVER) },
                             text = when (level) {
-                                SnyggLevel.DEVELOPER -> SnyggSelector.HOVER.id
+                                ThemeEditorLevel.DEVELOPER -> SnyggSelector.HOVER.id
                                 else -> stringRes(R.string.snygg__rule_selector__hover)
                             },
                             selected = selector == SnyggSelector.HOVER,
@@ -217,7 +217,7 @@ fun EditRuleDialog(
                         FlorisChip(
                             onClick = { updateCurrentRule(SnyggSelector.DISABLED) },
                             text = when (level) {
-                                SnyggLevel.DEVELOPER -> SnyggSelector.DISABLED.id
+                                ThemeEditorLevel.DEVELOPER -> SnyggSelector.DISABLED.id
                                 else -> stringRes(R.string.snygg__rule_selector__disabled)
                             },
                             selected = selector == SnyggSelector.DISABLED,

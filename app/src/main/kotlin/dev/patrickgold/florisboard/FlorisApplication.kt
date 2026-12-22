@@ -37,7 +37,6 @@ import dev.patrickgold.florisboard.ime.keyboard3.ImeController
 import dev.patrickgold.florisboard.ime.media.emoji.FlorisEmojiCompat
 import dev.patrickgold.florisboard.ime.nlp.NlpManager
 import dev.patrickgold.florisboard.ime.text.gestures.GlideTypingManager
-import dev.patrickgold.florisboard.ime.theme.SystemThemeMode
 import dev.patrickgold.florisboard.ime.theme.ThemeController
 import dev.patrickgold.florisboard.lib.crashutility.CrashUtility
 import dev.patrickgold.jetpref.datastore.runtime.initAndroid
@@ -51,6 +50,7 @@ import org.florisboard.ime.devtools.LogTopic
 import org.florisboard.ime.devtools.flogError
 import org.florisboard.ime.extension.ExtensionController
 import org.florisboard.ime.io.AndroidStorageController
+import org.florisboard.ime.theme.SystemThemeMode
 import org.florisboard.lib.kotlin.io.deleteContentsRecursively
 import org.florisboard.lib.kotlin.tryOrNull
 import org.florisboard.libnative.dummyAdd

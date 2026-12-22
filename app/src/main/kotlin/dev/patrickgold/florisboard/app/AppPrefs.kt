@@ -17,9 +17,6 @@
 package dev.patrickgold.florisboard.app
 
 import androidx.compose.ui.graphics.Color
-import dev.patrickgold.florisboard.app.settings.theme.ColorPreferenceSerializer
-import dev.patrickgold.florisboard.app.settings.theme.DisplayKbdAfterDialogs
-import dev.patrickgold.florisboard.app.settings.theme.SnyggLevel
 import dev.patrickgold.florisboard.ime.core.DisplayLanguageNamesIn
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.InteractionTimingOptions
@@ -36,7 +33,6 @@ import dev.patrickgold.florisboard.ime.smartbar.SmartbarLayout
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionArrangement
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionJsonConfig
 import dev.patrickgold.florisboard.ime.text.gestures.SwipeAction
-import dev.patrickgold.florisboard.ime.theme.PreferredThemeMode
 import dev.patrickgold.florisboard.ime.window.ImeWindowConfig
 import dev.patrickgold.jetpref.datastore.annotations.Preferences
 import dev.patrickgold.jetpref.datastore.jetprefDataStoreOf
@@ -57,6 +53,10 @@ import org.florisboard.ime.keyboard3.touch.FnKeyArrangement
 import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import org.florisboard.ime.keyboard3.touch.SpaceBarMode
 import org.florisboard.ime.keyboard3.touch.TouchModelOptions
+import org.florisboard.ime.theme.PreferredThemeMode
+import org.florisboard.ime.theme.editor.ColorPreferenceSerializer
+import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
+import org.florisboard.ime.theme.editor.ThemeEditorLevel
 
 val FlorisPreferenceStore = jetprefDataStoreOf(FlorisPreferenceModel::class)
 
@@ -674,11 +674,11 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val editorDisplayKbdAfterDialogs = enum(
             key = "theme__editor_display_kbd_after_dialogs",
-            default = DisplayKbdAfterDialogs.REMEMBER,
+            default = ThemeEditorDisplayKbdAfterDialog.REMEMBER,
         )
         val editorLevel = enum(
             key = "theme__editor_level",
-            default = SnyggLevel.ADVANCED,
+            default = ThemeEditorLevel.ADVANCED,
         )
     }
 

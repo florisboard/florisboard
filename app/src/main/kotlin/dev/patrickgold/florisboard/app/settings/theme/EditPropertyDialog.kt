@@ -86,6 +86,7 @@ import dev.patrickgold.jetpref.material.ui.JetPrefTextField
 import dev.patrickgold.jetpref.material.ui.rememberJetPrefColorPickerState
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
+import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.compose.DpSizeSaver
 import org.florisboard.lib.compose.FlorisChip
 import org.florisboard.lib.compose.FlorisIconButton
@@ -180,7 +181,7 @@ private enum class PaddingValue {
 @Composable
 internal fun EditPropertyDialog(
     initProperty: PropertyInfo,
-    level: SnyggLevel,
+    level: ThemeEditorLevel,
     colorRepresentation: ColorRepresentation,
     definedVariables: Map<String, SnyggValue>,
     fontNames: List<String>,
@@ -337,7 +338,7 @@ private fun PropertyNameInput(
     name: String,
     nameValidation: ValidationResult,
     onNameChange: (String) -> Unit,
-    level: SnyggLevel,
+    level: ThemeEditorLevel,
     isAddPropertyDialog: Boolean,
     showSelectAsError: Boolean,
 ) {
@@ -411,7 +412,7 @@ private fun PropertyValueEncoderDropdown(
 private fun PropertyValueEditor(
     value: SnyggValue,
     onValueChange: (SnyggValue) -> Unit,
-    level: SnyggLevel,
+    level: ThemeEditorLevel,
     colorRepresentation: ColorRepresentation,
     definedVariables: Map<String, SnyggValue>,
     fontNames: List<String>,

@@ -27,6 +27,8 @@ import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
 import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.material.ui.ColorRepresentation
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
+import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
+import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.compose.stringRes
 
 private val FineTuneContentPadding = PaddingValues(horizontal = 8.dp)
@@ -46,7 +48,7 @@ fun FineTuneDialog(onDismiss: () -> Unit) {
                 listPref = prefs.theme.editorLevel,
                 shapes = ListItemDefaults.segmentedShapes(0, count),
                 title = stringRes(R.string.settings__theme_editor__fine_tune__level),
-                entries = enumDisplayEntriesOf(SnyggLevel::class),
+                entries = enumDisplayEntriesOf(ThemeEditorLevel::class),
             )
             ListPreference(
                 listPref = prefs.theme.editorColorRepresentation,
@@ -58,7 +60,7 @@ fun FineTuneDialog(onDismiss: () -> Unit) {
                 listPref = prefs.theme.editorDisplayKbdAfterDialogs,
                 shapes = ListItemDefaults.segmentedShapes(2, count),
                 title = stringRes(R.string.settings__theme_editor__fine_tune__display_kbd_after_dialogs),
-                entries = enumDisplayEntriesOf(DisplayKbdAfterDialogs::class),
+                entries = enumDisplayEntriesOf(ThemeEditorDisplayKbdAfterDialog::class),
             )
         }
     }

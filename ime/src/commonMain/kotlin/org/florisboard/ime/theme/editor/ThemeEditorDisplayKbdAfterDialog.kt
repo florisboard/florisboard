@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The FlorisBoard Contributors
+ * Copyright (C) 2022-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.app.settings.theme
+package org.florisboard.ime.theme.editor
 
-import androidx.compose.ui.graphics.Color
-import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
-
-object ColorPreferenceSerializer : PreferenceSerializer<Color> {
-    override fun deserialize(value: String): Color {
-        return Color(value.hexToULong())
-    }
-
-    override fun serialize(value: Color): String = value.value.toHexString()
+/**
+ * DisplayPreviewAfterDialogs indicates if the keyboard should auto-open after closing
+ * any dialog. This is useful because the dialog always hides the keyboard and one may
+ * not want to always press the preview field again.
+ */
+enum class ThemeEditorDisplayKbdAfterDialog {
+    ALWAYS,
+    NEVER,
+    REMEMBER;
 }

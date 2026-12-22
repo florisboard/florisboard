@@ -38,6 +38,9 @@ import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
 import org.florisboard.ime.io.StorageController
 import org.florisboard.ime.io.readText
+import org.florisboard.ime.theme.EffectiveThemeMode
+import org.florisboard.ime.theme.PreferredThemeMode
+import org.florisboard.ime.theme.SystemThemeMode
 import org.florisboard.lib.snygg.SnyggStylesheet
 import org.florisboard.lib.snygg.value.SnyggStaticColorValue
 import java.time.LocalTime

@@ -21,6 +21,7 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.lib.UnicodeCtrlChar
 import dev.patrickgold.jetpref.material.ui.ColorRepresentation
+import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.kotlin.simpleNameOrEnclosing
 import org.florisboard.lib.snygg.Snygg
 import org.florisboard.lib.snygg.SnyggElementRule
@@ -55,13 +56,13 @@ import org.florisboard.lib.snygg.value.SnyggValue
 import org.florisboard.lib.snygg.value.SnyggValueEncoder
 import org.florisboard.lib.snygg.value.SnyggYesValue
 
-internal fun Context.translateElementName(rule: SnyggElementRule, level: SnyggLevel): String {
+internal fun Context.translateElementName(rule: SnyggElementRule, level: ThemeEditorLevel): String {
     return translateElementName(rule.elementName, level) ?: rule.elementName
 }
 
-internal fun Context.translateElementName(element: String, level: SnyggLevel): String? {
+internal fun Context.translateElementName(element: String, level: ThemeEditorLevel): String? {
     return when (level) {
-        SnyggLevel.DEVELOPER -> null
+        ThemeEditorLevel.DEVELOPER -> null
         else -> FlorisImeUi.elementNamesToTranslation[element]?.let { getString(it) }
     }
 }
@@ -107,9 +108,9 @@ private val PropertyNameMap = mapOf(
     "--shape-variant" to R.string.snygg__property_name__var_shape_variant
 )
 
-internal fun Context.translatePropertyName(propertyName: String, level: SnyggLevel): String {
+internal fun Context.translatePropertyName(propertyName: String, level: ThemeEditorLevel): String {
     return when (level) {
-        SnyggLevel.DEVELOPER -> null
+        ThemeEditorLevel.DEVELOPER -> null
         else -> PropertyNameMap[propertyName]
     }.let { resId ->
         when {
@@ -128,7 +129,7 @@ internal fun Context.translatePropertyName(propertyName: String, level: SnyggLev
 
 internal fun Context.translatePropertyValue(
     propertyValue: SnyggValue,
-    level: SnyggLevel,
+    level: ThemeEditorLevel,
     colorRepresentation: ColorRepresentation,
 ): String {
     return when (propertyValue) {
@@ -136,7 +137,7 @@ internal fun Context.translatePropertyValue(
             colorRepresentation.formatColor(propertyValue.color, withAlpha = true)
         }
         else -> when (level) {
-            SnyggLevel.DEVELOPER -> null
+            ThemeEditorLevel.DEVELOPER -> null
             else -> when (propertyValue) {
                 is SnyggDefinedVarValue -> translatePropertyName(propertyValue.key, level)
                 else -> null
