@@ -44,11 +44,11 @@ import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import dev.patrickgold.florisboard.ime.theme.ThemeController
 import dev.patrickgold.florisboard.inferFlorisApplication
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.clipboard.LocalClipboardController
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.snygg.SnyggMissingSchemaException
 import java.text.SimpleDateFormat

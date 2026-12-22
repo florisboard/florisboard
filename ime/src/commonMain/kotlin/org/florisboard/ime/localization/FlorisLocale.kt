@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.lib
+package org.florisboard.ime.localization
 
 import java.util.*
 import kotlinx.serialization.KSerializer
@@ -37,6 +37,7 @@ import kotlinx.serialization.encoding.Encoder
  *
  * @see java.util.Locale
  */
+// TODO: this class is not truly multiplatform yet, and breaks as soon as we add a non-jvm target
 @Serializable(with = FlorisLocale.Serializer::class)
 class FlorisLocale private constructor(val base: Locale) {
     companion object {

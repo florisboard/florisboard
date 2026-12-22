@@ -17,9 +17,9 @@
 package dev.patrickgold.florisboard.ime.media.emoji
 
 import android.content.Context
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import org.florisboard.lib.android.bufferedReader
 import io.github.reactivecircus.cache4k.Cache
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.ime.media.emoji.Emoji
 import org.florisboard.ime.media.emoji.EmojiCategory
 import org.florisboard.ime.media.emoji.EmojiSet

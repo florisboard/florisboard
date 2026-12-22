@@ -23,13 +23,13 @@ import android.view.textservice.TextInfo
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.dictionary.DictionaryManager
 import dev.patrickgold.florisboard.ime.nlp.SpellingResult
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.devtools.LogTopic
 import org.florisboard.ime.devtools.flogInfo
-import org.florisboard.ime.language.SpellingLanguageMode
+import org.florisboard.ime.localization.FlorisLocale
+import org.florisboard.ime.localization.SpellingLanguageMode
 import org.florisboard.lib.kotlin.map
 
 class FlorisSpellCheckerService : SpellCheckerService() {

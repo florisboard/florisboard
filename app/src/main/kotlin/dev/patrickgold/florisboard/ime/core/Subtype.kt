@@ -17,8 +17,8 @@
 package dev.patrickgold.florisboard.ime.core
 
 import dev.patrickgold.florisboard.ime.nlp.latin.LatinLanguageProvider
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import kotlinx.serialization.Serializable
+import org.florisboard.ime.localization.FlorisLocale
 
 /**
  * Data class which represents an user-specified set of language and layout. String representations

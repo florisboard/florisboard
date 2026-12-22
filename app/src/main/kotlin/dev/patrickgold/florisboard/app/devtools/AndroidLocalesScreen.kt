@@ -39,7 +39,7 @@ import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.showLongToast
 import org.florisboard.ime.keyboard3.interaction.showShortToast
-import org.florisboard.ime.language.DisplayLanguageNamesIn
+import org.florisboard.ime.localization.DisplayLanguageNamesIn
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.io.subDir

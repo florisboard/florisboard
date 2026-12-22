@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.florisboard.ime.language
+package org.florisboard.ime.localization
 
 /**
  * DisplayLocalesIn indicates how language names should be visually presented to the user.

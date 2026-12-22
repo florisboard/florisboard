@@ -17,7 +17,7 @@
 package dev.patrickgold.florisboard.ime.nlp
 
 import android.icu.text.BreakIterator
-import dev.patrickgold.florisboard.lib.FlorisLocale
+import org.florisboard.ime.localization.FlorisLocale
 
 @OptIn(ExperimentalStdlibApi::class)
 class BreakIterators {

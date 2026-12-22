@@ -22,11 +22,11 @@ import android.os.Build
 import android.os.Debug
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.lib.titlecase
 import dev.patrickgold.florisboard.lib.util.TimeUtils
 import dev.patrickgold.florisboard.lib.util.UnitUtils
 import dev.patrickgold.florisboard.subtypeManager
 import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.localization.titlecase
 import java.io.BufferedReader
 import java.io.IOException
 import java.io.InputStreamReader

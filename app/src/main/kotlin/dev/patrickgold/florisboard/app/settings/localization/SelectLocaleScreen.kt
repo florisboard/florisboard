@@ -44,12 +44,12 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.app.components.FlorisScreen
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.material.ui.JetPrefListItem
 import org.florisboard.ime.ImePreferenceStore
-import org.florisboard.ime.language.DisplayLanguageNamesIn
+import org.florisboard.ime.localization.DisplayLanguageNamesIn
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.lib.compose.florisScrollbar
 import org.florisboard.lib.compose.stringRes
 

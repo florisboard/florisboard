@@ -25,7 +25,6 @@ import dev.patrickgold.florisboard.ime.keyboard3.extension.loadFoundationKeyboar
 import dev.patrickgold.florisboard.ime.nlp.BreakIterators
 import dev.patrickgold.florisboard.ime.nlp.ClipboardSuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -55,6 +54,7 @@ import org.florisboard.ime.keyboard3.touch.InputShiftState
 import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import org.florisboard.ime.keyboard3.touch.TouchModelCache
 import org.florisboard.ime.keyboard3.touch.TouchModelOptions
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.ime.media.emoji.EmojiSuggestionType
 import org.florisboard.lib.kotlin.collectIn
 import org.k3lp.lib.text.K3Descriptor

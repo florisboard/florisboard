@@ -21,9 +21,9 @@ import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.nlp.EmojiSuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.SuggestionProvider
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import io.github.reactivecircus.cache4k.Cache
 import org.florisboard.ime.ImePreferenceStore
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.ime.media.emoji.EmojiHistoryHelper
 import org.k3lp.runtime.K3Content
 

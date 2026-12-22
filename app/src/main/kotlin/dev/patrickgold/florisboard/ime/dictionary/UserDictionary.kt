@@ -34,8 +34,8 @@ import androidx.room3.Query
 import androidx.room3.RoomDatabase
 import androidx.room3.Update
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.lib.ValidationRule
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.lib.android.readText
 import org.florisboard.lib.android.writeText
 import org.florisboard.lib.kotlin.tryOrNull

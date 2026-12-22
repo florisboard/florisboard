@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.florisboard.ime.language
+package org.florisboard.ime.localization
 
 /**
  * Enum for the spelling language modes.

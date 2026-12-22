@@ -20,8 +20,8 @@ import android.content.Context
 import androidx.room3.Room
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import org.florisboard.ime.ImePreferenceStore
+import org.florisboard.ime.localization.FlorisLocale
 import java.lang.ref.WeakReference
 
 /**

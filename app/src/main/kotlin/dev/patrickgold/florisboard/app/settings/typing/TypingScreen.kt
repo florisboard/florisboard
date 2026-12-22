@@ -45,7 +45,7 @@ import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.editor.IncognitoMode
 import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
-import org.florisboard.ime.language.SpellingLanguageMode
+import org.florisboard.ime.localization.SpellingLanguageMode
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.FlorisErrorCard
 import org.florisboard.lib.compose.stringRes

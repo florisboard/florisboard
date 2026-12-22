@@ -48,12 +48,12 @@ import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyButton
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyboardBox
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import kotlinx.coroutines.launch
 import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.editor.FlorisEditorInfo
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.ime.media.emoji.Emoji
 import org.florisboard.lib.snygg.ui.SnyggButton
 import org.florisboard.lib.snygg.ui.SnyggColumn

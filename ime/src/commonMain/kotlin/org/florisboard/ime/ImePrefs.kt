@@ -39,8 +39,8 @@ import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import org.florisboard.ime.keyboard3.touch.SpaceBarMode
 import org.florisboard.ime.keyboard3.touch.TouchModelOptions
 import org.florisboard.ime.landscapeinput.LandscapeInputUiMode
-import org.florisboard.ime.language.DisplayLanguageNamesIn
-import org.florisboard.ime.language.SpellingLanguageMode
+import org.florisboard.ime.localization.DisplayLanguageNamesIn
+import org.florisboard.ime.localization.SpellingLanguageMode
 import org.florisboard.ime.media.emoji.EmojiHairStyle
 import org.florisboard.ime.media.emoji.EmojiHistory
 import org.florisboard.ime.media.emoji.EmojiSkinTone

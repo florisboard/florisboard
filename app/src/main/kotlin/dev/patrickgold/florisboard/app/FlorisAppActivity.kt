@@ -48,7 +48,6 @@ import dev.patrickgold.florisboard.app.ext.ExtensionImportScreenType
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import dev.patrickgold.florisboard.inferFlorisApplication
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.app.components.LocalPreviewFieldController
 import dev.patrickgold.florisboard.app.components.PreviewKeyboardField
 import dev.patrickgold.florisboard.app.components.rememberPreviewFieldController
@@ -61,6 +60,7 @@ import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.rememberAndroidInteractionController
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.hideAppIcon
 import org.florisboard.lib.android.showAppIcon

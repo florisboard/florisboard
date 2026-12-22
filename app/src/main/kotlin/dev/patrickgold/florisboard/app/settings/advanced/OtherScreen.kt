@@ -39,7 +39,6 @@ import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
-import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.ColorPickerPreference
@@ -49,7 +48,8 @@ import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import dev.patrickgold.jetpref.datastore.ui.isMaterialYou
 import dev.patrickgold.jetpref.datastore.ui.listPrefEntries
 import org.florisboard.ime.ImePreferenceStore
-import org.florisboard.ime.language.DisplayLanguageNamesIn
+import org.florisboard.ime.localization.DisplayLanguageNamesIn
+import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.snygg.color.ColorMappings
