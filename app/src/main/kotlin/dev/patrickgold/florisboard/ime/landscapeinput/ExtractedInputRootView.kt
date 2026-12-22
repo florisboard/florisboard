@@ -45,7 +45,6 @@ import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.rememberAndroidInteractionController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeTheme
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
@@ -55,6 +54,7 @@ import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.devtools.flogError
 import org.florisboard.ime.editor.EditorAction
 import org.florisboard.ime.io.LocalStorageController
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.lib.compose.ProvideLocalizedResources
 import org.florisboard.lib.snygg.ui.SnyggBox
 import org.florisboard.lib.snygg.ui.SnyggButton

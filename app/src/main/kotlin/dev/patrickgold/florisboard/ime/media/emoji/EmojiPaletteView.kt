@@ -86,14 +86,14 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.InteractionKind
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showShortToast
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
 import org.florisboard.ime.editor.emojiCompatMetadataVersion
 import org.florisboard.ime.editor.emojiCompatReplaceAll
+import org.florisboard.ime.keyboard3.interaction.InteractionKind
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.keyboard3.interaction.showShortToast
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.systemService
 import org.florisboard.lib.compose.florisScrollbar

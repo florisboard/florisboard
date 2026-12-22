@@ -55,6 +55,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.florisboard.ime.keyboard3.interaction.InteractionController
+import org.florisboard.ime.keyboard3.interaction.InteractionKind
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.touch.InputShiftState
 import org.florisboard.ime.keyboard3.touch.TouchKey
 import org.florisboard.ime.keyboard3.touch.TouchKeyboard

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.interaction
+package org.florisboard.ime.keyboard3.interaction
 
 import androidx.compose.ui.util.fastCoerceIn
 import kotlin.contracts.InvocationKind

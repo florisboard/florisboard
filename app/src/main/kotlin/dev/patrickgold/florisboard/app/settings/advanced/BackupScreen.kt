@@ -48,8 +48,6 @@ import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.SegmentedRadioListItem
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.datastore.runtime.AndroidAppDataStorage
 import dev.patrickgold.jetpref.datastore.runtime.FileBasedStorage
@@ -67,6 +65,8 @@ import org.florisboard.ime.io.createWorkspace
 import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.ime.io.writeJson
 import org.florisboard.ime.io.zip
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.keyboard3.interaction.showLongToast
 import org.florisboard.lib.android.writeFromFile
 import org.florisboard.lib.compose.stringRes
 

@@ -40,8 +40,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showShortToast
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.florisboard.lib.devtools.Devtools
 import kotlinx.coroutines.launch
@@ -49,6 +47,8 @@ import org.florisboard.lib.compose.FlorisButton
 import dev.patrickgold.florisboard.app.components.FlorisBottomBar
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.LocalClipboardController
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.keyboard3.interaction.showShortToast
 import org.florisboard.lib.compose.florisHorizontalScroll
 import org.florisboard.lib.compose.florisScrollbar
 import org.florisboard.lib.compose.stringRes

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.interaction
+package org.florisboard.ime.keyboard3.interaction
 
 import org.florisboard.ime.keyboard3.ImeActions
 import org.k3lp.lib.text.K3StringOrDescriptor

@@ -43,9 +43,6 @@ import androidx.compose.ui.platform.LocalContext
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showShortToast
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import dev.patrickgold.jetpref.material.ui.JetPrefTextField
@@ -57,6 +54,9 @@ import org.florisboard.ime.io.AndroidStorage
 import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
 import org.florisboard.ime.io.readFromUri
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.keyboard3.interaction.showLongToast
+import org.florisboard.ime.keyboard3.interaction.showShortToast
 import org.florisboard.lib.android.query
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.mimeTypeFilterOf

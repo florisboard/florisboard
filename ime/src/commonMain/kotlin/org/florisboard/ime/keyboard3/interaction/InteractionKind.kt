@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.interaction
+package org.florisboard.ime.keyboard3.interaction
 
 enum class InteractionKind {
     KeyPress,

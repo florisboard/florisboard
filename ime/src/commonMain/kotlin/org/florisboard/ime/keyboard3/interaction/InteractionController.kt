@@ -14,10 +14,9 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3.interaction
+package org.florisboard.ime.keyboard3.interaction
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.InteractionController.ToastHandle
 import kotlinx.coroutines.flow.StateFlow
 import org.florisboard.lib.kotlin.CurlyArg
 import org.florisboard.lib.kotlin.curlyFormat
@@ -69,20 +68,30 @@ interface InteractionController {
     }
 }
 
-suspend fun InteractionController.showShortToast(text: String): ToastHandle {
+suspend fun InteractionController.showShortToast(
+    text: String,
+): InteractionController.ToastHandle {
     return showToast(text, InteractionController.ToastType.SHORT)
 }
 
-suspend fun InteractionController.showShortToast(format: String, vararg args: CurlyArg): ToastHandle {
+suspend fun InteractionController.showShortToast(
+    format: String,
+    vararg args: CurlyArg,
+): InteractionController.ToastHandle {
     val text = format.curlyFormat(*args)
     return showToast(text, InteractionController.ToastType.SHORT)
 }
 
-suspend fun InteractionController.showLongToast(text: String): ToastHandle {
+suspend fun InteractionController.showLongToast(
+    text: String,
+): InteractionController.ToastHandle {
     return showToast(text, InteractionController.ToastType.LONG)
 }
 
-suspend fun InteractionController.showLongToast(format: String, vararg args: CurlyArg): ToastHandle {
+suspend fun InteractionController.showLongToast(
+    format: String,
+    vararg args: CurlyArg,
+): InteractionController.ToastHandle {
     val text = format.curlyFormat(*args)
     return showToast(text, InteractionController.ToastType.LONG)
 }

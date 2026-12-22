@@ -61,8 +61,6 @@ import dev.patrickgold.florisboard.app.components.FlorisConfirmDeleteDialog
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import kotlinx.coroutines.launch
 import org.florisboard.ime.extension.Extension
 import org.florisboard.ime.extension.ExtensionDefaults
@@ -70,6 +68,8 @@ import org.florisboard.ime.extension.LocalExtensionController
 import org.florisboard.ime.extension.ThemeExtension
 import org.florisboard.ime.io.FileRegistry
 import org.florisboard.ime.io.toFlorisRef
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.keyboard3.interaction.showLongToast
 import org.florisboard.lib.compose.stringRes
 
 @Composable

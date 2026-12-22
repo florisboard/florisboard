@@ -83,8 +83,6 @@ import dev.patrickgold.florisboard.app.apptheme.ScreenHorizontalPadding
 import dev.patrickgold.florisboard.app.apptheme.Shapes
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.ext.ExtensionComponentListItem
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import dev.patrickgold.florisboard.ime.theme.ThemeController
@@ -108,6 +106,8 @@ import org.florisboard.ime.io.FlorisRef
 import org.florisboard.ime.io.Storage
 import org.florisboard.ime.io.readText
 import org.florisboard.ime.io.writeText
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.keyboard3.interaction.showLongToast
 import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
 import org.florisboard.ime.theme.editor.ThemeEditorLevel
 import org.florisboard.lib.compose.FlorisIconButton

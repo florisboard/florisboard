@@ -88,8 +88,6 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showShortToast
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyButton
 import dev.patrickgold.florisboard.ime.smartbar.AnimationDuration
 import dev.patrickgold.florisboard.ime.smartbar.VerticalEnterTransition
@@ -109,6 +107,8 @@ import org.florisboard.ime.clipboard.ClipboardItemType
 import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.keyboard3.interaction.showShortToast
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.isOrientationPortrait
 import org.florisboard.lib.android.systemService

@@ -26,12 +26,12 @@ import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.rememberAndroidInteractionController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeTheme
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.io.LocalStorageController
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.lib.compose.ProvideLocalizedResources
 
 /**

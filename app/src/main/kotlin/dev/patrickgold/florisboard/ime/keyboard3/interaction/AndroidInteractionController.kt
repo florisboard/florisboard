@@ -29,7 +29,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.InteractionController.ToastHandle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,6 +39,11 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.keyboard3.interaction.InteractionController
+import org.florisboard.ime.keyboard3.interaction.InteractionFeedbackOptions
+import org.florisboard.ime.keyboard3.interaction.InteractionKind
+import org.florisboard.ime.keyboard3.interaction.InteractionTimingOptions
+import org.florisboard.ime.keyboard3.interaction.buildInteractionFeedbackOptions
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.systemServiceOrNull
 import org.k3lp.lib.text.K3StringOrDescriptor
@@ -174,7 +178,10 @@ private class AndroidInteractionController(
         composeView.performHapticFeedback(hfc)
     }
 
-    override suspend fun showToast(text: String, type: InteractionController.ToastType): ToastHandle {
+    override suspend fun showToast(
+        text: String,
+        type: InteractionController.ToastType,
+    ): InteractionController.ToastHandle {
         val context = context.get() ?: return ToastHandleImpl.NoToast
         val duration = when (type) {
             InteractionController.ToastType.SHORT -> Toast.LENGTH_SHORT
@@ -207,7 +214,7 @@ private class AndroidInteractionController(
         }
     }
 
-    private class ToastHandleImpl(val toast: Toast?) : ToastHandle {
+    private class ToastHandleImpl(val toast: Toast?) : InteractionController.ToastHandle {
         override suspend fun hide() {
             toast?.cancel()
         }

@@ -54,8 +54,6 @@ import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.segmentedErrorColors
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
-import dev.patrickgold.florisboard.ime.keyboard3.interaction.showLongToast
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -78,6 +76,8 @@ import org.florisboard.ime.io.queryFileName
 import org.florisboard.ime.io.readFromUri
 import org.florisboard.ime.io.readJson
 import org.florisboard.ime.io.unzip
+import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.keyboard3.interaction.showLongToast
 import org.florisboard.lib.compose.stringRes
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
