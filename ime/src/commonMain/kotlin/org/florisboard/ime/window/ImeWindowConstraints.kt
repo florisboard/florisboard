@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize

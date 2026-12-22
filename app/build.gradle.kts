@@ -178,7 +178,6 @@ dependencies {
     implementation(libs.androidx.profileinstaller)
     ksp(libs.androidx.room3.compiler)
     implementation(libs.androidx.room3.runtime)
-    implementation(libs.androidx.window.core)
     implementation(libs.cache4k)
     implementation(libs.coil.compose)
     //implementation(libs.coil.gif)

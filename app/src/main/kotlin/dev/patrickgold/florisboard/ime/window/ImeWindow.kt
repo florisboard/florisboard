@@ -69,6 +69,10 @@ import kotlinx.coroutines.delay
 import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.keyboard3.interaction.InteractionKind
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.window.ImeInsets
+import org.florisboard.ime.window.ImeWindowMode
+import org.florisboard.ime.window.ImeWindowProps
+import org.florisboard.ime.window.ImeWindowSpec
 import org.florisboard.lib.compose.ProvideActualLayoutDirection
 import org.florisboard.lib.compose.conditional
 import org.florisboard.lib.compose.drawBorder

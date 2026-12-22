@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpRect
@@ -73,7 +73,7 @@ sealed interface ImeInsets {
                 return Root(
                     boundsDp = boundsDp,
                     boundsPx = boundsPx,
-                    formFactor = ImeFormFactor.of(boundsDp),
+                    formFactor = ImeFormFactor.guess(boundsDp),
                 )
             }
         }

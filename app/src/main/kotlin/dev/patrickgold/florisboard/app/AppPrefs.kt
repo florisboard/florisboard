@@ -18,7 +18,6 @@ package dev.patrickgold.florisboard.app
 
 import androidx.compose.ui.graphics.Color
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiHistory
-import dev.patrickgold.florisboard.ime.window.ImeWindowConfig
 import dev.patrickgold.jetpref.datastore.annotations.Preferences
 import dev.patrickgold.jetpref.datastore.jetprefDataStoreOf
 import dev.patrickgold.jetpref.datastore.model.LocalTime
@@ -56,6 +55,7 @@ import org.florisboard.ime.theme.PreferredThemeMode
 import org.florisboard.ime.theme.editor.ColorPreferenceSerializer
 import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
 import org.florisboard.ime.theme.editor.ThemeEditorLevel
+import org.florisboard.ime.window.ImeWindowConfig
 
 val FlorisPreferenceStore = jetprefDataStoreOf(FlorisPreferenceModel::class)
 

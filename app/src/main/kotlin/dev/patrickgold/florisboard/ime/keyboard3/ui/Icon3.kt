@@ -60,11 +60,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.vectorResource
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.window.ImeWindowMode
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
 import org.florisboard.ime.editor.EditorAction
 import org.florisboard.ime.keyboard3.ImeIcons
 import org.florisboard.ime.keyboard3.touch.InputShiftState
+import org.florisboard.ime.window.ImeWindowMode
 import org.florisboard.lib.compose.icons.ForwardDelete
 import org.florisboard.lib.snygg.SnyggQueryAttributes
 import org.florisboard.lib.snygg.ui.SnyggIcon

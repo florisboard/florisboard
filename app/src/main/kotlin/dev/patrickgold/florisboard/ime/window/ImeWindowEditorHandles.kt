@@ -40,20 +40,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
@@ -62,69 +53,14 @@ import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.delay
+import org.florisboard.ime.window.ImeWindowResizeHandle
+import org.florisboard.ime.window.ImeWindowSpec
 import org.florisboard.lib.compose.conditional
 import org.florisboard.lib.compose.drawableRes
 import org.florisboard.lib.compose.toDp
 import org.florisboard.lib.snygg.ui.SnyggIcon
 import org.florisboard.lib.snygg.ui.SnyggIconButton
 import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
-
-enum class ImeWindowResizeHandle(
-    val left: Boolean = false,
-    val top: Boolean = false,
-    val right: Boolean = false,
-    val bottom: Boolean = false,
-) {
-    LEFT(left = true),
-    TOP_LEFT(top = true, left = true),
-    TOP(top = true),
-    TOP_RIGHT(top = true, right = true),
-    RIGHT(right = true),
-    BOTTOM_RIGHT(bottom = true, right = true),
-    BOTTOM(bottom = true),
-    BOTTOM_LEFT(bottom = true, left = true);
-
-    fun shape(thickness: Dp, cornerRadius: Dp): Shape {
-        return object : Shape {
-            override fun createOutline(
-                size: Size,
-                layoutDirection: LayoutDirection,
-                density: Density,
-            ): Outline = with(density) {
-                val path = Path()
-                val radius = CornerRadius(cornerRadius.toPx(), cornerRadius.toPx())
-
-                if (top || bottom) {
-                    val topLeftOffset = if (bottom) Offset(0f, size.height - thickness.toPx()) else Offset.Zero
-                    path.addRoundRect(
-                        RoundRect(
-                            left = topLeftOffset.x,
-                            top = topLeftOffset.y,
-                            right = topLeftOffset.x + size.width,
-                            bottom = topLeftOffset.y + thickness.toPx(),
-                            cornerRadius = radius,
-                        )
-                    )
-                }
-
-                if (left || right) {
-                    val topLeftOffset = if (right) Offset(size.width - thickness.toPx(), 0f) else Offset.Zero
-                    path.addRoundRect(
-                        RoundRect(
-                            left = topLeftOffset.x,
-                            top = topLeftOffset.y,
-                            right = topLeftOffset.x + thickness.toPx(),
-                            bottom = topLeftOffset.y + size.height,
-                            cornerRadius = radius,
-                        )
-                    )
-                }
-
-                return Outline.Generic(path)
-            }
-        }
-    }
-}
 
 @Composable
 private fun ImeWindowResizeHandle(

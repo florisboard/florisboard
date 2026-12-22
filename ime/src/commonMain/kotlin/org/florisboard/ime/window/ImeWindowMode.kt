@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
 /**
  * The window mode affects the placement and allowable positions of the window within the root window. It is

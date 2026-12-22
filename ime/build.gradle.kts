@@ -43,6 +43,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.lib.kotlin)
+            implementation(projects.lib.compose)
             implementation(projects.lib.snygg)
 
             implementation(libs.androidx.room3.runtime)
@@ -75,6 +76,7 @@ kotlin {
             implementation(libs.androidx.emoji2)
             implementation(libs.androidx.lifecycle.service)
             implementation(libs.androidx.lifecycle.viewmodel.ktx)
+            implementation(libs.androidx.window.core)
         }
     }
 }

@@ -32,6 +32,12 @@ import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.florisboard.ime.window.ImeInsets
+import org.florisboard.ime.window.ImeWindowConfig
+import org.florisboard.ime.window.ImeWindowConstraints
+import org.florisboard.ime.window.ImeWindowMode
+import org.florisboard.ime.window.ImeWindowProps
+import org.florisboard.ime.window.ImeWindowSpec
 import org.florisboard.lib.kotlin.collectIn
 
 /**

@@ -19,7 +19,6 @@ package dev.patrickgold.florisboard.app
 import androidx.compose.runtime.Composable
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiHistory
-import dev.patrickgold.florisboard.ime.window.ImeWindowMode
 import dev.patrickgold.jetpref.datastore.ui.ListPreferenceEntry
 import dev.patrickgold.jetpref.datastore.ui.listPrefEntries
 import dev.patrickgold.jetpref.material.ui.ColorRepresentation
@@ -43,6 +42,7 @@ import org.florisboard.ime.smartbar.SmartbarLayout
 import org.florisboard.ime.theme.PreferredThemeMode
 import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
 import org.florisboard.ime.theme.editor.ThemeEditorLevel
+import org.florisboard.ime.window.ImeWindowMode
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.curlyFormat
 import kotlin.reflect.KClass
