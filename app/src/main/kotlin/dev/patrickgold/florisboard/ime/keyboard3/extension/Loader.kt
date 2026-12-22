@@ -17,7 +17,6 @@
 package dev.patrickgold.florisboard.ime.keyboard3.extension
 
 import dev.patrickgold.florisboard.ime.keyboard3.ImeController
-import dev.patrickgold.florisboard.lib.devtools.flogError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.florisboard.ime.io.FlorisRef
@@ -32,6 +31,7 @@ import org.k3lp.model.K3ImpliedImports
 import org.k3lp.model.K3ImportResolver
 import org.k3lp.model.compileToModel
 import androidx.core.net.toUri
+import org.florisboard.ime.devtools.flogError
 
 private val SCOPE_FOUNDATION = K3Descriptor("fl", "ext", "org.florisboard.k3.foundation")
 

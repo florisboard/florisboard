@@ -32,9 +32,9 @@ import android.util.Log
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.lib.devtools.LogTopic
-import dev.patrickgold.florisboard.lib.devtools.flogError
-import dev.patrickgold.florisboard.lib.devtools.flogInfo
+import org.florisboard.ime.devtools.LogTopic
+import org.florisboard.ime.devtools.flogError
+import org.florisboard.ime.devtools.flogInfo
 import java.lang.ref.WeakReference
 import org.florisboard.lib.kotlin.io.FsDir
 import org.florisboard.lib.kotlin.io.FsFile

@@ -17,12 +17,12 @@
 package dev.patrickgold.florisboard.ime.media.emoji
 
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.lib.devtools.flogError
 import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.florisboard.ime.devtools.flogError
 
 @Serializable
 data class EmojiHistory(

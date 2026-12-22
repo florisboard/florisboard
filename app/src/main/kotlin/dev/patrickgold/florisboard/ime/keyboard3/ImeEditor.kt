@@ -29,8 +29,8 @@ import androidx.core.view.inputmethod.InputConnectionCompat
 import androidx.core.view.inputmethod.InputContentInfoCompat
 import dev.patrickgold.florisboard.FlorisApplication
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
-import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import org.florisboard.ime.clipboard.ClipboardItem
+import org.florisboard.ime.devtools.flogDebug
 import org.florisboard.ime.editor.EditorAction
 import org.florisboard.ime.editor.EditorCapsMode
 import org.florisboard.ime.editor.FlorisEditorInfo

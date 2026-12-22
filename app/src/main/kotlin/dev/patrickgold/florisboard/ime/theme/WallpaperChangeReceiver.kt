@@ -19,7 +19,7 @@ package dev.patrickgold.florisboard.ime.theme
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import dev.patrickgold.florisboard.lib.devtools.flogDebug
+import org.florisboard.ime.devtools.flogDebug
 
 class WallpaperChangeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {

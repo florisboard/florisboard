@@ -40,15 +40,15 @@ import dev.patrickgold.florisboard.ime.text.gestures.GlideTypingManager
 import dev.patrickgold.florisboard.ime.theme.SystemThemeMode
 import dev.patrickgold.florisboard.ime.theme.ThemeController
 import dev.patrickgold.florisboard.lib.crashutility.CrashUtility
-import dev.patrickgold.florisboard.lib.devtools.Flog
-import dev.patrickgold.florisboard.lib.devtools.LogTopic
-import dev.patrickgold.florisboard.lib.devtools.flogError
 import dev.patrickgold.jetpref.datastore.runtime.initAndroid
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import org.florisboard.ime.devtools.Flog
+import org.florisboard.ime.devtools.LogTopic
+import org.florisboard.ime.devtools.flogError
 import org.florisboard.ime.extension.ExtensionController
 import org.florisboard.ime.io.AndroidStorageController
 import org.florisboard.lib.kotlin.io.deleteContentsRecursively
@@ -96,7 +96,6 @@ class FlorisApplication : Application() {
 
         try {
             Flog.install(
-                context = this,
                 isFloggingEnabled = BuildConfig.DEBUG,
                 flogTopics = LogTopic.ALL,
                 flogLevels = Flog.LEVEL_ALL,

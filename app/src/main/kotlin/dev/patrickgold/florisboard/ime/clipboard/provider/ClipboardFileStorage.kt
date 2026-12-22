@@ -18,8 +18,8 @@ package dev.patrickgold.florisboard.ime.clipboard.provider
 
 import android.content.Context
 import android.net.Uri
-import dev.patrickgold.florisboard.lib.devtools.LogTopic
-import dev.patrickgold.florisboard.lib.devtools.flogDebug
+import org.florisboard.ime.devtools.LogTopic
+import org.florisboard.ime.devtools.flogDebug
 import org.florisboard.lib.android.readToFile
 import org.florisboard.lib.kotlin.io.FsFile
 import org.florisboard.lib.kotlin.io.subFile

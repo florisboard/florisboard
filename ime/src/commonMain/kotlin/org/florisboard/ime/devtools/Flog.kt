@@ -14,15 +14,8 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.lib.devtools
+package org.florisboard.ime.devtools
 
-import android.content.Context
-import android.util.Log
-import dev.patrickgold.florisboard.appContext
-import dev.patrickgold.florisboard.lib.devtools.Flog.createTag
-import dev.patrickgold.florisboard.lib.devtools.Flog.getStacktraceElement
-import dev.patrickgold.florisboard.lib.devtools.Flog.log
-import java.lang.ref.WeakReference
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -60,7 +53,7 @@ inline fun flogError(topic: FlogTopic = Flog.TOPIC_OTHER, block: () -> String = 
         callsInPlace(block, InvocationKind.AT_MOST_ONCE)
     }
     if (Flog.checkShouldFlog(topic, Flog.LEVEL_ERROR)) {
-        log(Flog.LEVEL_ERROR, block())
+        Flog.log(Flog.LEVEL_ERROR, block())
     }
 }
 
@@ -89,7 +82,7 @@ inline fun flogWarning(topic: FlogTopic = Flog.TOPIC_OTHER, block: () -> String 
         callsInPlace(block, InvocationKind.AT_MOST_ONCE)
     }
     if (Flog.checkShouldFlog(topic, Flog.LEVEL_WARNING)) {
-        log(Flog.LEVEL_WARNING, block())
+        Flog.log(Flog.LEVEL_WARNING, block())
     }
 }
 
@@ -118,7 +111,7 @@ inline fun flogInfo(topic: FlogTopic = Flog.TOPIC_OTHER, block: () -> String = {
         callsInPlace(block, InvocationKind.AT_MOST_ONCE)
     }
     if (Flog.checkShouldFlog(topic, Flog.LEVEL_INFO)) {
-        log(Flog.LEVEL_INFO, block())
+        Flog.log(Flog.LEVEL_INFO, block())
     }
 }
 
@@ -147,7 +140,7 @@ inline fun flogDebug(topic: FlogTopic = Flog.TOPIC_OTHER, block: () -> String = 
         callsInPlace(block, InvocationKind.AT_MOST_ONCE)
     }
     if (Flog.checkShouldFlog(topic, Flog.LEVEL_DEBUG)) {
-        log(Flog.LEVEL_DEBUG, block())
+        Flog.log(Flog.LEVEL_DEBUG, block())
     }
 }
 
@@ -158,7 +151,7 @@ inline fun flogDebug(topic: FlogTopic = Flog.TOPIC_OTHER, block: () -> String = 
  *
  * @return True if the flag is set, false otherwise.
  */
-private infix fun UInt.isSet(flag: UInt): Boolean {
+internal infix fun UInt.isSet(flag: UInt): Boolean {
     return (this and flag) == flag
 }
 
@@ -199,18 +192,14 @@ object Flog {
     /** The maximum log length limit. */
     private const val MAX_LOG_LENGTH: Int =         4000
 
-    private var applicationContext: WeakReference<Context> = WeakReference(null)
     private var isFloggingEnabled: Boolean = false
     private var flogTopics: FlogTopic = TOPIC_NONE
     private var flogLevels: FlogLevel = LEVEL_NONE
     private var flogOutputs: FlogOutput = OUTPUT_CONSOLE
 
     /**
-     * Installs the flog utility for given [applicationContext] and sets the relevant
-     * configuration variables based on the given config values.
+     * Installs the flog utility and sets the relevant configuration variables based on the given config values.
      *
-     * @param context The application context, used for file logging. The context
-     *  will be wrapped in a [WeakReference] to prevent memory leaks.
      * @param isFloggingEnabled If logging is enabled. If this value is false, all calls to
      *  the flog methods will be ignored and no logs will be written, regardless of the topics
      *  and levels set.
@@ -222,13 +211,11 @@ object Flog {
      *  for logging to Logcat or [OUTPUT_FILE] to a logging file.
      */
     fun install(
-        context: Context,
         isFloggingEnabled: Boolean,
         flogTopics: FlogTopic,
         flogLevels: FlogLevel,
         flogOutputs: FlogOutput
     ) {
-        this.applicationContext = WeakReference(context.appContext().value)
         this.isFloggingEnabled = isFloggingEnabled
         this.flogTopics = flogTopics
         this.flogLevels = flogLevels
@@ -311,17 +298,15 @@ object Flog {
     private fun androidLog(level: FlogLevel, msg: String) {
         val ste = getStacktraceElement()
         val tag = createTag(ste)
-        val message = createMessage(ste, msg)
-        when {
-            level isSet LEVEL_ERROR ->      Log.e(tag, message)
-            level isSet LEVEL_WARNING ->    Log.w(tag, message)
-            level isSet LEVEL_INFO ->       Log.i(tag, message)
-            level isSet LEVEL_DEBUG ->      Log.d(tag, message)
-        }
+        val msg = createMessage(ste, msg)
+        __doLogToConsole(level, tag, msg)
     }
 
     private fun fileLog(level: FlogLevel, msg: String) {
-        val context = applicationContext.get() ?: return
         // TODO: introduce file logging here for runtime debug logging
+        //  should use multiplatform Storage API
     }
 }
+
+@Suppress("FunctionName")
+internal expect fun __doLogToConsole(level: FlogLevel, tag: String, msg: String)

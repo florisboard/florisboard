@@ -16,10 +16,10 @@
 
 package dev.patrickgold.florisboard.ime.window
 
-import dev.patrickgold.florisboard.lib.devtools.flogError
 import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.florisboard.ime.devtools.flogError
 
 /**
  * Alias for mapping form factor guesses to window configs.

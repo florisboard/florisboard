@@ -51,8 +51,8 @@ import dev.patrickgold.florisboard.ime.theme.FlorisImeTheme
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.LocalThemeController
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
-import dev.patrickgold.florisboard.lib.devtools.flogError
 import org.florisboard.ime.clipboard.LocalClipboardController
+import org.florisboard.ime.devtools.flogError
 import org.florisboard.ime.editor.EditorAction
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.lib.compose.ProvideLocalizedResources

@@ -28,7 +28,6 @@ import dev.patrickgold.florisboard.ime.nlp.BreakIterators
 import dev.patrickgold.florisboard.ime.nlp.ClipboardSuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
 import dev.patrickgold.florisboard.lib.FlorisLocale
-import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -42,6 +41,7 @@ import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.clipboard.ClipboardController
 import org.florisboard.ime.clipboard.ClipboardItem
 import org.florisboard.ime.clipboard.ClipboardItemType
+import org.florisboard.ime.devtools.flogDebug
 import org.florisboard.ime.editor.EditorCapsMode
 import org.florisboard.ime.editor.EditorType
 import org.florisboard.ime.editor.IncognitoMode

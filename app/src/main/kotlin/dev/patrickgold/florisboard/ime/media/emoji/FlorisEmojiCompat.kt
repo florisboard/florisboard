@@ -20,14 +20,14 @@ import android.annotation.SuppressLint
 import android.content.Context
 import androidx.emoji2.text.DefaultEmojiCompatConfig
 import androidx.emoji2.text.EmojiCompat
-import dev.patrickgold.florisboard.lib.devtools.flogError
-import dev.patrickgold.florisboard.lib.devtools.flogInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import org.florisboard.ime.devtools.flogError
+import org.florisboard.ime.devtools.flogInfo
 
 /**
  * Helper object which manages two separate EmojiCompat instances, something EmojiCompat by default does not want us

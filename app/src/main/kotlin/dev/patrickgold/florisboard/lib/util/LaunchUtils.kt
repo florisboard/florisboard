@@ -20,7 +20,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
-import dev.patrickgold.florisboard.lib.devtools.flogError
+import org.florisboard.ime.devtools.flogError
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 import kotlin.reflect.KClass

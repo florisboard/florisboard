@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.lib.devtools
+package org.florisboard.ime.devtools
 
 /**
  * This object holds all custom log topics for the [Flog] utility.

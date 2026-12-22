@@ -30,7 +30,6 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import androidx.exifinterface.media.ExifInterface
 import dev.patrickgold.florisboard.BuildConfig
-import dev.patrickgold.florisboard.lib.devtools.flogError
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -43,6 +42,7 @@ import org.florisboard.ime.clipboard.ClipboardFiles
 import org.florisboard.ime.clipboard.ClipboardFilesDao
 import org.florisboard.ime.clipboard.ClipboardFilesDatabase
 import org.florisboard.ime.clipboard.new
+import org.florisboard.ime.devtools.flogError
 
 /**
  * Allows apps to access images and videos on the clipboard.
