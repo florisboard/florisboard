@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The FlorisBoard Contributors
+ * Copyright (C) 2025-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.smartbar.quickaction
+package org.florisboard.ime.smartbar.quickaction
 
-import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.datatest.withData
 import io.kotest.matchers.shouldBe
+import org.florisboard.ime.keyboard3.ImeActions
 
 class QuickActionArrangementTest : FunSpec({
     context("contains behavior") {
@@ -30,34 +30,34 @@ class QuickActionArrangementTest : FunSpec({
                     dynamicActions = listOf(),
                     hiddenActions = listOf(),
                 ),
-                QuickAction.InsertKey(TextKeyData.SETTINGS),
+                QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 false,
             ),
             Triple(
                 QuickActionArrangement(
-                    stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                    stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                     dynamicActions = listOf(),
                     hiddenActions = listOf(),
                 ),
-                QuickAction.InsertKey(TextKeyData.SETTINGS),
+                QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 true,
             ),
             Triple(
                 QuickActionArrangement(
                     stickyAction = null,
-                    dynamicActions = listOf(QuickAction.InsertKey(TextKeyData.SETTINGS)),
+                    dynamicActions = listOf(QuickAction.InsertK3Descriptor(ImeActions.Settings)),
                     hiddenActions = listOf(),
                 ),
-                QuickAction.InsertKey(TextKeyData.SETTINGS),
+                QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 true,
             ),
             Triple(
                 QuickActionArrangement(
                     stickyAction = null,
                     dynamicActions = listOf(),
-                    hiddenActions = listOf(QuickAction.InsertKey(TextKeyData.SETTINGS)),
+                    hiddenActions = listOf(QuickAction.InsertK3Descriptor(ImeActions.Settings)),
                 ),
-                QuickAction.InsertKey(TextKeyData.SETTINGS),
+                QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 true,
             ),
         ) { [arrangement, action, expectedContains] ->
@@ -77,88 +77,88 @@ class QuickActionArrangementTest : FunSpec({
                 hiddenActions = listOf(),
             ),
             QuickActionArrangement(
-                stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 dynamicActions = listOf(),
                 hiddenActions = listOf(),
             ) to QuickActionArrangement(
-                stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 dynamicActions = listOf(),
                 hiddenActions = listOf(),
             ),
             QuickActionArrangement(
-                stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 dynamicActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.SETTINGS),
+                    QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 ),
                 hiddenActions = listOf(),
             ) to QuickActionArrangement(
-                stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 dynamicActions = listOf(),
                 hiddenActions = listOf(),
             ),
             QuickActionArrangement(
-                stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 dynamicActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.SETTINGS),
-                    QuickAction.InsertKey(TextKeyData.SETTINGS),
+                    QuickAction.InsertK3Descriptor(ImeActions.Settings),
+                    QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 ),
                 hiddenActions = listOf(),
             ) to QuickActionArrangement(
-                stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 dynamicActions = listOf(),
                 hiddenActions = listOf(),
             ),
             QuickActionArrangement(
-                stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 dynamicActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
+                    QuickAction.InsertK3Descriptor(ImeActions.SelectAll),
                 ),
                 hiddenActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.VIEW_SYMBOLS),
+                    QuickAction.InsertK3Descriptor(ImeActions.ShowMediaPanel),
                 ),
             ) to QuickActionArrangement(
-                stickyAction = QuickAction.InsertKey(TextKeyData.SETTINGS),
+                stickyAction = QuickAction.InsertK3Descriptor(ImeActions.Settings),
                 dynamicActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
+                    QuickAction.InsertK3Descriptor(ImeActions.SelectAll),
                 ),
                 hiddenActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.VIEW_SYMBOLS),
+                    QuickAction.InsertK3Descriptor(ImeActions.ShowMediaPanel),
                 ),
             ),
             QuickActionArrangement(
                 stickyAction = null,
                 dynamicActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
+                    QuickAction.InsertK3Descriptor(ImeActions.SelectAll),
                 ),
                 hiddenActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
-                    QuickAction.InsertKey(TextKeyData.VIEW_SYMBOLS),
+                    QuickAction.InsertK3Descriptor(ImeActions.SelectAll),
+                    QuickAction.InsertK3Descriptor(ImeActions.ShowMediaPanel),
                 ),
             ) to QuickActionArrangement(
                 stickyAction = null,
                 dynamicActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
+                    QuickAction.InsertK3Descriptor(ImeActions.SelectAll),
                 ),
                 hiddenActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.VIEW_SYMBOLS),
+                    QuickAction.InsertK3Descriptor(ImeActions.ShowMediaPanel),
                 ),
             ),
             QuickActionArrangement(
                 stickyAction = null,
                 dynamicActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
+                    QuickAction.InsertK3Descriptor(ImeActions.SelectAll),
                 ),
                 hiddenActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.VIEW_SYMBOLS),
-                    QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
+                    QuickAction.InsertK3Descriptor(ImeActions.ShowMediaPanel),
+                    QuickAction.InsertK3Descriptor(ImeActions.SelectAll),
                 ),
             ) to QuickActionArrangement(
                 stickyAction = null,
                 dynamicActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
+                    QuickAction.InsertK3Descriptor(ImeActions.SelectAll),
                 ),
                 hiddenActions = listOf(
-                    QuickAction.InsertKey(TextKeyData.VIEW_SYMBOLS),
+                    QuickAction.InsertK3Descriptor(ImeActions.ShowMediaPanel),
                 ),
             ),
         ) { [beforeDistinct, afterDistinct] ->

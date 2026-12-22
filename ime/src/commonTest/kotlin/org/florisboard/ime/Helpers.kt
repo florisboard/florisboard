@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard
+package org.florisboard.ime
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp

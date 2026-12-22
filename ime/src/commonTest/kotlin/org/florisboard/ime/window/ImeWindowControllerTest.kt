@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The FlorisBoard Contributors
+ * Copyright (C) 2025-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,10 +14,9 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
 import androidx.compose.ui.unit.dp
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.jetpref.datastore.jetprefDataStoreOf
 import io.kotest.assertions.assertSoftly
 import io.kotest.core.spec.style.FunSpec
@@ -27,6 +26,7 @@ import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.property.Arb
 import io.kotest.property.checkAll
 import kotlinx.coroutines.flow.first
+import org.florisboard.ime.ImePreferenceModel
 
 class ImeWindowControllerTest : FunSpec({
     val tolerance = 1e-3f.dp
@@ -35,8 +35,8 @@ class ImeWindowControllerTest : FunSpec({
 
     context("isWindowShown state") {
         test("simple onShown onHidden") {
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
 
             windowController.isWindowShown.value shouldBe false
             windowController.onWindowShown() shouldBe true
@@ -46,8 +46,8 @@ class ImeWindowControllerTest : FunSpec({
         }
 
         test("duplicate onWindowShown is detected") {
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
 
             windowController.isWindowShown.value shouldBe false
             windowController.onWindowShown() shouldBe true
@@ -57,8 +57,8 @@ class ImeWindowControllerTest : FunSpec({
         }
 
         test("duplicate onWindowHidden is detected") {
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
 
             windowController.isWindowShown.value shouldBe false
             windowController.onWindowShown() shouldBe true
@@ -71,14 +71,14 @@ class ImeWindowControllerTest : FunSpec({
     }
 
     context("for all root insets") {
-        test("for all fixed window configs in prefs") {
+        test("for all fixed window configs in imePrefs") {
             checkAll(
                 Arb.rootInsets(),
                 Arb.windowConfigFixed(),
             ) { rootInsets, windowConfig ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                prefs.keyboard.windowConfig.set(mapOf(rootInsets.formFactor.typeGuess to windowConfig))
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                imePrefs.keyboard.windowConfig.set(mapOf(rootInsets.formFactor.typeGuess to windowConfig))
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
 
                 val spec = windowController.activeWindowSpec.first { it !== ImeWindowSpec.Fallback }
@@ -91,14 +91,14 @@ class ImeWindowControllerTest : FunSpec({
             }
         }
 
-        test("for all floating window configs in prefs") {
+        test("for all floating window configs in imePrefs") {
             checkAll(
                 Arb.rootInsets(),
                 Arb.windowConfigFloating(),
             ) { rootInsets, windowConfig ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                prefs.keyboard.windowConfig.set(mapOf(rootInsets.formFactor.typeGuess to windowConfig))
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                imePrefs.keyboard.windowConfig.set(mapOf(rootInsets.formFactor.typeGuess to windowConfig))
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
 
                 val spec = windowController.activeWindowSpec.first { it !== ImeWindowSpec.Fallback }

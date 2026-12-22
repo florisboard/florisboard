@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpOffset
@@ -22,13 +22,13 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.compose.ui.unit.width
-import dev.patrickgold.florisboard.dp
-import dev.patrickgold.florisboard.floatMaybeConstant
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.float
 import io.kotest.property.arbitrary.int
+import org.florisboard.ime.dp
+import org.florisboard.ime.floatMaybeConstant
 
 fun Arb.Companion.density() = arbitrary {
     val density = Arb.float(0.75f, 4.0f, includeNaNs = false).bind()

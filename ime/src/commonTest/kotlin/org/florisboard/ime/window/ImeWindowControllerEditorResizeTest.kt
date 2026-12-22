@@ -14,13 +14,9 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
 import androidx.compose.ui.unit.dp
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.plusOrMinus
-import dev.patrickgold.florisboard.shouldBeGreaterThanOrEqualTo
-import dev.patrickgold.florisboard.shouldBeLessThanOrEqualTo
 import dev.patrickgold.jetpref.datastore.jetprefDataStoreOf
 import io.kotest.assertions.assertSoftly
 import io.kotest.assertions.withClue
@@ -32,6 +28,10 @@ import io.kotest.property.Arb
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.checkAll
 import kotlinx.coroutines.flow.first
+import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.plusOrMinus
+import org.florisboard.ime.shouldBeGreaterThanOrEqualTo
+import org.florisboard.ime.shouldBeLessThanOrEqualTo
 
 class ImeWindowControllerEditorResizeTest : FunSpec({
     val tolerance = 1e-3f.dp
@@ -46,8 +46,8 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
                 Arb.rootInsetsWithVerticalOffset(),
                 Arb.enum<ImeWindowMode.Fixed>(),
             ) { [rootInsets, offset], fixedMode ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
                 windowController.updateWindowConfig {
                     ImeWindowConfig(ImeWindowMode.FIXED, fixedMode = fixedMode)
@@ -112,8 +112,8 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
                 Arb.rootInsetsWithVerticalOffset(),
                 Arb.enum<ImeWindowMode.Fixed>(),
             ) { [rootInsets, offset], fixedMode ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
                 windowController.updateWindowConfig {
                     ImeWindowConfig(ImeWindowMode.FIXED, fixedMode = fixedMode)
@@ -177,8 +177,8 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
                 Arb.rootInsetsWithHorizontalOffset(),
                 Arb.enum<ImeWindowMode.Fixed>(),
             ) { [rootInsets, offset], fixedMode ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
                 windowController.updateWindowConfig {
                     ImeWindowConfig(ImeWindowMode.FIXED, fixedMode = fixedMode)
@@ -243,8 +243,8 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
                 Arb.rootInsetsWithHorizontalOffset(),
                 Arb.enum<ImeWindowMode.Fixed>(),
             ) { [rootInsets, offset], fixedMode ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
                 windowController.updateWindowConfig {
                     ImeWindowConfig(ImeWindowMode.FIXED, fixedMode = fixedMode)
@@ -311,8 +311,8 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
                 Arb.rootInsetsWithVerticalOffset(),
                 Arb.enum<ImeWindowMode.Floating>(),
             ) { [rootInsets, offset], floatingMode ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
                 windowController.updateWindowConfig {
                     ImeWindowConfig(ImeWindowMode.FLOATING, floatingMode = floatingMode)
@@ -374,8 +374,8 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
                 Arb.rootInsetsWithVerticalOffset(),
                 Arb.enum<ImeWindowMode.Floating>(),
             ) { [rootInsets, offset], floatingMode ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
                 windowController.updateWindowConfig {
                     ImeWindowConfig(ImeWindowMode.FLOATING, floatingMode = floatingMode)
@@ -446,8 +446,8 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
                 Arb.rootInsetsWithHorizontalOffset(),
                 Arb.enum<ImeWindowMode.Floating>(),
             ) { [rootInsets, offset], floatingMode ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
                 windowController.updateWindowConfig {
                     ImeWindowConfig(ImeWindowMode.FLOATING, floatingMode = floatingMode)
@@ -518,8 +518,8 @@ class ImeWindowControllerEditorResizeTest : FunSpec({
                 Arb.rootInsetsWithHorizontalOffset(),
                 Arb.enum<ImeWindowMode.Floating>(),
             ) { [rootInsets, offset], floatingMode ->
-                val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-                val windowController = ImeWindowController(prefs, backgroundScope)
+                val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+                val windowController = ImeWindowController(imePrefs, backgroundScope)
                 windowController.updateRootInsets(rootInsets)
                 windowController.updateWindowConfig {
                     ImeWindowConfig(ImeWindowMode.FLOATING, floatingMode = floatingMode)

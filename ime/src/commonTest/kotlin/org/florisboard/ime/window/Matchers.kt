@@ -14,17 +14,17 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.compose.ui.unit.width
-import dev.patrickgold.florisboard.shouldBeGreaterThanOrEqualTo
-import dev.patrickgold.florisboard.shouldBeLessThanOrEqualTo
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import org.florisboard.ime.shouldBeGreaterThanOrEqualTo
+import org.florisboard.ime.shouldBeLessThanOrEqualTo
 
 fun ImeWindowSpec.shouldBeFixedNormal() = this
     .shouldBeInstanceOf<ImeWindowSpec.Fixed>()

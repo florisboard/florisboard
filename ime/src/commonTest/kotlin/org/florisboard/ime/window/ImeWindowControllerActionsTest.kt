@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The FlorisBoard Contributors
+ * Copyright (C) 2025-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,14 +14,10 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.window
+package org.florisboard.ime.window
 
 import androidx.compose.ui.unit.dp
 import app.cash.turbine.test
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
-import dev.patrickgold.florisboard.plusOrMinus
-import dev.patrickgold.florisboard.shouldBeGreaterThanOrEqualTo
-import dev.patrickgold.florisboard.shouldBeLessThanOrEqualTo
 import dev.patrickgold.jetpref.datastore.jetprefDataStoreOf
 import io.kotest.assertions.assertSoftly
 import io.kotest.core.spec.style.FunSpec
@@ -33,6 +29,10 @@ import io.kotest.property.Arb
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.assume
 import io.kotest.property.checkAll
+import org.florisboard.ime.ImePreferenceModel
+import org.florisboard.ime.plusOrMinus
+import org.florisboard.ime.shouldBeGreaterThanOrEqualTo
+import org.florisboard.ime.shouldBeLessThanOrEqualTo
 
 class ImeWindowControllerActionsTest : FunSpec({
     val tolerance = 1e-3f.dp
@@ -45,8 +45,8 @@ class ImeWindowControllerActionsTest : FunSpec({
             Arb.enum<ImeWindowMode.Fixed>(),
             Arb.enum<ImeWindowMode.Floating>(),
         ) { mode, fixedMode, floatingMode ->
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
             val config = ImeWindowConfig(mode, fixedMode = fixedMode, floatingMode = floatingMode)
 
             windowController.activeWindowSpec.test {
@@ -71,8 +71,8 @@ class ImeWindowControllerActionsTest : FunSpec({
             Arb.enum<ImeWindowMode.Fixed>(),
             Arb.enum<ImeWindowMode.Floating>(),
         ) { mode, fixedMode, floatingMode ->
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
             val config = ImeWindowConfig(mode, fixedMode = fixedMode, floatingMode = floatingMode)
 
             windowController.activeWindowSpec.test {
@@ -96,8 +96,8 @@ class ImeWindowControllerActionsTest : FunSpec({
 
     test("compactLayoutToLeft()") {
         checkAll(Arb.rootInsets()) { rootInsets ->
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
 
             windowController.activeWindowSpec.test {
                 skipItems(1)
@@ -115,8 +115,8 @@ class ImeWindowControllerActionsTest : FunSpec({
 
     test("compactLayoutToRight()") {
         checkAll(Arb.rootInsets()) { rootInsets ->
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
 
             windowController.activeWindowSpec.test {
                 skipItems(1)
@@ -136,8 +136,8 @@ class ImeWindowControllerActionsTest : FunSpec({
         checkAll(Arb.rootInsets()) { rootInsets ->
             assume(ImeWindowConstraints.of(rootInsets, ImeWindowMode.Fixed.COMPACT).minPaddingHorizontal > 0.dp)
 
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
 
             fun paddingsShouldBeFlipped(a: ImeWindowProps.Fixed, b: ImeWindowProps.Fixed) {
                 a.paddingLeft shouldBe b.paddingRight.plusOrMinus(tolerance)
@@ -182,9 +182,9 @@ class ImeWindowControllerActionsTest : FunSpec({
                 )),
             )
 
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            prefs.keyboard.windowConfig.set(mapOf(rootInsets.formFactor.typeGuess to config))
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            imePrefs.keyboard.windowConfig.set(mapOf(rootInsets.formFactor.typeGuess to config))
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
 
             windowController.activeWindowSpec.test {
                 skipItems(1)
@@ -212,9 +212,9 @@ class ImeWindowControllerActionsTest : FunSpec({
                 )),
             )
 
-            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
-            prefs.keyboard.windowConfig.set(mapOf(rootInsets.formFactor.typeGuess to config))
-            val windowController = ImeWindowController(prefs, backgroundScope)
+            val imePrefs by jetprefDataStoreOf(ImePreferenceModel::class)
+            imePrefs.keyboard.windowConfig.set(mapOf(rootInsets.formFactor.typeGuess to config))
+            val windowController = ImeWindowController(imePrefs, backgroundScope)
 
             windowController.activeWindowSpec.test {
                 skipItems(1)
