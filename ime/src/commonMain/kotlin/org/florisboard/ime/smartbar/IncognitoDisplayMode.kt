@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
+ * Copyright (C) 2025 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,13 +14,9 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.smartbar
+package org.florisboard.ime.smartbar
 
-/**
- * Enum class defining the display mode for the candidates.
- */
-enum class CandidatesDisplayMode {
-    CLASSIC,
-    DYNAMIC,
-    DYNAMIC_SCROLLABLE;
+enum class IncognitoDisplayMode {
+    REPLACE_SHARED_ACTIONS_TOGGLE,
+    DISPLAY_BEHIND_KEYBOARD;
 }

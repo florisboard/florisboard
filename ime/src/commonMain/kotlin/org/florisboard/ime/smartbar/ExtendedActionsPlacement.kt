@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.smartbar
+package org.florisboard.ime.smartbar
 
 /**
  * Enum class defining the possible placements for the Smartbar extended actions.

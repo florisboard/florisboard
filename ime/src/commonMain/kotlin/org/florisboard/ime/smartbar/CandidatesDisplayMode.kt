@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2025 The FlorisBoard Contributors
+ * Copyright (C) 2021-2025 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,11 +14,13 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.smartbar
+package org.florisboard.ime.smartbar
 
-enum class SmartbarLayout {
-    SUGGESTIONS_ONLY,
-    ACTIONS_ONLY,
-    SUGGESTIONS_ACTIONS_SHARED,
-    SUGGESTIONS_ACTIONS_EXTENDED;
+/**
+ * Enum class defining the display mode for the candidates.
+ */
+enum class CandidatesDisplayMode {
+    CLASSIC,
+    DYNAMIC,
+    DYNAMIC_SCROLLABLE;
 }

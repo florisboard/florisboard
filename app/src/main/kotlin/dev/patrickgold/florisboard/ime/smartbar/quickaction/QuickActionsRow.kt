@@ -29,9 +29,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.smartbar.SmartbarLayout
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.smartbar.SmartbarLayout
+import org.florisboard.ime.smartbar.quickaction.QuickAction
 import org.florisboard.lib.snygg.ui.SnyggRow
 
 internal val ToggleOverflowPanelAction = QuickAction.InsertK3Descriptor(ImeActions.ToggleActionsOverflow)

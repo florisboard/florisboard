@@ -55,6 +55,8 @@ import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import kotlinx.coroutines.runBlocking
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.smartbar.quickaction.QuickAction
+import org.florisboard.ime.smartbar.quickaction.QuickActionArrangement
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.compose.toIntOffset
 import org.florisboard.lib.snygg.ui.SnyggBox

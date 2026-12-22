@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The FlorisBoard Contributors
+ * Copyright (C) 2022-2025 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,9 +14,11 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.smartbar
+package org.florisboard.ime.smartbar
 
-enum class IncognitoDisplayMode {
-    REPLACE_SHARED_ACTIONS_TOGGLE,
-    DISPLAY_BEHIND_KEYBOARD;
+enum class SmartbarLayout {
+    SUGGESTIONS_ONLY,
+    ACTIONS_ONLY,
+    SUGGESTIONS_ACTIONS_SHARED,
+    SUGGESTIONS_ACTIONS_EXTENDED;
 }

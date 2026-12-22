@@ -67,6 +67,9 @@ import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.ime.smartbar.ExtendedActionsPlacement
+import org.florisboard.ime.smartbar.IncognitoDisplayMode
+import org.florisboard.ime.smartbar.SmartbarLayout
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.horizontalTween
 import org.florisboard.lib.compose.verticalTween

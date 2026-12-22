@@ -26,12 +26,6 @@ import dev.patrickgold.florisboard.ime.media.emoji.EmojiHistory
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSkinTone
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionType
 import dev.patrickgold.florisboard.ime.nlp.SpellingLanguageMode
-import dev.patrickgold.florisboard.ime.smartbar.CandidatesDisplayMode
-import dev.patrickgold.florisboard.ime.smartbar.ExtendedActionsPlacement
-import dev.patrickgold.florisboard.ime.smartbar.IncognitoDisplayMode
-import dev.patrickgold.florisboard.ime.smartbar.SmartbarLayout
-import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionArrangement
-import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionJsonConfig
 import dev.patrickgold.florisboard.ime.text.gestures.SwipeAction
 import dev.patrickgold.florisboard.ime.window.ImeWindowConfig
 import dev.patrickgold.jetpref.datastore.annotations.Preferences
@@ -53,6 +47,12 @@ import org.florisboard.ime.keyboard3.touch.FnKeyArrangement
 import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import org.florisboard.ime.keyboard3.touch.SpaceBarMode
 import org.florisboard.ime.keyboard3.touch.TouchModelOptions
+import org.florisboard.ime.smartbar.CandidatesDisplayMode
+import org.florisboard.ime.smartbar.ExtendedActionsPlacement
+import org.florisboard.ime.smartbar.IncognitoDisplayMode
+import org.florisboard.ime.smartbar.SmartbarLayout
+import org.florisboard.ime.smartbar.quickaction.QuickActionArrangement
+import org.florisboard.ime.smartbar.quickaction.QuickActionJsonConfig
 import org.florisboard.ime.theme.PreferredThemeMode
 import org.florisboard.ime.theme.editor.ColorPreferenceSerializer
 import org.florisboard.ime.theme.editor.ThemeEditorDisplayKbdAfterDialog
