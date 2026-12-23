@@ -18,7 +18,6 @@ import dev.patrickgold.florisboard.ime.text.key.KeyCode
 package dev.patrickgold.florisboard.ime.keyboard3
 
 import android.icu.text.BreakIterator
-import android.view.KeyEvent
 import androidx.compose.runtime.staticCompositionLocalOf
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.ime.keyboard3.extension.loadFoundationKeyboard
@@ -45,7 +44,10 @@ import org.florisboard.ime.editor.EditorType
 import org.florisboard.ime.editor.IncognitoMode
 import org.florisboard.ime.io.StorageController
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.keyboard3.ImeEditor
+import org.florisboard.ime.keyboard3.ImeEditor.Key
 import org.florisboard.ime.keyboard3.ImeLayerIds
+import org.florisboard.ime.keyboard3.ImeState
 import org.florisboard.ime.keyboard3.hint.FlickKeyHintPlacement
 import org.florisboard.ime.keyboard3.hint.LongPressKeyHintPlacement
 import org.florisboard.ime.keyboard3.isTextLayer
@@ -138,7 +140,8 @@ class ImeController(
         }
     }
 
-    fun onHardwareKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+    // TODO hardware handling must happen in platform-specific impl
+    /*fun onHardwareKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         if (event == null) {
             return false
         }
@@ -171,7 +174,7 @@ class ImeController(
             // TODO KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_SHIFT_RIGHT
             else -> false
         }
-    }
+    }*/
 
     fun setEmitInterceptor(interceptor: EmitInterceptor?) {
         emitInterceptor.store(interceptor)
@@ -292,10 +295,10 @@ class ImeController(
                 // TODO once k3lp supports this remove
                 ImeActions.Delete -> emitForwardDelete()
                 // TODO evaluate use of modern cursor anchor API instead of sending raw key events
-                ImeActions.ArrowDown -> state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_DOWN)
-                ImeActions.ArrowLeft -> state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_LEFT)
-                ImeActions.ArrowRight -> state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_RIGHT)
-                ImeActions.ArrowUp -> state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_UP)
+                ImeActions.ArrowDown -> state.editor.sendKeyEvent(Key.DPAD_DOWN)
+                ImeActions.ArrowLeft -> state.editor.sendKeyEvent(Key.DPAD_LEFT)
+                ImeActions.ArrowRight -> state.editor.sendKeyEvent(Key.DPAD_RIGHT)
+                ImeActions.ArrowUp -> state.editor.sendKeyEvent(Key.DPAD_UP)
                 // TODO clipboard manager needs a rewrite to match the new state paradigm
                 ImeActions.ClipboardCopy -> {
                     if (state.editor.supportsRichInput) {
@@ -391,14 +394,14 @@ class ImeController(
         override fun emitBackspace() {
             expectedContentQueue.clear()
             if (!state.editor.supportsRichInput) {
-                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
+                state.editor.sendKeyEvent(Key.BACKSPACE)
                 return
             }
             val textBefore = state.content.surroundingText.textBefore
             if (textBefore.isEmpty() || textBefore.isNotEmpty() && textBefore[textBefore.length - 1] == '\n') {
                 // TODO check if there is a better solution, for now to properly support web multiline fields we
                 //  emulate KEYCODE_DEL
-                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
+                state.editor.sendKeyEvent(Key.BACKSPACE)
                 return
             }
             super.emitBackspace()
@@ -408,14 +411,14 @@ class ImeController(
         fun emitForwardDelete() {
             expectedContentQueue.clear()
             if (!state.editor.supportsRichInput) {
-                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
+                state.editor.sendKeyEvent(Key.FORWARD_DELETE)
                 return
             }
             val textAfter = state.content.surroundingText.textAfter
             if (textAfter.isEmpty() || textAfter.isNotEmpty() && textAfter[0] == '\n') {
                 // TODO check if there is a better solution, for now to properly support web multiline fields we
                 //  emulate KEYCODE_FORWARD_DEL
-                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
+                state.editor.sendKeyEvent(Key.FORWARD_DELETE)
                 return
             }
             // TODO below should be properly implemented by k3lp:
@@ -459,9 +462,9 @@ class ImeController(
             if (state.editor.supportsRichInput) {
                 //emitText(NEWLINE_SEQ)
                 // TODO evaluate if it is a good idea to always send KEYCODE_ENTER
-                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
+                state.editor.sendKeyEvent(Key.ENTER)
             } else {
-                state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
+                state.editor.sendKeyEvent(Key.ENTER)
             }
         }
 

@@ -41,9 +41,8 @@ import androidx.compose.ui.text.input.getSelectedText
 import androidx.compose.ui.text.input.getTextAfterSelection
 import androidx.compose.ui.text.input.getTextBeforeSelection
 import androidx.compose.ui.unit.dp
+import dev.patrickgold.florisboard.ime.keyboard3.AndroidImeEditor
 import dev.patrickgold.florisboard.ime.keyboard3.ImeController
-import dev.patrickgold.florisboard.ime.keyboard3.ImeEditor
-import dev.patrickgold.florisboard.ime.keyboard3.ImeState
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyButton
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyboardBox
@@ -53,6 +52,7 @@ import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.editor.FlorisEditorInfo
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.keyboard3.ImeState
 import org.florisboard.ime.localization.FlorisLocale
 import org.florisboard.ime.media.emoji.Emoji
 import org.florisboard.lib.snygg.ui.SnyggButton
@@ -88,7 +88,7 @@ fun EmojiSearchLayout(
 
     val scope = rememberCoroutineScope()
     val editor = remember {
-        object : ImeEditor(WeakReference(null), FlorisEditorInfo.Unspecified) {
+        object : AndroidImeEditor(WeakReference(null), FlorisEditorInfo.Unspecified) {
             var value by mutableStateOf(TextFieldValue())
 
             override fun replaceSelection(text: String, newComposition: K3TextRange?) {

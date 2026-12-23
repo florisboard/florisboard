@@ -42,8 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import dev.patrickgold.florisboard.app.FlorisAppActivity
-import dev.patrickgold.florisboard.ime.keyboard3.isFullscreenInputRequired
-import dev.patrickgold.florisboard.ime.keyboard3.ImeEditor
+import dev.patrickgold.florisboard.ime.keyboard3.AndroidImeEditor
 import dev.patrickgold.florisboard.ime.landscapeinput.ExtractedInputRootView
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.ime.smartbar.createInlineSuggestionUiStyleBundle
@@ -62,6 +61,7 @@ import org.florisboard.ime.devtools.flogError
 import org.florisboard.ime.devtools.flogInfo
 import org.florisboard.ime.devtools.flogWarning
 import org.florisboard.ime.editor.toFlorisEditorInfo
+import org.florisboard.ime.keyboard3.isFullscreenInputRequired
 import org.florisboard.ime.landscapeinput.LandscapeInputUiMode
 import org.florisboard.ime.lifecycle.LifecycleInputMethodService
 import org.florisboard.ime.window.ImeWindowController
@@ -362,10 +362,10 @@ class FlorisImeService : LifecycleInputMethodService() {
         super.onStartInputView(info, restarting)
         if (info == null) return
         val ic = WeakReference(currentInputConnection)
-        val editor = ImeEditor(ic, info.toFlorisEditorInfo())
+        val editor = AndroidImeEditor(ic, info.toFlorisEditorInfo())
         imeController.updateStateBlocking {
             if (editor.supportsRichInput) {
-                currentInputConnection?.requestCursorUpdates(ImeEditor.CURSOR_UPDATES)
+                currentInputConnection?.requestCursorUpdates(AndroidImeEditor.CURSOR_UPDATES)
             }
             handleStartInputView(editor)
         }
@@ -450,7 +450,7 @@ class FlorisImeService : LifecycleInputMethodService() {
     override fun onUpdateExtractingVisibility(info: EditorInfo?) {
         if (info != null) {
             val ic = WeakReference(currentInputConnection)
-            val editor = ImeEditor(ic, info.toFlorisEditorInfo())
+            val editor = AndroidImeEditor(ic, info.toFlorisEditorInfo())
             imeController.updateStateBlocking {
                 handleStartInputView(editor)
             }
@@ -525,11 +525,13 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         flogDebug { "onKeyDown(keyCode=$keyCode, event=$event)" }
-        return imeController.onHardwareKeyDown(keyCode, event) || super.onKeyDown(keyCode, event)
+        return super.onKeyDown(keyCode, event)
+        //return imeController.onHardwareKeyDown(keyCode, event) || super.onKeyDown(keyCode, event)
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
         flogDebug { "onKeyUp(keyCode=$keyCode, event=$event)" }
-        return imeController.onHardwareKeyUp(keyCode, event) || super.onKeyUp(keyCode, event)
+        return super.onKeyUp(keyCode, event)
+        //return imeController.onHardwareKeyUp(keyCode, event) || super.onKeyUp(keyCode, event)
     }
 }

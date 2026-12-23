@@ -26,13 +26,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import dev.patrickgold.compose.tooltip.PlainTooltip
 import dev.patrickgold.florisboard.R
-import dev.patrickgold.florisboard.ime.keyboard3.ImeState
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.ui.Display3
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyButton
 import dev.patrickgold.florisboard.ime.keyboard3.ui.rememberDerivedEnabledState
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import org.florisboard.ime.keyboard3.ImeActions
+import org.florisboard.ime.keyboard3.ImeState
 import org.florisboard.ime.smartbar.quickaction.QuickAction
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.snygg.ui.SnyggText

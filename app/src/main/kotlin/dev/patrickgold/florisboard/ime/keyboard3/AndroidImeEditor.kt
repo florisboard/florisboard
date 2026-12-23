@@ -37,23 +37,24 @@ import org.florisboard.ime.editor.FlorisEditorInfo
 import org.florisboard.ime.editor.fromAndroidCapsMode
 import org.florisboard.ime.editor.toAndroidCapsMode
 import org.florisboard.ime.io.toAndroidUri
+import org.florisboard.ime.keyboard3.ImeEditor
+import org.florisboard.ime.keyboard3.ImeEditor.Key
 import org.florisboard.lib.android.AndroidVersion
 import org.k3lp.runtime.K3Content
-import org.k3lp.runtime.K3Editor
 import org.k3lp.runtime.K3SurroundingText
 import org.k3lp.runtime.K3TextRange
 import java.lang.ref.WeakReference
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
-open class ImeEditor(
+open class AndroidImeEditor(
     val ic: WeakReference<InputConnection>,
-    val info: FlorisEditorInfo,
-) : K3Editor {
-    val supportsRichInput: Boolean
+    override val info: FlorisEditorInfo,
+) : ImeEditor {
+    override val supportsRichInput: Boolean
         get() = info.type.supportsRichInput
 
-    fun getSurroundingText(charsBefore: Int, charsAfter: Int): K3SurroundingText {
+    override fun getSurroundingText(charsBefore: Int, charsAfter: Int): K3SurroundingText {
         val ic = ic.get() ?: return K3SurroundingText.Empty
         // TODO maybe use eet for getSurroundingText??
 //        val eet = ic.getExtractedText(
@@ -77,7 +78,7 @@ open class ImeEditor(
         )
     }
 
-    fun getEffectiveCapsMode(content: K3Content): EditorCapsMode {
+    override fun getEffectiveCapsMode(content: K3Content): EditorCapsMode {
         val textBefore = content.surroundingText.textBefore
         return EditorCapsMode.fromAndroidCapsMode(
             TextUtils.getCapsMode(textBefore, textBefore.length, info.type.capsMode.toAndroidCapsMode())
@@ -128,22 +129,22 @@ open class ImeEditor(
         }
     }
 
-    fun performClipboardCopy(): Boolean {
+    override fun performClipboardCopy(): Boolean {
         val ic = ic.get() ?: return false
         return ic.performContextMenuAction(android.R.id.copy)
     }
 
-    fun performClipboardCut(): Boolean {
+    override fun performClipboardCut(): Boolean {
         val ic = ic.get() ?: return false
         return ic.performContextMenuAction(android.R.id.cut)
     }
 
-    fun performClipboardPaste(): Boolean {
+    override fun performClipboardPaste(): Boolean {
         val ic = ic.get() ?: return false
         return ic.performContextMenuAction(android.R.id.paste)
     }
 
-    fun performClipboardPasteMedia(item: ClipboardItem): Boolean {
+    override fun performClipboardPasteMedia(item: ClipboardItem): Boolean {
         val ic = ic.get() ?: return false
         val androidEditorInfo = info.platformInfo as? EditorInfo ?: return false
         val uri = item.mediaRef?.toAndroidUri() ?: return false
@@ -162,7 +163,7 @@ open class ImeEditor(
         return InputConnectionCompat.commitContent(ic, androidEditorInfo, inputContentInfo, flags, null)
     }
 
-    fun performSelectAll(): Boolean {
+    override fun performSelectAll(): Boolean {
         val ic = ic.get() ?: return false
         ic.finishComposingText()
         return if (supportsRichInput) {
@@ -172,7 +173,7 @@ open class ImeEditor(
         }
     }
 
-    fun performTextShare(): Boolean {
+    override fun performTextShare(): Boolean {
         val selectedText = getSurroundingText(0, 0).textSelected
 
         if (selectedText.isEmpty()) return false
@@ -196,17 +197,29 @@ open class ImeEditor(
         }
     }
 
-    fun performUndo(): Boolean {
+    override fun performUndo(): Boolean {
         return sendDownUpKeyEvent(KeyEvent.KEYCODE_Z, meta(ctrl = true))
     }
 
-    fun performRedo(): Boolean {
+    override fun performRedo(): Boolean {
         return sendDownUpKeyEvent(KeyEvent.KEYCODE_Z, meta(ctrl = true, shift = true))
     }
 
-    fun performEditorAction(action: EditorAction) {
+    override fun performEditorAction(action: EditorAction) {
         val ic = ic.get() ?: return
         ic.performEditorAction(action.id)
+    }
+
+    override fun sendKeyEvent(key: Key): Boolean {
+        return when (key) {
+            Key.BACKSPACE -> sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
+            Key.FORWARD_DELETE -> sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL)
+            Key.ENTER -> sendDownUpKeyEvent(KeyEvent.KEYCODE_ENTER)
+            Key.DPAD_DOWN -> sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_DOWN)
+            Key.DPAD_LEFT -> sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_LEFT)
+            Key.DPAD_RIGHT -> sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_RIGHT)
+            Key.DPAD_UP -> sendDownUpKeyEvent(KeyEvent.KEYCODE_DPAD_UP)
+        }
     }
 
     private fun meta(
@@ -290,7 +303,7 @@ open class ImeEditor(
          */
         const val CURSOR_UPDATES = InputConnection.CURSOR_UPDATE_MONITOR or InputConnection.CURSOR_UPDATE_IMMEDIATE
 
-        val Disconnected = ImeEditor(
+        val Disconnected = AndroidImeEditor(
             ic = WeakReference(null),
             info = FlorisEditorInfo.Unspecified,
         )

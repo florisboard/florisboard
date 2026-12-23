@@ -14,10 +14,8 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.keyboard3
+package org.florisboard.ime.keyboard3
 
-import org.florisboard.ime.keyboard3.ImeLayerIds
-import org.florisboard.ime.keyboard3.ImeStateFlags
 import org.k3lp.model.K3Model
 import org.k3lp.model.layer.K3LayerId
 import org.k3lp.runtime.K3Content

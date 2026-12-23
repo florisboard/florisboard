@@ -21,8 +21,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import dev.patrickgold.florisboard.ime.core.SelectSubtypePanel
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.keyboard3.isAnyBottomSheetVisible
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionsEditorPanel
+import org.florisboard.ime.keyboard3.isAnyBottomSheetVisible
 
 @Composable
 fun BottomSheetWindow() {
