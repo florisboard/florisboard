@@ -19,7 +19,6 @@ package dev.patrickgold.florisboard.ime.window
 import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.AbstractComposeView
 import androidx.compose.ui.unit.LayoutDirection
 import dev.patrickgold.florisboard.FlorisImeService
@@ -32,15 +31,8 @@ import org.florisboard.ime.clipboard.LocalClipboardController
 import org.florisboard.ime.io.LocalStorageController
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.rememberAndroidInteractionController
-import org.florisboard.ime.window.ImeWindowController
+import org.florisboard.ime.window.LocalWindowController
 import org.florisboard.lib.compose.ProvideLocalizedResources
-
-/**
- * Provides the [ImeWindowController] instance this composition tree is associated with.
- */
-val LocalWindowController = staticCompositionLocalOf<ImeWindowController> {
-    error("This composition local provider is only available within an IME view")
-}
 
 /**
  * The main entry point and bridge between the IME dialog view and the composables. It will fill the maximum area

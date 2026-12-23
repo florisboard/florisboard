@@ -57,10 +57,11 @@ import androidx.core.view.WindowInsetsControllerCompat
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
-import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import org.florisboard.ime.resources.ImeRes
 import org.florisboard.ime.resources.ic_restart_alt
+import org.florisboard.ime.theme.ImeUiAttrs
 import org.florisboard.ime.window.ImeWindowSpec
+import org.florisboard.ime.window.LocalWindowController
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.stringRes

@@ -55,7 +55,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.window.LocalWindowController
 import org.florisboard.ime.editor.EditorAction
 import org.florisboard.ime.keyboard3.ImeIcons
 import org.florisboard.ime.keyboard3.touch.InputShiftState
@@ -69,6 +68,7 @@ import org.florisboard.ime.resources.ic_shift_lock
 import org.florisboard.ime.resources.ic_shift_off
 import org.florisboard.ime.resources.ic_shift_on
 import org.florisboard.ime.window.ImeWindowMode
+import org.florisboard.ime.window.LocalWindowController
 import org.florisboard.lib.compose.icons.ForwardDelete
 import org.florisboard.lib.snygg.SnyggQueryAttributes
 import org.florisboard.lib.snygg.ui.SnyggIcon

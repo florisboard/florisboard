@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.theme
+package org.florisboard.ime.theme
 
-import dev.patrickgold.florisboard.ime.keyboard3.ui.asAttrValue
 import org.florisboard.ime.keyboard3.touch.InputShiftState
 import org.florisboard.ime.window.ImeWindowMode
 import org.k3lp.lib.text.K3StringOrDescriptor

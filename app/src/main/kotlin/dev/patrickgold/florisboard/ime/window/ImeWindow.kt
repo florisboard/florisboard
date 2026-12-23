@@ -63,7 +63,6 @@ import dev.patrickgold.florisboard.ime.media.MediaInputLayout
 import dev.patrickgold.florisboard.ime.sheet.BottomSheetWindow
 import dev.patrickgold.florisboard.ime.text.TextInputLayout
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
-import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import kotlinx.coroutines.delay
 import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.keyboard3.interaction.InteractionKind
@@ -73,10 +72,12 @@ import org.florisboard.ime.resources.ic_chevron_left
 import org.florisboard.ime.resources.ic_chevron_right
 import org.florisboard.ime.resources.ic_resize
 import org.florisboard.ime.resources.ic_zoom_out_map
+import org.florisboard.ime.theme.ImeUiAttrs
 import org.florisboard.ime.window.ImeInsets
 import org.florisboard.ime.window.ImeWindowMode
 import org.florisboard.ime.window.ImeWindowProps
 import org.florisboard.ime.window.ImeWindowSpec
+import org.florisboard.ime.window.LocalWindowController
 import org.florisboard.lib.compose.ProvideActualLayoutDirection
 import org.florisboard.lib.compose.conditional
 import org.florisboard.lib.compose.drawBorder

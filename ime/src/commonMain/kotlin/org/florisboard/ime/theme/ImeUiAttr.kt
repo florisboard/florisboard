@@ -14,7 +14,13 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.theme
+package org.florisboard.ime.theme
+
+import org.k3lp.lib.text.K3Descriptor
+import org.k3lp.lib.text.K3String
+import org.k3lp.lib.text.K3StringOrDescriptor
+import org.k3lp.lib.text.normalize
+import org.k3lp.lib.text.unicode.NormalizationForm
 
 sealed class ImeUiAttr<T : Any> {
     abstract val name: String
@@ -60,4 +66,11 @@ sealed class ImeUiAttr<T : Any> {
 
 fun <T : Any> MutableMap<String, Any>.putAttr(attr: ImeUiAttr<T>, value: T) {
     put(attr.name, attr.encode(value))
+}
+
+fun K3StringOrDescriptor.asAttrValue(): String {
+    return when (this) {
+        is K3String -> normalize(NormalizationForm.NFC).toText()
+        is K3Descriptor -> toString()
+    }
 }

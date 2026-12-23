@@ -17,6 +17,8 @@
 package dev.patrickgold.florisboard.ime.theme
 
 import dev.patrickgold.florisboard.R
+import org.florisboard.ime.theme.ImeUiAttr
+import org.florisboard.ime.theme.ImeUiAttrs
 
 enum class FlorisImeUi(
     val elementName: String,

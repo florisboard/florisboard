@@ -16,6 +16,7 @@
 
 package org.florisboard.ime.window
 
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.height
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
@@ -31,6 +32,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.florisboard.ime.ImePreferenceModel
 import org.florisboard.lib.kotlin.collectIn
+
+/**
+ * Provides the [ImeWindowController] instance this composition tree is associated with.
+ */
+val LocalWindowController = staticCompositionLocalOf<ImeWindowController> {
+    error("This composition local provider is only available within an IME view")
+}
 
 /**
  * The window controller is responsible for managing everything related to window config, spec, insets,

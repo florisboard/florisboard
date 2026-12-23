@@ -36,20 +36,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
-import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.florisboard.ime.keyboard3.interaction.InteractionKind
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.touch.isRepeatable
+import org.florisboard.ime.theme.ImeUiAttrs
 import org.florisboard.lib.snygg.SnyggSelector
 import org.florisboard.lib.snygg.ui.SnyggBox
-import org.k3lp.lib.text.K3Descriptor
-import org.k3lp.lib.text.K3String
 import org.k3lp.lib.text.K3StringOrDescriptor
-import org.k3lp.lib.text.normalize
-import org.k3lp.lib.text.unicode.NormalizationForm
 
 @Composable
 fun ImeKeyButton(
@@ -152,12 +148,5 @@ fun ImeKeyButton(
         contentAlignment = Alignment.Center,
     ) {
         content(display)
-    }
-}
-
-fun K3StringOrDescriptor.asAttrValue(): String {
-    return when (this) {
-        is K3String -> normalize(NormalizationForm.NFC).toText()
-        is K3Descriptor -> toString()
     }
 }

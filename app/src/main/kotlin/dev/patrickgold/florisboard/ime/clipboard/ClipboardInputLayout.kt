@@ -91,7 +91,6 @@ import dev.patrickgold.florisboard.ime.smartbar.AnimationDuration
 import dev.patrickgold.florisboard.ime.smartbar.VerticalEnterTransition
 import dev.patrickgold.florisboard.ime.smartbar.VerticalExitTransition
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
-import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import dev.patrickgold.florisboard.lib.observeAsTransformingState
 import dev.patrickgold.florisboard.lib.util.NetworkUtils
 import dev.patrickgold.jetpref.datastore.model.PreferenceData
@@ -109,6 +108,7 @@ import org.florisboard.ime.io.toAndroidUri
 import org.florisboard.ime.keyboard3.ImeActions
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import org.florisboard.ime.keyboard3.interaction.showShortToast
+import org.florisboard.ime.theme.ImeUiAttrs
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.isOrientationPortrait
 import org.florisboard.lib.android.systemService

@@ -47,9 +47,6 @@ import dev.patrickgold.florisboard.ime.keyboard3.interaction.LongPress
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.rememberPointerTracker
 import dev.patrickgold.florisboard.ime.keyboard3.interaction.trackPointerInput
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
-import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
-import dev.patrickgold.florisboard.ime.theme.putAttr
-import dev.patrickgold.florisboard.ime.window.LocalWindowController
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -63,6 +60,9 @@ import org.florisboard.ime.keyboard3.touch.TouchLayer
 import org.florisboard.ime.keyboard3.touch.TouchModel
 import org.florisboard.ime.localization.DisplayLanguageNamesIn
 import org.florisboard.ime.localization.FlorisLocale
+import org.florisboard.ime.theme.ImeUiAttrs
+import org.florisboard.ime.theme.putAttr
+import org.florisboard.ime.window.LocalWindowController
 import org.florisboard.lib.compose.toMm
 import org.florisboard.lib.snygg.SnyggQueryAttributes
 import org.florisboard.lib.snygg.SnyggSelector

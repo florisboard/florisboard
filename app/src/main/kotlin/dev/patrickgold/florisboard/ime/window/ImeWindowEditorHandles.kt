@@ -48,7 +48,6 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
-import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.delay
 import org.florisboard.ime.ImePreferenceStore
@@ -56,9 +55,11 @@ import org.florisboard.ime.resources.ImeRes
 import org.florisboard.ime.resources.ic_check
 import org.florisboard.ime.resources.ic_drag_pan
 import org.florisboard.ime.resources.ic_restart_alt
+import org.florisboard.ime.theme.ImeUiAttrs
 import org.florisboard.ime.window.ImeWindowController
 import org.florisboard.ime.window.ImeWindowResizeHandle
 import org.florisboard.ime.window.ImeWindowSpec
+import org.florisboard.ime.window.LocalWindowController
 import org.florisboard.lib.compose.conditional
 import org.florisboard.lib.compose.toDp
 import org.florisboard.lib.snygg.ui.SnyggIcon

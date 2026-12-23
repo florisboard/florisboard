@@ -32,8 +32,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.settings.theme.DialogProperty
-import dev.patrickgold.florisboard.ime.theme.ImeUiAttr
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
+import org.florisboard.ime.theme.ImeUiAttr
 import org.florisboard.lib.compose.FlorisChip
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.stringRes
