@@ -45,7 +45,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.window.DialogProperties
 import dev.patrickgold.florisboard.R
@@ -316,14 +315,13 @@ private fun ActionPreference(
     modifier: Modifier = Modifier,
     trailing: @Composable (() -> Unit)? = null,
 ) {
-    val context = LocalContext.current
     val display = remember(model, action) {
         computeKeyDisplay(model, action.output) as? K3Descriptor ?: ImeIcons.Noop
     }
     Preference(
         modifier = modifier,
         shapes = shapes,
-        icon = staticIcon3(display, context),
+        icon = staticIcon3(display),
         overlineText = ACTION_HEADLINE,
         title = action.output.name,
         onClick = onClick,

@@ -27,8 +27,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyboardBox
 import dev.patrickgold.florisboard.ime.smartbar.InlineSuggestionsStyleCache
@@ -37,8 +35,11 @@ import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionsOverflow
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import org.florisboard.ime.ImePreferenceStore
+import org.florisboard.ime.resources.ImeRes
+import org.florisboard.ime.resources.ic_incognito
 import org.florisboard.ime.smartbar.IncognitoDisplayMode
 import org.florisboard.lib.snygg.ui.SnyggIcon
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun TextInputLayout(
@@ -76,7 +77,7 @@ fun TextInputLayout(
                         modifier = Modifier
                             .matchParentSize()
                             .align(Alignment.Center),
-                        painter = painterResource(R.drawable.ic_incognito),
+                        imageVector = vectorResource(ImeRes.drawable.ic_incognito),
                     )
                 }
                 ImeKeyboardBox()

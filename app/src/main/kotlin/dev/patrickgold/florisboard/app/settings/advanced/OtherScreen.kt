@@ -28,9 +28,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.vectorResource
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.AppPreferenceStore
 import dev.patrickgold.florisboard.app.AppTheme
@@ -50,9 +48,12 @@ import dev.patrickgold.jetpref.datastore.ui.listPrefEntries
 import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.localization.DisplayLanguageNamesIn
 import org.florisboard.ime.localization.FlorisLocale
+import org.florisboard.ime.resources.ImeRes
+import org.florisboard.ime.resources.ic_keyboard_keys
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.snygg.color.ColorMappings
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun OtherScreen() {
@@ -172,7 +173,7 @@ fun OtherScreen() {
                 )
                 Preference(
                     shapes = ListItemDefaults.segmentedShapes(4, count),
-                    icon = ImageVector.vectorResource(R.drawable.ic_keyboard_keys),
+                    icon = vectorResource(ImeRes.drawable.ic_keyboard_keys),
                     title = stringRes(R.string.physical_keyboard__title),
                     onClick = { navController.navigate(Routes.Settings.PhysicalKeyboard) },
                 )

@@ -29,8 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
@@ -46,9 +44,12 @@ import org.florisboard.ime.ImePreferenceStore
 import org.florisboard.ime.editor.IncognitoMode
 import org.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import org.florisboard.ime.localization.SpellingLanguageMode
+import org.florisboard.ime.resources.ImeRes
+import org.florisboard.ime.resources.ic_incognito
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.FlorisErrorCard
 import org.florisboard.lib.compose.stringRes
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun TypingScreen() {
@@ -117,7 +118,7 @@ fun TypingScreen() {
                 ListPreference(
                     imePrefs.suggestion.incognitoMode,
                     shapes = ListItemDefaults.segmentedShapes(2 + countOffset, count),
-                    icon = ImageVector.vectorResource(id = R.drawable.ic_incognito),
+                    icon = vectorResource(ImeRes.drawable.ic_incognito),
                     title = stringRes(R.string.pref__suggestion__incognito_mode__label),
                     entries = enumDisplayEntriesOf(IncognitoMode::class),
                 )

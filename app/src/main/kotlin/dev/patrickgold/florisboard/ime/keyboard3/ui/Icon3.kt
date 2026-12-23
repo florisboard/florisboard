@@ -16,8 +16,6 @@
 
 package dev.patrickgold.florisboard.ime.keyboard3.ui
 
-import android.content.Context
-import androidx.annotation.DrawableRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowLeft
 import androidx.compose.material.icons.automirrored.filled.ArrowRightAlt
@@ -56,18 +54,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.vectorResource
-import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.window.LocalWindowController
 import org.florisboard.ime.editor.EditorAction
 import org.florisboard.ime.keyboard3.ImeIcons
 import org.florisboard.ime.keyboard3.touch.InputShiftState
+import org.florisboard.ime.resources.ImeRes
+import org.florisboard.ime.resources.ic_abc
+import org.florisboard.ime.resources.ic_accessibility_one_handed
+import org.florisboard.ime.resources.ic_floating_keyboard
+import org.florisboard.ime.resources.ic_floating_keyboard_disable
+import org.florisboard.ime.resources.ic_resize
+import org.florisboard.ime.resources.ic_shift_lock
+import org.florisboard.ime.resources.ic_shift_off
+import org.florisboard.ime.resources.ic_shift_on
 import org.florisboard.ime.window.ImeWindowMode
 import org.florisboard.lib.compose.icons.ForwardDelete
 import org.florisboard.lib.snygg.SnyggQueryAttributes
 import org.florisboard.lib.snygg.ui.SnyggIcon
+import org.jetbrains.compose.resources.vectorResource
 import org.k3lp.lib.text.K3Descriptor
 
 @Composable
@@ -77,7 +82,6 @@ fun Icon3(
     elementName: String? = null,
     attributes: SnyggQueryAttributes = emptyMap(),
 ) {
-    val context = LocalContext.current
     val imeController = LocalImeController.current
     val windowController = LocalWindowController.current
 
@@ -92,7 +96,7 @@ fun Icon3(
     val windowConfig by windowController.activeWindowConfig.collectAsState()
     val windowMode by remember { derivedStateOf { windowConfig.mode } }
 
-    val imageVector = remember(value, type, enterAction, inputShiftState, windowMode) {
+    val imageVector = //remember(value, type, enterAction, inputShiftState, windowMode) {
         when (value) {
             ImeIcons.DragMarker -> {
                 if (debugShowDragAndDropHelpers) Icons.Default.Close else null
@@ -114,21 +118,21 @@ fun Icon3(
                 }
             }
             ImeIcons.Shift -> when (inputShiftState) {
-                InputShiftState.UNSHIFTED -> context.vectorResource(R.drawable.ic_shift_off)
+                InputShiftState.UNSHIFTED -> vectorResource(ImeRes.drawable.ic_shift_off)
                 InputShiftState.SHIFTED_MANUAL, InputShiftState.SHIFTED_AUTOMATIC -> {
-                    context.vectorResource(R.drawable.ic_shift_on)
+                    vectorResource(ImeRes.drawable.ic_shift_on)
                 }
-                InputShiftState.CAPS_LOCK -> context.vectorResource(R.drawable.ic_shift_lock)
+                InputShiftState.CAPS_LOCK -> vectorResource(ImeRes.drawable.ic_shift_lock)
             }
             ImeIcons.ToggleFloatingWindow -> when (windowMode) {
-                ImeWindowMode.FIXED -> context.vectorResource(R.drawable.ic_floating_keyboard)
-                ImeWindowMode.FLOATING -> context.vectorResource(R.drawable.ic_floating_keyboard_disable)
+                ImeWindowMode.FIXED -> vectorResource(ImeRes.drawable.ic_floating_keyboard)
+                ImeWindowMode.FLOATING -> vectorResource(ImeRes.drawable.ic_floating_keyboard_disable)
             }
             // TODO incognito mode???
             // TODO char width/kata/hira icons???
-            else -> staticIcon3(value, context)
+            else -> staticIcon3(value)
         }
-    }
+    //}
 
     if (imageVector != null) {
         SnyggIcon(
@@ -140,7 +144,8 @@ fun Icon3(
     }
 }
 
-fun staticIcon3(value: K3Descriptor, context: Context): ImageVector? {
+@Composable
+fun staticIcon3(value: K3Descriptor): ImageVector? {
     return when (value) {
         ImeIcons.ArrowDown -> Icons.Default.KeyboardArrowDown
         ImeIcons.ArrowLeft -> Icons.AutoMirrored.Filled.KeyboardArrowLeft
@@ -159,13 +164,13 @@ fun staticIcon3(value: K3Descriptor, context: Context): ImageVector? {
         ImeIcons.LanguageSwitch -> Icons.Default.Language
         ImeIcons.ClipboardPanel -> Icons.AutoMirrored.Outlined.Assignment
         ImeIcons.MediaPanel -> Icons.Default.SentimentSatisfiedAlt
-        ImeIcons.TextPanel -> context.vectorResource(R.drawable.ic_abc)
+        ImeIcons.TextPanel -> vectorResource(ImeRes.drawable.ic_abc)
         ImeIcons.Noop -> Icons.Default.Close
         ImeIcons.Redo -> Icons.AutoMirrored.Filled.Redo
-        ImeIcons.Shift -> context.vectorResource(R.drawable.ic_shift_off)
-        ImeIcons.ShiftLock -> context.vectorResource(R.drawable.ic_shift_lock)
-        ImeIcons.ShiftOff -> context.vectorResource(R.drawable.ic_shift_off)
-        ImeIcons.ShiftOn -> context.vectorResource(R.drawable.ic_shift_on)
+        ImeIcons.Shift -> vectorResource(ImeRes.drawable.ic_shift_off)
+        ImeIcons.ShiftLock -> vectorResource(ImeRes.drawable.ic_shift_lock)
+        ImeIcons.ShiftOff -> vectorResource(ImeRes.drawable.ic_shift_off)
+        ImeIcons.ShiftOn -> vectorResource(ImeRes.drawable.ic_shift_on)
         ImeIcons.ShowKeyboard -> Icons.Default.KeyboardDoubleArrowUp // TODO
         ImeIcons.SelectAll -> Icons.Default.SelectAll
         ImeIcons.Share -> Icons.Default.Share
@@ -173,20 +178,11 @@ fun staticIcon3(value: K3Descriptor, context: Context): ImageVector? {
         ImeIcons.SpaceBar -> Icons.Default.SpaceBar
         ImeIcons.ToggleActionsOverflow -> Icons.Default.MoreHoriz
         ImeIcons.ToggleAutocorrect -> Icons.Default.FontDownload
-        ImeIcons.ToggleCompactLayout -> context.vectorResource(R.drawable.ic_accessibility_one_handed)
-        ImeIcons.ToggleFloatingWindow -> context.vectorResource(R.drawable.ic_floating_keyboard)
-        ImeIcons.ToggleResizeMode -> context.vectorResource(R.drawable.ic_resize)
+        ImeIcons.ToggleCompactLayout -> vectorResource(ImeRes.drawable.ic_accessibility_one_handed)
+        ImeIcons.ToggleFloatingWindow -> vectorResource(ImeRes.drawable.ic_floating_keyboard)
+        ImeIcons.ToggleResizeMode -> vectorResource(ImeRes.drawable.ic_resize)
         ImeIcons.Undo -> Icons.AutoMirrored.Filled.Undo
         ImeIcons.Voice -> Icons.Default.KeyboardVoice
         else -> null
-    }
-}
-
-private fun Context.vectorResource(@DrawableRes id: Int): ImageVector? {
-    val theme = this.theme
-    return try {
-        ImageVector.vectorResource(theme = theme, resId = id, res = this.resources)
-    } catch (_: Exception) {
-        null
     }
 }

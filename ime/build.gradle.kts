@@ -24,6 +24,7 @@ kotlin {
             version = release(major) { minorApiLevel = minor }
         }
         minSdk = providers.gradleProperty("projectMinSdk").get().toInt()
+        androidResources.enable = true
 
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
@@ -54,6 +55,7 @@ kotlin {
             // TODO: remove and replace with imageVector or XML assets.
             implementation(libs.compose.multiplatform.material.icons.extended)
             implementation(libs.compose.multiplatform.ui.tooling.preview)
+            api(libs.compose.multiplatform.components.resources)
             implementation(libs.k3lp.core)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.ktor.http)
@@ -92,6 +94,13 @@ dependencies {
         add(configuration, libs.androidx.room3.compiler)
         add(configuration, libs.patrickgold.jetpref.datastore.model.processor)
     }
+}
+
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "org.florisboard.ime.resources"
+    nameOfResClass = "ImeRes"
+    generateResClass = always
 }
 
 room3 {

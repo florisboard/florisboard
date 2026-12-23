@@ -46,22 +46,25 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.delay
 import org.florisboard.ime.ImePreferenceStore
+import org.florisboard.ime.resources.ImeRes
+import org.florisboard.ime.resources.ic_check
+import org.florisboard.ime.resources.ic_drag_pan
+import org.florisboard.ime.resources.ic_restart_alt
 import org.florisboard.ime.window.ImeWindowController
 import org.florisboard.ime.window.ImeWindowResizeHandle
 import org.florisboard.ime.window.ImeWindowSpec
 import org.florisboard.lib.compose.conditional
-import org.florisboard.lib.compose.drawableRes
 import org.florisboard.lib.compose.toDp
 import org.florisboard.lib.snygg.ui.SnyggIcon
 import org.florisboard.lib.snygg.ui.SnyggIconButton
 import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 private fun ImeWindowResizeHandle(
@@ -180,7 +183,7 @@ fun BoxScope.ImeWindowResizeHandlesFixed() {
                 SnyggIcon(
                     elementName = FlorisImeUi.WindowResizeAction.elementName,
                     attributes = attributes,
-                    imageVector = drawableRes(R.drawable.ic_restart_alt),
+                    imageVector = vectorResource(ImeRes.drawable.ic_restart_alt),
                 )
             }
 
@@ -192,7 +195,7 @@ fun BoxScope.ImeWindowResizeHandlesFixed() {
                 SnyggIcon(
                     elementName = FlorisImeUi.WindowMoveHandle.elementName,
                     attributes = attributes,
-                    imageVector = drawableRes(R.drawable.ic_drag_pan),
+                    imageVector = vectorResource(ImeRes.drawable.ic_drag_pan),
                     modifier = Modifier.imeWindowMoveHandle(windowController),
                 )
             }
@@ -205,7 +208,7 @@ fun BoxScope.ImeWindowResizeHandlesFixed() {
                 SnyggIcon(
                     elementName = FlorisImeUi.WindowResizeAction.elementName,
                     attributes = attributes,
-                    imageVector = drawableRes(R.drawable.ic_check),
+                    imageVector = vectorResource(ImeRes.drawable.ic_check),
                 )
             }
         }

@@ -55,7 +55,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.roundToIntRect
-import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.devtools.DevtoolsOverlay
 import dev.patrickgold.florisboard.ime.clipboard.ClipboardInputLayout
 import dev.patrickgold.florisboard.ime.keyboard.ProvideKeyboardRowBaseHeight
@@ -69,6 +68,11 @@ import kotlinx.coroutines.delay
 import org.florisboard.ime.ImeUiMode
 import org.florisboard.ime.keyboard3.interaction.InteractionKind
 import org.florisboard.ime.keyboard3.interaction.LocalInteractionController
+import org.florisboard.ime.resources.ImeRes
+import org.florisboard.ime.resources.ic_chevron_left
+import org.florisboard.ime.resources.ic_chevron_right
+import org.florisboard.ime.resources.ic_resize
+import org.florisboard.ime.resources.ic_zoom_out_map
 import org.florisboard.ime.window.ImeInsets
 import org.florisboard.ime.window.ImeWindowMode
 import org.florisboard.ime.window.ImeWindowProps
@@ -76,13 +80,13 @@ import org.florisboard.ime.window.ImeWindowSpec
 import org.florisboard.lib.compose.ProvideActualLayoutDirection
 import org.florisboard.lib.compose.conditional
 import org.florisboard.lib.compose.drawBorder
-import org.florisboard.lib.compose.drawableRes
 import org.florisboard.lib.compose.fold
 import org.florisboard.lib.compose.ifIsInstance
 import org.florisboard.lib.snygg.ui.SnyggBox
 import org.florisboard.lib.snygg.ui.SnyggIcon
 import org.florisboard.lib.snygg.ui.SnyggIconButton
 import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
@@ -364,7 +368,7 @@ private fun BoxScope.OneHandedPanel(spec: ImeWindowSpec.Fixed) {
                 ) {
                     SnyggIcon(
                         attributes = attributes,
-                        imageVector = drawableRes(R.drawable.ic_zoom_out_map),
+                        imageVector = vectorResource(ImeRes.drawable.ic_zoom_out_map),
                     )
                 }
                 SnyggIconButton(
@@ -376,13 +380,13 @@ private fun BoxScope.OneHandedPanel(spec: ImeWindowSpec.Fixed) {
                 ) {
                     if (spec.props.paddingLeft > spec.props.paddingRight) {
                         SnyggIcon(
-                            imageVector = drawableRes(R.drawable.ic_chevron_left),
+                            imageVector = vectorResource(ImeRes.drawable.ic_chevron_left),
                             attributes = attributes,
                         )
                     } else {
                         SnyggIcon(
                             attributes = attributes,
-                            imageVector = drawableRes(R.drawable.ic_chevron_right),
+                            imageVector = vectorResource(ImeRes.drawable.ic_chevron_right),
                         )
                     }
                 }
@@ -394,7 +398,7 @@ private fun BoxScope.OneHandedPanel(spec: ImeWindowSpec.Fixed) {
                     },
                 ) {
                     SnyggIcon(
-                        imageVector = drawableRes(R.drawable.ic_resize),
+                        imageVector = vectorResource(ImeRes.drawable.ic_resize),
                         attributes = attributes,
                     )
                 }

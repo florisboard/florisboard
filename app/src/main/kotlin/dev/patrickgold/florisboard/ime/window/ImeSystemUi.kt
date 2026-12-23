@@ -58,16 +58,18 @@ import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.ime.theme.ImeUiAttrs
+import org.florisboard.ime.resources.ImeRes
+import org.florisboard.ime.resources.ic_restart_alt
 import org.florisboard.ime.window.ImeWindowSpec
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.FlorisIconButton
-import org.florisboard.lib.compose.drawableRes
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.snygg.ui.SnyggButton
 import org.florisboard.lib.snygg.ui.SnyggIcon
 import org.florisboard.lib.snygg.ui.SnyggText
 import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
 import org.florisboard.lib.snygg.ui.uriOrNull
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Configures the system navigation and caption bar.
@@ -218,7 +220,7 @@ fun ImeSystemUiFloating() {
                                 windowController.actions.resetFloatingSize()
                             }
                         ) {
-                            SnyggIcon(imageVector = drawableRes(R.drawable.ic_restart_alt))
+                            SnyggIcon(imageVector = vectorResource(ImeRes.drawable.ic_restart_alt))
                             SnyggText(text = stringRes(R.string.action__reset))
                         }
                     }

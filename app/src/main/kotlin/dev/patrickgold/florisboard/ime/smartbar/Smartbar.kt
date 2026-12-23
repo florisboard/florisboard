@@ -51,11 +51,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isUnspecified
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
-import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
@@ -67,6 +64,8 @@ import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
 import org.florisboard.ime.ImePreferenceStore
+import org.florisboard.ime.resources.ImeRes
+import org.florisboard.ime.resources.ic_incognito
 import org.florisboard.ime.smartbar.ExtendedActionsPlacement
 import org.florisboard.ime.smartbar.IncognitoDisplayMode
 import org.florisboard.ime.smartbar.SmartbarLayout
@@ -79,6 +78,7 @@ import org.florisboard.lib.snygg.ui.SnyggIcon
 import org.florisboard.lib.snygg.ui.SnyggIconButton
 import org.florisboard.lib.snygg.ui.SnyggRow
 import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
+import org.jetbrains.compose.resources.vectorResource
 
 const val AnimationDuration = 200
 
@@ -198,7 +198,7 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
             } else {
                 Icons.AutoMirrored.Default.KeyboardArrowRight
             }
-            val incognitoIcon = ImageVector.vectorResource(id = R.drawable.ic_incognito)
+            val incognitoIcon = vectorResource(ImeRes.drawable.ic_incognito)
             val incognitoDisplayMode = imePrefs.keyboard.incognitoDisplayMode.collectAsState()
             val isIncognitoMode = imeState.flags.isIncognitoMode
             val icon = if (isIncognitoMode) {
